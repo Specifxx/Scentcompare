@@ -1,8 +1,18 @@
 {
- "updatedAt": "2026-11-27T20:38:01.639Z",
+ "updatedAt": "2026-11-28T19:25:42.594Z",
  "stores": {
   "hottperfume": {
    "live": [
+    {
+     "id": "aw-4190971",
+     "code": "CYBER26",
+     "title": "Extra 10% off $50+",
+     "terms": "Coupon for 10% off orders $50+",
+     "start": "2026-11-27T04:45:00.000Z",
+     "end": "2036-11-27T04:43:00.000Z",
+     "regions": "all",
+     "seen": "2026-11-28"
+    },
     {
      "id": "aw-4168272",
      "code": "GIFT26",
@@ -256,6 +266,14 @@
   "fragrance-click": {
    "live": [
     {
+     "id": "aw-4190754",
+     "title": "Black Friday, buy any 2 items and get 10% off cheapest",
+     "start": "2026-11-27T03:14:00.000Z",
+     "end": "2026-11-30T22:59:00.000Z",
+     "regions": "all",
+     "seen": "2026-11-28"
+    },
+    {
      "id": "aw-3754476",
      "title": "Sign up for an extra 5% Off",
      "start": "2026-02-26T08:39:00.000Z",
@@ -335,6 +353,16 @@
   },
   "paco-perfumerias": {
    "live": [
+    {
+     "id": "aw-4190958",
+     "title": "Black Friday, up to 60% off selected perfume",
+     "start": "2026-11-27T03:25:00.000Z",
+     "end": "2026-11-30T22:59:00.000Z",
+     "regions": [
+      "GB"
+     ],
+     "seen": "2026-11-28"
+    },
     {
      "id": "aw-4120931",
      "title": "Bath and Body Collection",
