@@ -5,7 +5,7 @@
 // beauty partners; all sit above the stores, labelled "Paid link", never counted
 // as a store and never the "best price" (family rule: commission never re-ranks).
 import { REGION_BY_CODE, type RegionCode } from "@/site";
-import { amazonItemUrl, buyLink, amazonSearchUrl, ebayAffiliateUrl, ebaySearchUrl, ebayShopHost, PARTNERS, partnerAwinId, partnerProductUrl, partnersFor, searchQuery, storePays, subId } from "@/lib/affiliate";
+import { amazonItemUrl, amazonPricedUrl, buyLink, amazonSearchUrl, ebayAffiliateUrl, ebaySearchUrl, ebayShopHost, PARTNERS, partnerAwinId, partnerProductUrl, partnersFor, searchQuery, storePays, subId } from "@/lib/affiliate";
 import { getInrewards, getPartnerPrices, getPromos, getShipping, storeName } from "@/lib/data";
 import { STORE_BY_ID } from "@/content/stores";
 import { awinProgrammeFor } from "@/lib/awin";
@@ -52,12 +52,12 @@ export function priceRows(f: Product, region: RegionCode, ebay?: EbayPick, place
   const sub = subId(region, `${placement}_pinned`, f.ean);
   const ebayUrl = ebay ? ebayAffiliateUrl(ebay.u, sub) : ebaySearchUrl(q, region, sub);
   // Amazon's own listing and price when this build's Creators API lookup matched the barcode (2026-11-05), else a search.
-  // The quick view carries the same tagged link (owner, 2026-11-06: a visitor-opened view of this one product is the
+  // The quick view carries the same link (Amazon's own vended URL while priced, amazonPricedUrl; owner, 2026-11-06: a visitor-opened view of this one product is the
   // Associates policy's "pop-up windows in conjunction with your Site promoting Products closely associated with the
   // materials on your Site"), but never Amazon's price: that stays on the product page (24-hour licence, CLAUDE.md).
   const quick = placement.startsWith("quickview");
   const found = amazonLive(f.ean, region);
-  const liveUrl = found && amazonItemUrl(found.asin, region, sub);
+  const liveUrl = found && amazonPricedUrl(found, region, sub);
   const live = quick ? null : found;
   const amazonUrl = liveUrl ?? amazonSearchUrl(q, region, sub);
   const clock = AMAZON_CLOCK[region];
