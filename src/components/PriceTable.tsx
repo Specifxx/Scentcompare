@@ -52,7 +52,7 @@ export function priceRows(f: Product, region: RegionCode, ebay?: EbayPick, place
   const sub = subId(region, `${placement}_pinned`, f.ean);
   const ebayUrl = ebay ? ebayAffiliateUrl(ebay.u, sub) : ebaySearchUrl(q, region, sub);
   // Amazon's own listing and price when this build's Creators API lookup matched the barcode (2026-11-05), else a search.
-  // The quick view carries the same tagged link (owner, 2026-11-06: a visitor-opened view of this one product is the
+  // The quick view carries the same link (Amazon's own vended URL while priced, amazonPricedUrl; owner, 2026-11-06: a visitor-opened view of this one product is the
   // Associates policy's "pop-up windows in conjunction with your Site promoting Products closely associated with the
   // materials on your Site"), but never Amazon's price: that stays on the product page (24-hour licence, CLAUDE.md).
   const quick = placement.startsWith("quickview");
