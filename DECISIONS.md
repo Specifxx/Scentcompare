@@ -2324,3 +2324,9 @@ The owner found that "no ads" was a Premium perk while most new accounts were on
 ## 2026-12-01 — The Popular shelf sits right under the hero (owner, ported from KaeYoung)
 
 Bill (2026-12-01), on KaeYoung's home: "put this stuff higher up, so it attracts people". The Popular shelf now comes directly under the hero, above the section tiles; savings and new arrivals stay below. The 2026-11-07 cull needed no port: it already applies here unchanged. KaeYoung's all-beauty pivot does not apply to fragrance.
+
+## 2026-12-01: The sale bar's paid link is its button
+
+Owner (1 Dec): "make the see the deals underlined and the ad the actual button for all sites". The partner link (eBay Daily Deals or
+TCGplayer's standing offer) is the yellow pill with its "Ad" label inside; our own deals page is an underlined link. Released urgently on the
+owner's go (decision card, 1 Dec 07:36 UTC).
