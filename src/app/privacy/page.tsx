@@ -21,8 +21,7 @@ export default function Privacy() {
             visits to this and other websites; Google&apos;s advertising cookies let it and its partners serve ads to you based on those visits. You can turn personalised advertising off in{" "}
             <a href="https://adssettings.google.com" rel="nofollow">Google&apos;s Ads Settings</a> (or opt out of other vendors&apos; cookies at <a href="https://www.aboutads.info/choices/" rel="nofollow">aboutads.info</a>), and read{" "}
             <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow">how Google uses information from sites that use its services</a>. In the UK, the EU and Switzerland, Google&apos;s own consent message asks you
-            first, and no advertising cookie is set before you choose. Premium members see no ads.
-          </li>
+            first, and no advertising cookie is set before you choose. </li>
           <li><strong>Affiliate partners</strong> (eBay, Amazon, retailers, stores) may set their own cookies once you follow a link to their site, under their own privacy policies.</li>
           <li><strong>Product photos</strong> load from the stores&apos; own servers.</li>
         </ul>
