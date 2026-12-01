@@ -2320,3 +2320,7 @@ watch adds it as a site's OfferEvent or a new BF_MODE once it is published.
 ## 2026-12-01 — Premium keeps the ads (owner)
 
 The owner found that "no ads" was a Premium perk while most new accounts were on a free pass or the free week, so those visitors saw no eBay or TCGplayer links at all. Those ads are useful to a buyer and are the sites' income, so **members see every ad**. The `data-adfree` flag is never set now (the boot script is empty, the sync only clears a leftover one) and every "no banner ads" / "ad-free" line is gone from the Premium copy. The pop-up rules still hold: one a visit, never while typing, no eBay or Amazon in pop-ups.
+
+## 2026-12-01 — The Popular shelf sits right under the hero (owner, ported from KaeYoung)
+
+Bill (2026-12-01), on KaeYoung's home: "put this stuff higher up, so it attracts people". The Popular shelf now comes directly under the hero, above the section tiles; savings and new arrivals stay below. The 2026-11-07 cull needed no port: it already applies here unchanged. KaeYoung's all-beauty pivot does not apply to fragrance.

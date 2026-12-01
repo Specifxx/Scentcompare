@@ -71,6 +71,8 @@ export default function Home() {
   const counts = catCounts();
   const brands = brandsByDemand(getBrands(), 16);
   // The Holiday Edit line goes to the gift sets post once it is live (it is dated), else to the gift sets section.
+  // The same shelves the eBay and Amazon searches put first (lib/home-shelves.ts, owner 2026-11-19).
+  const shelves = REGIONS.map((r) => ({ r, ...homeShelves(r.code, all) }));
   const giftHref = POST_BY_SLUG["fragrance-gift-sets-priced"] ? "/blog/fragrance-gift-sets-priced" : "/sets";
   return (
     <>
@@ -126,6 +128,17 @@ export default function Home() {
       </section>
 
       <div className="mx-auto max-w-6xl px-4 home-flow">
+        {/* Popular first (owner, 2026-12-01, KaeYoung's request, ported): right under the hero, above the section tiles. */}
+        {shelves.map(({ r, pop }) => (
+          <div key={r.code} className={`rp rp-${r.code}`}>
+            {pop.length > 0 && (
+              <Section title={`Popular ${r.phrase}`} sub="The bestsellers: stocked by the most stores and rated by shoppers." href="/popular" more="All popular">
+                <TileGrid products={pop} region={r.code} rail />
+              </Section>
+            )}
+          </div>
+        ))}
+
         {/* Category first (2026-11-10, PriceRunner-style): every section as a photo tile of its own most popular bottles. */}
         <section className="mt-6 md:mt-8">
           <h2 data-reveal className="h-display mb-4 text-2xl">Shop by section</h2>
@@ -147,35 +160,26 @@ export default function Home() {
         {/* The visitor's own last product pages (their browser only): a return visit starts where the last one ended. */}
         <RecentlyViewed prefix="sc" />
 
-        {REGIONS.map((r) => {
-          // The same shelves the eBay and Amazon searches put first (lib/home-shelves.ts, owner 2026-11-19).
-          const { pop, deals, fresh } = homeShelves(r.code, all);
-          return (
-            <div key={r.code} className={`rp rp-${r.code}`}>
-              {pop.length > 0 && (
-                <Section title={`Popular ${r.phrase}`} sub="The bestsellers: stocked by the most stores and rated by shoppers." href="/popular" more="All popular">
-                  <TileGrid products={pop} region={r.code} rail />
+        {shelves.map(({ r, pop, deals, fresh }) => (
+          <div key={r.code} className={`rp rp-${r.code}`}>
+            {deals.length > 0 && (
+              <Section title={`Biggest savings ${r.phrase}`} sub="Same barcode, same bottle, at least 10% cheaper at one store." href="/deals" more="All deals">
+                <TileGrid products={deals} region={r.code} rail />
+              </Section>
+            )}
+            {/* New arrivals from md up: a phone gets two shelves, popular and savings (2026-11-19). */}
+            {fresh.length > 0 && (
+              <div className="hidden md:block">
+                <Section title="New arrivals" href="/new" more="Everything new">
+                  <TileGrid products={fresh} region={r.code} />
                 </Section>
-              )}
-              {deals.length > 0 && (
-                <Section title={`Biggest savings ${r.phrase}`} sub="Same barcode, same bottle, at least 10% cheaper at one store." href="/deals" more="All deals">
-                  <TileGrid products={deals} region={r.code} rail />
-                </Section>
-              )}
-              {/* New arrivals from md up: a phone gets two shelves, popular and savings (2026-11-19). */}
-              {fresh.length > 0 && (
-                <div className="hidden md:block">
-                  <Section title="New arrivals" href="/new" more="Everything new">
-                    <TileGrid products={fresh} region={r.code} />
-                  </Section>
-                </div>
-              )}
-              {!deals.length && !pop.length && (
-                <p className="card mt-10 p-6 text-center text-soft">No store {r.phrase} has products in stock right now. Try another region.</p>
-              )}
-            </div>
-          );
-        })}
+              </div>
+            )}
+            {!deals.length && !pop.length && (
+              <p className="card mt-10 p-6 text-center text-soft">No store {r.phrase} has products in stock right now. Try another region.</p>
+            )}
+          </div>
+        ))}
 
         {/* The one ad block (owner, 2026-11-13): between sections, below the hero and the product grids. */}
         <InlineAds page="home" />
