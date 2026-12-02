@@ -116,3 +116,13 @@ test("eBay plan: no region ceiling or longer EU recheck is set here (KaeYoung's 
   assert.deepEqual(EBAY_REGION_DAILY_CAP, {});
   assert.deepEqual(regionAllowance({ EU: 100 }), {});
 });
+
+test("a stale eBay pick keeps its last price, stamped with its last-checked day", () => {
+  const imp = fs.readFileSync(new URL("../scripts/ebay-import.ts", import.meta.url), "utf8");
+  assert.doesNotMatch(imp, /else delete entry\[region\]/);
+  assert.match(imp, /entry\[region\] = \{ \.\.\.pick, at: today \}/);
+  const types = fs.readFileSync(new URL("../src/lib/types.ts", import.meta.url), "utf8");
+  assert.match(types, /at\?: string;/);
+  const table = fs.readFileSync(new URL("../src/components/PriceTable.tsx", import.meta.url), "utf8");
+  assert.match(table, /checkedAt: ebay\?\.at/);
+});
