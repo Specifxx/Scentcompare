@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function Search() {
   return (
     <div className="mx-auto max-w-6xl px-4 pb-40">
-      <PageHead title="Search perfume" sub="Type a house, a perfume's name or a 13-digit barcode, then narrow it down by type, house, size and price." />
+      <PageHead title="Search perfume" sub="Type a house, a perfume or a barcode." />
       <Browse search />
       {/* The one ad block (owner, 2026-11-13; added here 2026-11-19): after the page's content. */}
       <InlineAds page="search" />
