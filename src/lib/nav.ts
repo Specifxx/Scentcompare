@@ -38,6 +38,7 @@ export function navGroups(counts: Record<CatKey, number>, topBrands: { slug: str
       links: [
         { href: "/notes", label: "Shop by scent note" },
         { href: "/smells-like", label: "Smells like, costs less" },
+        { href: "/compare-perfume-prices", label: "Compare perfume prices" },
         { href: "/popular", label: "Popular" },
       ],
     },
