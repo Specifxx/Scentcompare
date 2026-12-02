@@ -14,6 +14,7 @@ export function GET() {
     `> ${SITE.description} ${getProducts().length.toLocaleString("en-US")} products compared. Prices are each store's own, in its own currency, never converted. Only specialist fragrance stores, never open marketplaces. Updated daily.`,
     "",
     "## Main pages",
+    `- [Compare perfume prices](${SITE.url}/compare-perfume-prices): every store's price for the same barcode, bottle size by bottle size`,
     `- [Popular fragrance](${SITE.url}/popular): stocked by the most stores`,
     `- [Deals](${SITE.url}/deals): same barcode, at least 10% cheaper at one store`,
     `- [Brands](${SITE.url}/brands)`,
