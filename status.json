@@ -1,0 +1,88 @@
+{
+ "v": 1,
+ "site": "scentcompare.app",
+ "at": "2026-12-05T08:31:06.978Z",
+ "overall": "warn",
+ "checks": [
+  {
+   "name": "Live site",
+   "status": "ok",
+   "detail": "HTTP 200"
+  },
+  {
+   "name": "Search index",
+   "status": "ok",
+   "detail": "14334 products live"
+  },
+  {
+   "name": "Daily price import",
+   "status": "ok",
+   "detail": "15.1h old"
+  },
+  {
+   "name": "Store imports",
+   "status": "warn",
+   "detail": "perfumarie: https://perfumarie.com/products.json?limit=250&page=1&country=US: HTTP 404 ; vanitystock: https://shop.vanitystock.com/products.json?limit=250&page=1&country=DE: HTTP 403 <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/ht"
+  },
+  {
+   "name": "Catalogue",
+   "status": "ok",
+   "detail": "14334 products"
+  },
+  {
+   "name": "Data size",
+   "status": "warn",
+   "detail": "products.json is 20.6 MB: builds slow down; trim fields in src/lib/products-file.ts before raising minStoresPerRegion"
+  },
+  {
+   "name": "Smells like notes",
+   "status": "ok",
+   "detail": "12374 products (86%) have notes"
+  },
+  {
+   "name": "Ratings and reviews",
+   "status": "ok",
+   "detail": "0 products rated"
+  },
+  {
+   "name": "Delivery quotes",
+   "status": "ok",
+   "detail": "186 of 213 stores quoted"
+  },
+  {
+   "name": "Discount codes",
+   "status": "ok",
+   "detail": "38 live codes and deals, 13.8h old"
+  },
+  {
+   "name": "Store deals",
+   "status": "ok",
+   "detail": "109 of 213 stores checked; 1 run multi-buys or gifts on 1 products"
+  },
+  {
+   "name": "Page readers",
+   "status": "warn",
+   "detail": "maisondesfragrances: not read since 2026-11-10"
+  },
+  {
+   "name": "InRewards links",
+   "status": "ok",
+   "detail": "5400 links, 600 made last run, 5877 waiting"
+  },
+  {
+   "name": "Partner feeds",
+   "status": "ok",
+   "detail": "stylevana 7/42909, beautystore 1579/6113 prices kept"
+  },
+  {
+   "name": "Amazon ASINs",
+   "status": "ok",
+   "detail": "US 7454 ASINs (0 waiting); UK 5210 ASINs (471 waiting); CA 4384 ASINs (2215 waiting); EU waiting for Amazon API access; AU 4719 ASINs (5532 waiting)"
+  },
+  {
+   "name": "eBay listings",
+   "status": "ok",
+   "detail": "4800/4800 calls on 2026-12-04"
+  }
+ ]
+}
