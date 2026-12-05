@@ -78,7 +78,7 @@ Previews build only with `[preview]`, when the owner asks. `claude/*` and `ccr-*
   price; every link rel sponsored under the tags `inline-ebay` / `inline-amazon`. On phones (below 768px) the eBay tiles also go
   to the phone dock (`AdDock.tsx`: after a scroll, never on a product page, ✕ for the visit; never Amazon, an overlay). Never
   re-add rails or a second block. Otherwise paid links live
-  only in a product's price table, pinned above the stores, drawn like a store row and labelled: eBay, Amazon
+  only in a product's price table, at the top of the table as ordinary price rows, drawn exactly like a store row (2026-12-05: no coloured or larger pinned rows, only the Best price tag and a small Ad tag) and labelled: eBay, Amazon
   (hard-coded tags: US `riftcompare-20`, AU `scentcompare-22`, UK `compareempi03-21`, CA `compareempire-20`, EU
   `compareempire-21`), and the retailers in `PARTNERS` (FragranceX, FragranceNet, Perfumania, Sephora, Notino, Scent
   Store, LOOKFANTASTIC, Cult Beauty, Parfumdreams, Sobelia, Adore Beauty, YesStyle), each shown only once its `AFF_*`
