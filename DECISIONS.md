@@ -2376,3 +2376,10 @@ order-by date is still ahead. Any other day there is no bar. `offerBarPaid` allo
 order-by date. The TCGplayer sale card (pop-up) is unchanged. This replaces the 28 Nov rule that the bar runs all year.
 
 2026-12-05, owner (Bill): paid rows blend in as ordinary price rows at the top; only the Best price tag and a small Ad tag remain; no coloured or larger pinned rows. The quick view's larger pinned rows (2026-12-02) and the "Sponsored" labels are gone; the in-content block's label is "Ad".
+
+## 2026-12-06: side rails back, fixed in the gutters from 1600px (owner)
+
+Bill (6 Dec): ad cards on the left and right of the pages, blended in, disclosures in very small print. Supersedes the 13 Nov
+"no side rails" rule for Scent (as on KaeYoung). `src/components/SideRails.tsx` reads the existing `/rails/<region>` file:
+eBay on the right, Amazon on the left, two each, no Amazon price, rel sponsored, a tiny "Ad" line. `position: fixed`, shown
+only from 1600px, so the page never moves. The in-content block and the phone dock are unchanged. Test: tests/side-rails.test.ts.
