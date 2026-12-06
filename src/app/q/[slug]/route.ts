@@ -8,6 +8,7 @@ import { headlineNotes, smellsLikeText } from "@/lib/notes";
 import { priceRows } from "@/components/PriceTable";
 import { prebuiltProducts } from "@/lib/index-tiers";
 import { shareTexts } from "@/lib/share-texts";
+import { ebayAffiliateUrl, subId } from "@/lib/affiliate";
 
 export const dynamic = "force-static";
 // Like the product page: the top products at build, any other on its first
@@ -23,9 +24,15 @@ export function GET(_req: Request, { params }: { params: { slug: string } }) {
   const ebay = getEbay()[f.ean] ?? {};
   const sold = new Set(regionsOf(f));
   const rows = Object.fromEntries(REGIONS.map((r) => [r.code, sold.has(r.code) ? priceRows(f, r.code, ebay[r.code], "quickview") : null]));
+  // The eBay ad tiles (owner, 2026-12-06: the RiftCompare quick view's boxed listing, labelled Ad): each region's picked eBay
+  // listing with its photo, the same pick the eBay row shows. No eBay call; a region without a photo has no tile.
+  const tiles = Object.fromEntries(REGIONS.map((r) => {
+    const pick = ebay[r.code];
+    return [r.code, sold.has(r.code) && pick?.img ? { u: ebayAffiliateUrl(pick.u, subId(r.code, "quickview_tile", f.ean)), p: pick.p, sh: pick.sh ?? 0, t: pick.t, img: pick.img } : null];
+  }));
   // The share messages per region (lib/share-texts.ts), written here at build like the rest.
   // "Smells like" in one line, from the same agreed notes as the product page's panel; absent when no store lists notes.
   const n = notesOf(f);
   const smells = n ? smellsLikeText(headlineNotes(n)) : "";
-  return Response.json({ slug: f.slug, size: f.size, ean: f.ean, rows, share: shareTexts(f), ...(smells ? { smells } : {}) });
+  return Response.json({ slug: f.slug, size: f.size, ean: f.ean, rows, tiles, share: shareTexts(f), ...(smells ? { smells } : {}) });
 }
