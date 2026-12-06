@@ -1,1 +1,1 @@
-{"at":"2026-12-05T19:26:52.787Z","state":"refused","searched":0,"found":0,"known":0,"waiting":10083,"note":"searchItems 400 {\"message\":\"Your credential is not linked to the partner tag in the request for the given Marketplace.\",\"reason\":\"InvalidAssociate\",\"type\":\"Vali"}
+{"at":"2026-12-06T19:31:12.716Z","state":"refused","searched":0,"found":0,"known":0,"waiting":10005,"note":"searchItems 400 {\"message\":\"Your credential is not linked to the partner tag in the request for the given Marketplace.\",\"reason\":\"InvalidAssociate\",\"type\":\"Vali"}
