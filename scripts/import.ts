@@ -18,6 +18,8 @@ import { listingsFromState, type PagesFile } from "@/lib/import/pages";
 import { packProducts, unpackProducts } from "@/lib/products-file";
 import type { History, Listing, Meta, StoreRun } from "@/lib/types";
 import { CARRY_HOURS, stampReads } from "@/lib/import/carry";
+import { readBestSellers } from "@/lib/import/bestsellers";
+import { mergeHype, type HypeFile } from "@/lib/hype-score";
 import { buildNotes, type NotesFile } from "@/lib/notes";
 
 const DATA = path.join(process.cwd(), "data");
@@ -98,6 +100,14 @@ async function main() {
   }
   await Promise.all([worker(), worker()]);
 
+  // What is hot now (lib/hype-score.ts): each store's own best-seller list, matched through today's reads. Never fatal.
+  let hypeRead: Awaited<ReturnType<typeof readBestSellers>> = {};
+  try {
+    hypeRead = await readBestSellers(stores, listings, new Date().toISOString().slice(0, 10));
+  } catch (e) {
+    console.log(`hype: skipped (${(e as Error).message})`);
+  }
+
   // A store that failed today keeps yesterday's offers (marked as they were),
   // so one timeout does not drop a product under the two-store rule. Its
   // listings come back from the previous products file.
@@ -147,6 +157,9 @@ async function main() {
   // Which listed product pages Search Console shows people finding: they keep asking to be indexed (lib/index-tiers.ts).
   write("public/search-demand.json", [...demand].filter((s) => listedSlugs.has(s)).sort(), true);
   write("public/history.json", history);
+  const hype = mergeHype(read<HypeFile | null>("public/hype.json", null), hypeRead, today);
+  write("public/hype.json", hype);
+  console.log(`hype: ${Object.keys(hypeRead).length} stores' best-seller lists read today, ${Object.keys(hype.lists).length} in use`);
   write("public/notes.json", notes);
   write("public/meta.json", meta, true);
   write("state/barcodes.json", cache);

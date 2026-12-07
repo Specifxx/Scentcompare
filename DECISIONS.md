@@ -2383,3 +2383,26 @@ Bill (6 Dec): ad cards on the left and right of the pages, blended in, disclosur
 "no side rails" rule for Scent (as on KaeYoung). `src/components/SideRails.tsx` reads the existing `/rails/<region>` file:
 eBay on the right, Amazon on the left, two each, no Amazon price, rel sponsored, a tiny "Ad" line. `position: fixed`, shown
 only from 1600px, so the page never moves. The in-content block and the phone dock are unchanged. Test: tests/side-rails.test.ts.
+
+## 2026-12-07: Lead with what is hot now
+
+The owner: "(on KaeYoung, and every KaeYoung change also goes to ScentCompare) "there's probably a billion different skincare and beauty products, and we only really want to care about the ones
+that are the hottest right now … an unknown product from ten years ago is not going to get any clicks at all." Until today
+"popular" meant "stocked by the most stores", which is what shops carry, not what people are buying this week, and our own
+traffic is thin (159 products with a buy click in 28 days), though it does point at the same names the viral lists do.
+
+- **Two signals** (`src/lib/hype-score.ts`, pure). (1) The shops' own best-seller lists: after the price read the import asks
+  each store for its collection list and the first page of at most two best-seller / trending collections
+  (`src/lib/import/bestsellers.ts`: the same public Shopify JSON, the same pace, a refusal leaves the store alone, never
+  fatal, eight minutes at most) and writes the top 60 per store, by the barcodes the import already matched, to
+  `data/public/hype.json`. A list is used for 7 days. (2) A dated seed (`src/content/hype-seed.ts`) of products that
+  best-seller and viral lists name and that our own visitors open and click; each entry lapses 60 days after it was seen.
+  Hot = a live seed, two shops' lists, or one shop's top ten.
+- **What it orders:** a "Hot right now" shelf leads the home page (no US$30 floor: what is hot is what earns the click; the
+  12 Nov floor still holds for the hero and the other shelves); popularity (the hero pair, Popular, /popular) counts a hype
+  point as three stores; /deals and the home savings shelf show hot products first; the 500 prebuilt pages, the 300 in the
+  sitemap and the index core take hot products first (a hot product needs only the 2-store indexable rule); the homepage
+  products are the ones eBay and Amazon are asked about first (`homeEans`), so hot products get those prices first.
+- **What it never does:** match a listing, order a price table, pick the cheapest, feed the alert feed. No URL changes and
+  none is removed: a product that is not hot keeps its page, as before.
+- The seed is by hand; the trend run refreshes it. The ops monitor's "Hype lists" check warns when neither signal is live.
