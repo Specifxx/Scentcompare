@@ -63,6 +63,14 @@ Previews build only with `[preview]`, when the owner asks. `claude/*` and `ccr-*
   a 403, 429 or captcha stops that store (never worked around). Prices are never converted between currencies; a
   store whose own currency is not its region's is skipped. Slugs are kept forever (`data/state/slugs.json`).
 
+## What is hot leads (owner, 2026-12-07)
+
+`src/lib/hype-score.ts`: a product is hot when the shops' own best-seller lists say so (`data/public/hype.json`, read by the
+daily import through `src/lib/import/bestsellers.ts`, a list lives 7 days) or the dated seed names it
+(`src/content/hype-seed.ts`, an entry lapses after 60 days: refresh it, never pad it). Hot products lead the home page,
+/popular and /deals, are prebuilt, in the sitemap and asked about first on eBay and Amazon. Hype only orders lists of
+products: never a match, a price order, the cheapest or the alert feed. `tests/hype.test.ts`.
+
 ## Money
 
 - Affiliate tags are added at build (`src/lib/affiliate.ts`): `sc-<region>-<placement>-<ean>` in EPN `customid`,
