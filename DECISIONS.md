@@ -2406,3 +2406,10 @@ traffic is thin (159 products with a buy click in 28 days), though it does point
 - **What it never does:** match a listing, order a price table, pick the cheapest, feed the alert feed. No URL changes and
   none is removed: a product that is not hot keeps its page, as before.
 - The seed is by hand; the trend run refreshes it. The ops monitor's "Hype lists" check warns when neither signal is live.
+
+## 2026-12-07: Two blog posts on what is hot (owner: more guides on every site)
+
+`/blog/viral-perfumes-priced` and `/blog/cherry-perfumes-priced`, written as data in `blog-advice.ts`. The names come from the hype
+seed (viral lists and our own buy clicks; Very Cherry leads the clicks). Tables are live picks, so every price is a store's own. No
+"dupe" or copy claims. The vanilla post links both and carries `updated`; the blog test now lets a revised post link a post that was
+out by its `updated` day (it compared against the first publication date only).

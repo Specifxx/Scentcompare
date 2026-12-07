@@ -278,12 +278,14 @@ export const ADVICE_POSTS: Post[] = [
     short: "Vanilla and gourmand",
     description: "Vanilla, cherry, caramel and praline fragrances are the most-searched scent family right now. The most-stocked sweet perfumes at the cheapest store in your country, from Lattafa Khamrah to Tom Ford Lost Cherry.",
     date: "2026-11-26",
+    updated: "2026-12-07",
     art: "women",
     sections: [
       {
         p: [
           "Gourmand is the family of scents built to smell edible: vanilla, caramel, praline, cherry, coffee, tonka. It is the family the stores we read stock most heavily right now, at every price, and it is one where the cheap bottle and the dear one really do share a style, so the ladder is worth climbing from the bottom.",
           "At the bottom, Lattafa's Khamrah and Yara and Ariana Grande's Cloud. In the middle, Yves Saint Laurent's Black Opium, Mugler's Angel and Alien, Prada's Candy, Carolina Herrera's Good Girl and Kayali's Vanilla 28. At the top, Tom Ford's Lost Cherry and Tobacco Vanille, Kilian's Angels' Share and Maison Francis Kurkdjian's Baccarat Rouge 540, which is sweeter than its reputation.",
+          "Cherry is the sweet note people are clicking most this month: [cherry perfumes, priced](/blog/cherry-perfumes-priced). The wider list of what is popular now is [the viral perfumes of 2026](/blog/viral-perfumes-priced).",
         ],
       },
       {
@@ -295,6 +297,86 @@ export const ADVICE_POSTS: Post[] = [
         h: "Cherry, specifically",
         p: ["The scent of 2026 in our stores' catalogues: Lost Cherry, Electric Cherry, Cherry Smoke, Yara and the cherry mists."],
         picks: { title: "Cherry fragrances {region}", match: "cherry", limit: 8 },
+      },
+    ],
+  },
+  {
+    slug: "viral-perfumes-priced",
+    title: "The viral perfumes of 2026: where each one is cheapest today",
+    short: "Viral perfumes, priced",
+    description: "Baccarat Rouge 540, Khamrah, Yara, Cloud, 9PM, Lost Cherry, Not a Perfume: the perfumes people are searching for right now, at the cheapest store in your country today.",
+    date: "2026-12-07",
+    art: "unisex",
+    sections: [
+      {
+        p: [
+          "A perfume that goes viral sells out at the shops everybody knows, and that is exactly when the price gap between stores is widest. This post takes the bottles that viral lists keep naming, and that our own visitors open and click to buy most, and shows each one at every store that has it in stock in your country, cheapest first. The tables refresh every day.",
+          "Before you click, check two things on the row: the size, because a 30 ml and a 100 ml are different products here, and the concentration, because several of these names now come as an eau de parfum, an extrait and an intense version at different prices.",
+        ],
+      },
+      {
+        h: "The ones under most people's budget",
+        p: ["Lattafa's Khamrah and Yara, Afnan's 9PM and Armaf's Club de Nuit Intense are the bottles that made affordable perfume a trend of its own. They are cheap everywhere, so the saving is small in money but large in percent, and postage decides it: compare the delivered total. More of the same houses are in [Lattafa, Armaf and the Arabic perfumes, priced](/blog/lattafa-armaf-arabic-perfumes-priced)."],
+        picks: { title: "Viral and affordable {region}", match: "khamrah|\\byara\\b|9\\s?pm|club de nuit intense", limit: 12 },
+      },
+      {
+        h: "The celebrity and high-street hits",
+        p: ["Ariana Grande's Cloud, Yves Saint Laurent's Black Opium, Kayali's Vanilla 28 and Juliette Has a Gun's Not a Perfume and Vanilla Vibes are stocked widely, which is good news for the price: the more stores carry a bottle, the more they undercut each other."],
+        picks: { title: "Celebrity and high-street favourites {region}", match: "\\bcloud\\b.*(eau de parfum|edp)|black opium|vanilla.*28|not a perfume|vanilla vibes", limit: 12 },
+      },
+      {
+        h: "The expensive ones, where the gap is real money",
+        p: ["Baccarat Rouge 540, Tom Ford's Lost Cherry and Ombré Leather, Kilian's Love, Don't Be Shy, Maison Francis Kurkdjian's Grand Soir and Giardini di Toscana's Bianco Latte cost enough that a ten percent difference between two stores pays for the postage several times over. These are also the bottles most often faked, so buy from a real store: [how to avoid fake perfume](/blog/avoid-fake-perfume)."],
+        picks: { title: "Niche and luxury favourites {region}", match: "baccarat rouge 540|lost cherry|ombr[eé] leather|don.?t be shy|grand soir|bianco latte|eau papier", limit: 12 },
+      },
+      {
+        h: "How to buy a viral perfume without overpaying",
+        p: [
+          "Pick the exact bottle first, size and concentration, then compare stores for that bottle only. Every row on this site is matched by the barcode on the box, so the prices you see side by side are for the same product.",
+          "If the cheapest store is out of stock, set a price alert on the product page rather than paying the dearest store's price. And if you only want to try a scent, a travel size costs less than a full bottle: see [travel sprays and minis, priced](/blog/travel-sprays-and-minis-priced).",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "cherry-perfumes-priced",
+    title: "Cherry perfumes: the best price on each one today",
+    short: "Cherry perfumes, priced",
+    description: "Lost Cherry, La Vie Est Belle Very Cherry, Cherry Smoke, Coach Cherry, Mancera Cherry Cherry and more: every cherry perfume our stores stock, cheapest store first.",
+    date: "2026-12-07",
+    art: "women",
+    sections: [
+      {
+        p: [
+          "Cherry is the note our visitors are clicking on most this month: Lancôme's La Vie Est Belle L'Elixir Very Cherry is among the most opened bottles on the site, and Tom Ford's Lost Cherry has been on viral lists for years. The good news for buyers is that there is now a cherry perfume at every price, from under the cost of a lunch to several hundred. This post prices them, cheapest store first, and refreshes daily.",
+        ],
+      },
+      {
+        h: "The two everyone asks about",
+        p: ["Tom Ford Lost Cherry and Lancôme La Vie Est Belle L'Elixir Very Cherry. Both come in several sizes, and the price per millilitre differs a lot between them, so compare the size you actually want."],
+        picks: { title: "Lost Cherry and Very Cherry {region}", match: "lost cherry|la vie est belle.*very cherry|cherry smoke|electric cherry", limit: 10 },
+      },
+      {
+        h: "Designer and celebrity cherry",
+        p: ["Coach Cherry, Sabrina Carpenter's Cherry Baby, Ariana Grande's R.E.M. Cherry Eclipse and DKNY's Very Cherry sit in the middle of the price range and are stocked by many stores, so the gap between the cheapest and the dearest is often wide."],
+        picks: { title: "Designer and celebrity cherry perfumes {region}", match: "coach cherry|cherry baby|cherry eclipse|ice pop very cherry|cherry poppy|cherrysia|midnight cherry|dark cherry", limit: 10 },
+      },
+      {
+        h: "Niche cherry",
+        p: ["Mancera Cherry Cherry, Montale Intense Cherry, BORNTOSTANDOUT Indecent Cherry, Room 1015 Cherry Punk and Electimuss Caspian Cherry. Fewer stores carry these, so check that the store you pick ships to you before you compare the price."],
+        picks: { title: "Niche cherry perfumes {region}", match: "cherry cherry|intense cherry|indecent cherry|cherry punk|caspian cherry|cherry ink|manhattan cherry|latte di cherry|cherry prosecco", limit: 10 },
+      },
+      {
+        h: "Cherry on a small budget",
+        p: ["Lattafa, Afnan, Khadlaj, Maison Alhambra and Paris Corner all make a cherry perfume at a fraction of the luxury price. We do not call any of them a copy of another bottle: they are their own perfumes, priced here like any other. More sweet scents are in [vanilla and gourmand perfumes, priced](/blog/vanilla-and-gourmand-perfumes-priced)."],
+        picks: { title: "Affordable cherry perfumes {region}", match: "mayar cherry|cherry bouquet|cherry blush|intoxicating cherry|cherry cola|sweet cherry|sublime cherry", limit: 10 },
+      },
+      {
+        h: "Which one should you buy?",
+        p: [
+          "If it is a gift and you do not know their taste, buy the one they have named, in the smallest size: a wrong guess in a 100 ml is an expensive mistake. If it is for you and you have not smelled it, try it in a shop first or buy a travel size, then come back for the cheapest full bottle.",
+          "Every row above is matched by the barcode on the box, so the prices are for the same product at each store. The full list of what is popular now is on [the viral perfumes page](/blog/viral-perfumes-priced).",
+        ],
       },
     ],
   },

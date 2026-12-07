@@ -32,12 +32,13 @@ test("a scheduled post is not live before its date, and a live post never links 
   assert.equal(isLive(future!, "2026-10-30"), false);
   assert.equal(isLive(future!, future!.date), true);
   const date = Object.fromEntries(ALL_POSTS.map((p) => [p.slug, p.date]));
+  // A post revised later (`updated`) may link a post that came out by then.
   for (const p of ALL_POSTS)
     for (const s of p.sections ?? [])
       for (const t of s.p)
         for (const m of t.matchAll(/\]\(\/blog\/([^)#?]+)\)/g)) {
           assert.ok(date[m[1]], `${p.slug} links to unknown post ${m[1]}`);
-          assert.ok(date[m[1]] <= p.date, `${p.slug} (${p.date}) links to ${m[1]}, out ${date[m[1]]}`);
+          assert.ok(date[m[1]] <= (p.updated ?? p.date), `${p.slug} (${p.updated ?? p.date}) links to ${m[1]}, out ${date[m[1]]}`);
         }
 });
 
