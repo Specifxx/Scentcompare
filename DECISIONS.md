@@ -2413,3 +2413,20 @@ traffic is thin (159 products with a buy click in 28 days), though it does point
 seed (viral lists and our own buy clicks; Very Cherry leads the clicks). Tables are live picks, so every price is a store's own. No
 "dupe" or copy claims. The vanilla post links both and carries `updated`; the blog test now lets a revised post link a post that was
 out by its `updated` day (it compared against the first publication date only).
+
+## 2026-12-08: only eBay and Amazon stay above the stores
+
+Owner: "all the affiliate price rows are kinda flooding the price rows where you have to scroll a bit to find the actual prices …
+leave just eBay and Amazon". Live on 8 Dec a US product page opened with seven rows before the first store price: eBay, Amazon,
+FragranceX, FragranceNet, Jomashop, Sephora and HottPerfume, five of them with no price and three of them (FragranceX, FragranceNet,
+Jomashop) plain unpaid searches. Thirty days of buy clicks to 8 Dec (Vercel `buy_click`, 3,056 in all): the search-only partner rows
+took 62 (2%), 53 of those to the three unpaid ones and 9 to the two that pay; eBay 220, Amazon 208.
+
+So `PriceRows.tsx` now draws: eBay and Amazon at the top (the cheaper first when it carries the Best price tag); the stores by
+delivered total, with a partner's own feed-priced row ranked among them like a store whose delivery is unknown (by item price, after the
+stores with a known delivered total) and never above the cheapest in-stock store; then
+the search-only partners as one "Also search" line of links under the prices. `priceRows()` and `lib/row-order.ts` (shared with
+the family) are unchanged, and every link keeps its href, rel, `Paid link` label and `buy_click` event (`table_overseas`,
+`quickview_overseas`), so the before and after click share is readable. No A/B test: at 2% of clicks and near-zero earnings the
+downside is smaller than a test could measure. Read `source` and `placement` again on 22 Dec. This overrides the 2026-12-05
+"every paid row at the top" rule for ScentCompare and KaeYoung only.

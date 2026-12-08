@@ -86,7 +86,7 @@ products: never a match, a price order, the cheapest or the alert feed. `tests/h
   price; every link rel sponsored under the tags `inline-ebay` / `inline-amazon`. On phones (below 768px) the eBay tiles also go
   to the phone dock (`AdDock.tsx`: after a scroll, never on a product page, ✕ for the visit; never Amazon, an overlay). Never
   re-add rails or a second block. Otherwise paid links live
-  only in a product's price table, at the top of the table as ordinary price rows, drawn exactly like a store row (2026-12-05: no coloured or larger pinned rows, only the Best price tag and a small Ad tag) and labelled: eBay, Amazon
+  only in a product's price table, drawn exactly like a store row (2026-12-05: no coloured or larger pinned rows, only the Best price tag and a small Ad tag) and labelled. **Only eBay and Amazon sit at the top (owner, 2026-12-08: the partner rows flooded the top, up to seven rows before the first store price):** a partner with its own feed price ranks among the stores like a store whose delivery is unknown (by item price, after the stores with a known delivered total), never above the cheapest store, and the partners that are only a search link are ONE compact "Also search" line under the prices (`PriceRows.tsx`, `tests/mobile-fixes.test.ts`); every link keeps its tag and click event. KaeYoung and ScentCompare only; the other sites keep every paid row on top. The rows: eBay, Amazon
   (hard-coded tags: US `riftcompare-20`, AU `scentcompare-22`, UK `compareempi03-21`, CA `compareempire-20`, EU
   `compareempire-21`), and the retailers in `PARTNERS` (FragranceX, FragranceNet, Perfumania, Sephora, Notino, Scent
   Store, LOOKFANTASTIC, Cult Beauty, Parfumdreams, Sobelia, Adore Beauty, YesStyle), each shown only once its `AFF_*`
