@@ -2430,3 +2430,20 @@ the family) are unchanged, and every link keeps its href, rel, `Paid link` label
 `quickview_overseas`), so the before and after click share is readable. No A/B test: at 2% of clicks and near-zero earnings the
 downside is smaller than a test could measure. Read `source` and `placement` again on 22 Dec. This overrides the 2026-12-05
 "every paid row at the top" rule for ScentCompare and KaeYoung only.
+
+## 2026-12-09: only products with demand are listed (the cost trim)
+
+Owner: "trim scentcompare … and also optimise it a bit so that its only targeting the demand". ScentCompare was the dearest small
+site on Vercel (US$10.60 on 1-8 Dec: Fluid CPU 3.88, ISR writes 3.53) against A$31.25 earned in the four weeks to 8 Dec. The cost
+is pages, not visitors: 14,159 products were listed, the build prebuilds 500, and every daily release empties the page cache, so
+crawlers re-render the other ~13,600 product pages (and `/q/<slug>`) one by one, each a function run and a cache write, and every
+function bundles the 20 MB products.json. The 2026-11-07 stocking rule (3+ stores in a region, or 2+ in two) no longer separated
+anything: 14,153 of 14,159 passed it.
+
+`lib/focus.ts` now lists a product only when it has demand: Search Console shows it found (as before), our own visitors viewed or
+clicked it in 28 days (`data/demand.json`, `ownDemandSlugs`), the shops' best-seller lists or the live seed call it hot
+(`isHotScore`; the import now merges hype.json before the cull), or 7+ stores sell it today in one region (`CORE_STORES`, the
+stocked core that gives search something to find). Measured on the 9 Dec data: 1,986 of 14,159 listed, and all 984 buy clicks of
+the last 28 days were on listed products. Culled pages 301 to their category through the sticky culled.json (URL freeze); history
+keeps every product, so one that gains demand comes back with its chart on the next import. Read the Vercel charges for
+scentcompare a week after the first release with this (from ~17 Dec) and the buy clicks on 22 Dec.

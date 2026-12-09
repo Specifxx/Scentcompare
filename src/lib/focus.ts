@@ -10,6 +10,14 @@
 // Applied by scripts/import.ts after the merge: products.json, the eBay pass, search, lists and the sitemap only see what is
 // listed; history.json keeps every product, so one that qualifies again returns with its chart. A culled slug's URL 301s to its
 // category (data/public/culled.json, lib/culled.ts). PURE (tests/focus.test.ts).
+//
+// Demand only (owner, 2026-12-09: "trim scentcompare … optimise it a bit so that its only targeting the demand"). On 9 Dec 14,159
+// products were listed and almost all of them still passed the stocking rule above (three stores is ordinary for a perfume), so it
+// no longer told demand from catalogue. Each daily release empties the page cache and crawlers re-render those pages one by one:
+// ScentCompare was the dearest small site on Vercel (US$10.60 on 1-8 Dec, CPU 3.88 and ISR writes 3.53) for A$31 earned in four
+// weeks. A product is now listed when people want it: Search Console shows it found, our own visitors viewed or clicked it
+// (data/demand.json, 28 days), the shops' best-seller lists or the live seed call it hot (lib/hype-score.ts), or seven or more
+// stores sell it today in one region (the stocked core, ≈1,000 more). ≈14,200 → ≈2,000. Every culled URL still 301s.
 import type { Product } from "./types";
 
 export const DEMAND_MIN_IMPRESSIONS = 10;
@@ -24,18 +32,31 @@ export function demandSlugs(pages: Record<string, number[]>): Set<string> {
   return out;
 }
 
-/** Widely stocked today: 3+ stores that can sell it in one region, or 2+ in two regions. */
+/** The stocked core (2026-12-09): this many stores selling today in one region lists a product with no other demand signal. */
+export const CORE_STORES = 7;
+
+/** Stocked core: CORE_STORES or more stores that can sell it today in one region (a sold-out store does not count). */
 export function widelyStocked(p: Pick<Product, "offers">): boolean {
-  const counts = Object.values(p.offers).map((o) => new Set((o ?? []).filter((x) => x.st !== "out").map((x) => x.s)).size);
-  return counts.some((n) => n >= 3) || counts.filter((n) => n >= 2).length >= 2;
+  return Object.values(p.offers).some((o) => new Set((o ?? []).filter((x) => x.st !== "out").map((x) => x.s)).size >= CORE_STORES);
 }
 
-/** The listed products, and every culled slug → its category key (its URL 301s there). */
-export function focusCatalog(products: readonly Product[], demand: ReadonlySet<string>) {
+/** Product slugs our own visitors viewed or clicked (data/demand.json, RiftCompare's /api/demand/sc: [28 days, 7 days]). */
+export function ownDemandSlugs(file: { views?: Record<string, number[]>; clicks?: Record<string, number[]> } | null | undefined): Set<string> {
+  const out = new Set<string>();
+  for (const [path, [n = 0] = []] of Object.entries(file?.views ?? {})) {
+    const m = /^\/product\/([^/?#]+)$/.exec(path);
+    if (m && n > 0) out.add(decodeURIComponent(m[1]));
+  }
+  for (const [slug, [n = 0] = []] of Object.entries(file?.clicks ?? {})) if (n > 0) out.add(slug);
+  return out;
+}
+
+/** The listed products, and every culled slug → its category key (its URL 301s there). `demand`: slugs with any demand signal. */
+export function focusCatalog(products: readonly Product[], demand: ReadonlySet<string>, hotEans: ReadonlySet<string> = new Set()) {
   const listed: Product[] = [];
   const culled: Record<string, string> = {};
   for (const p of products) {
-    if (demand.has(p.slug) || widelyStocked(p)) listed.push(p);
+    if (demand.has(p.slug) || hotEans.has(p.ean) || widelyStocked(p)) listed.push(p);
     else culled[p.slug] = p.cat;
   }
   return { listed, culled };

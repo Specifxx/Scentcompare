@@ -4,7 +4,7 @@
 // shows in meta.json, where the ops monitor reads it.
 import { loadDenylist, withoutDenied } from "@/lib/denylist";
 import { execFileSync } from "node:child_process";
-import { demandSlugs, focusCatalog, stickyCulled } from "@/lib/focus";
+import { demandSlugs, focusCatalog, ownDemandSlugs, stickyCulled } from "@/lib/focus";
 import { categoryOf } from "@/lib/title";
 import fs from "node:fs";
 import path from "node:path";
@@ -19,7 +19,8 @@ import { packProducts, unpackProducts } from "@/lib/products-file";
 import type { History, Listing, Meta, StoreRun } from "@/lib/types";
 import { CARRY_HOURS, stampReads } from "@/lib/import/carry";
 import { readBestSellers } from "@/lib/import/bestsellers";
-import { mergeHype, type HypeFile } from "@/lib/hype-score";
+import { hypeScores, isHotScore, mergeHype, type HypeFile } from "@/lib/hype-score";
+import { HYPE_SEEDS } from "@/content/hype-seed";
 import { buildNotes, type NotesFile } from "@/lib/notes";
 
 const DATA = path.join(process.cwd(), "data");
@@ -138,10 +139,15 @@ async function main() {
     console.error(`Products fell from ${prevMerged} to ${merged.length}; not publishing.`);
     process.exit(1);
   }
-  // The low-traction cull (lib/focus.ts): only widely stocked products, or ones people find through search, are listed.
+  // The demand cull (lib/focus.ts, owner 2026-12-09): listed only when people find it in search, our visitors viewed or clicked
+  // it, the shops call it hot, or the stocked core (7+ stores in one region) carries it.
   const demand = readDemand();
-  const { listed: products, culled } = focusCatalog(merged, demand);
-  console.log(`focus: ${products.length} of ${merged.length} products listed`);
+  const own = ownDemandSlugs(read<Parameters<typeof ownDemandSlugs>[0]>("demand.json", null));
+  const hype = mergeHype(read<HypeFile | null>("public/hype.json", null), hypeRead, today);
+  const scores = hypeScores(merged, hype, HYPE_SEEDS, today);
+  const hotEans = new Set(merged.filter((f) => isHotScore(scores.get(f.ean))).map((f) => f.ean));
+  const { listed: products, culled } = focusCatalog(merged, new Set([...demand, ...own]), hotEans);
+  console.log(`focus: ${products.length} of ${merged.length} products listed (search ${demand.size}, own visitors ${own.size}, hot ${hotEans.size})`);
   // History keeps every merged product, so a product that is listed again returns with its chart.
   const history = recordHistory(read<History>("public/history.json", {}), merged, today);
 
@@ -157,7 +163,6 @@ async function main() {
   // Which listed product pages Search Console shows people finding: they keep asking to be indexed (lib/index-tiers.ts).
   write("public/search-demand.json", [...demand].filter((s) => listedSlugs.has(s)).sort(), true);
   write("public/history.json", history);
-  const hype = mergeHype(read<HypeFile | null>("public/hype.json", null), hypeRead, today);
   write("public/hype.json", hype);
   console.log(`hype: ${Object.keys(hypeRead).length} stores' best-seller lists read today, ${Object.keys(hype.lists).length} in use`);
   write("public/notes.json", notes);
