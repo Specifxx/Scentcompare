@@ -81,9 +81,17 @@ jobs:
           pattern: pages-*
           merge-multiple: true
           path: data/state/pages/
+      # Hub pages that vanish when the catalogue shrinks keep a redirect (lib/retired-hubs.ts). Never fatal: prices come first.
+      - name: Hub pages as released (only the first time)
+        continue-on-error: true
+        run: npx tsx scripts/hub-pages.ts before
       - name: Stores
         if: github.event_name != 'workflow_dispatch' || inputs.stores
         run: npx tsx scripts/import.ts
+      - name: Hub pages that left keep a redirect
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: npx tsx scripts/hub-pages.ts after
       - name: Partner feeds (Stylevana, The Beauty Store and HottPerfume through Awin; every run, eBay-only ones too; a no-op until its secret exists)
         env:
           AWIN_FEED_STYLEVANA: ${{ secrets.AWIN_FEED_STYLEVANA }}

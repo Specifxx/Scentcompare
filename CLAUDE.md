@@ -59,6 +59,11 @@ Previews build only with `[preview]`, when the owner asks. `claude/*` and `ccr-*
 - A product gets a page only when 2+ stores in one region sell it (`SITE.minStoresPerRegion`). With 3+ stores,
   prices under 40% or over 250% of the median are dropped. Mirrors (one stock, two domains) count once.
 - The house is the Shopify vendor, folded by `src/lib/brand.ts` (aliases: YSL, Rabanne, MFK, Dolce & Gabbana…).
+- **Only products with demand are listed (owner, 2026-12-09; `lib/focus.ts`):** Search Console demand, our own visitors' views or
+  clicks (`data/demand.json`), hot, or seven stores selling in one region (kept down to five once in). A culled product URL is
+  redirected to its category by `product/[slug]/layout.tsx` (the layout sets the status, not the page), and a brand, note, "smells
+  like" or category `/page/<n>` URL that is no longer a page by `next.config.js` (`data/public/retired-hubs.json`,
+  `scripts/hub-pages.ts`). Never redirect by throwing from a prerendered page: its Location header is lost. `tests/focus.test.ts`.
 - Real stores only, never marketplaces (counterfeits). Stores live in `src/content/stores.ts`; read two at a time;
   a 403, 429 or captcha stops that store (never worked around). Prices are never converted between currencies; a
   store whose own currency is not its region's is skipped. Slugs are kept forever (`data/state/slugs.json`).
