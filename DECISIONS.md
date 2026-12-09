@@ -2447,3 +2447,34 @@ stocked core that gives search something to find). Measured on the 9 Dec data: 1
 the last 28 days were on listed products. Culled pages 301 to their category through the sticky culled.json (URL freeze); history
 keeps every product, so one that gains demand comes back with its chart on the next import. Read the Vercel charges for
 scentcompare a week after the first release with this (from ~17 Dec) and the buy clicks on 22 Dec.
+
+## 2026-12-09: review of the demand cull: old URLs really redirect, hub pages keep a redirect, the core does not flap
+
+The Fable review of the cull above (owner's big-change rule), tested on a local production build of the 9 Dec data before the
+first release with it. Four things were wrong or fragile, all fixed in one change:
+
+- **Every culled product URL answered 404, not a redirect.** `product/[slug]/layout.tsx` called `notFound()` for any slug the
+  release does not know, and it decides the status before the page's own `permanentRedirect(culledTarget(...))` can run. This
+  was already true for the ~30,000 slugs culled before; the demand cull would have added 12,173 more that night. The layout now
+  redirects a culled slug itself, then 404s the rest (`tests/cost-rules.test.ts`, `tests/focus.test.ts`).
+- **780 hub pages would have become 404s**: 431 brand pages (a brand page needs three listed products; `/brands/chanel` was one),
+  7 note pages, 90 "smells like" pages and 252 category `/page/<n>` URLs. 2 to 6 a day were already vanishing before the cull.
+  `scripts/hub-pages.ts` (import.yml, before and after the store import) keeps `data/public/retired-hubs.json`: what is live,
+  and every hub URL ever published that is not live now. `next.config.js` turns the retired ones into a dozen permanent redirects
+  to their index (`retired-hub-redirects.js`, many slugs per rule). Config redirects on purpose: a real Location at the edge and
+  no function. A page that throws a redirect while it is prerendered is stored by Next 14.2 as a 308 with no Location header.
+- **The stocked core flapped.** 880 products sit at six stores and 540 at seven; over 4-8 Dec 14 to 50 a day crossed the line
+  each way, so their URLs would have swung between a page and a redirect. A product in the core now stays until it falls under
+  five stores (`CORE_KEEP_STORES`; `data/state/focus.json` carries yesterday's core): on those five days none would have left.
+- **A broken demand reading would have culled the pages that earn.** With the Search Console branch unreadable, or the demand API
+  answering with a few rows, demand slugs with under seven stores would 301 until the next good read. When today's demand is
+  under half of the last run's, the last run's is kept as well (`steadyDemand`), with a warning in the import log.
+
+The ops monitor's new "Old URLs redirect" check asks four culled products and one retired brand, note and "smells like" page
+every run and fails on a 404, or on a redirect with no Location. Still to confirm on the live site after the first release: that
+Vercel keeps the Location header when it serves a culled product's redirect from its cache (Next's own cache drops it on a
+repeat visit; the check above reads exactly that).
+
+Search risk, measured from the 56-day Search Console file: the site had 40 clicks and 2,568 impressions in all. The culled
+product pages had 0 clicks and 1,078 impressions; the retired hubs 0 clicks and 143. Google had not opened the December core
+update on 7 Dec; the cull is a structural change, so nothing else structural ships here until that rollout has ended.

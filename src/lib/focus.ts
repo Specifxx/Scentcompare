@@ -35,9 +35,31 @@ export function demandSlugs(pages: Record<string, number[]>): Set<string> {
 /** The stocked core (2026-12-09): this many stores selling today in one region lists a product with no other demand signal. */
 export const CORE_STORES = 7;
 
-/** Stocked core: CORE_STORES or more stores that can sell it today in one region (a sold-out store does not count). */
+/**
+ * A product already in the stocked core stays until it falls under this many stores (review, 2026-12-09). Without it the core
+ * flapped: over 4-8 Dec, 14 to 50 products a day crossed the line of seven in each direction (880 sit at six stores, 540 at
+ * seven), so their URLs would have swung between a page and a 301 day by day. Kept at five, none of them left.
+ */
+export const CORE_KEEP_STORES = 5;
+
+/** The most stores that can sell it today in any one region (a sold-out store does not count, a store listing twice counts once). */
+export function storesSelling(p: Pick<Product, "offers">): number {
+  return Math.max(0, ...Object.values(p.offers).map((o) => new Set((o ?? []).filter((x) => x.st !== "out").map((x) => x.s)).size));
+}
+
+/** Stocked core: CORE_STORES or more stores that can sell it today in one region. */
 export function widelyStocked(p: Pick<Product, "offers">): boolean {
-  return Object.values(p.offers).some((o) => new Set((o ?? []).filter((x) => x.st !== "out").map((x) => x.s)).size >= CORE_STORES);
+  return storesSelling(p) >= CORE_STORES;
+}
+
+/**
+ * A demand reading that collapsed is a broken reading, not vanished demand (review, 2026-12-09): the Search Console branch
+ * unreadable, or RiftCompare's demand API answering "partial" with a few rows, would otherwise 301 the very pages people
+ * visit and buy from until the next good read. Under half of the last run's demand slugs: the last run's are kept as well.
+ */
+export function steadyDemand(today: ReadonlySet<string>, last: readonly string[]): { demand: Set<string>; carried: boolean } {
+  const carried = last.length >= 20 && today.size < last.length / 2;
+  return { demand: carried ? new Set([...today, ...last]) : new Set(today), carried };
 }
 
 /** Product slugs our own visitors viewed or clicked (data/demand.json, RiftCompare's /api/demand/sc: [28 days, 7 days]). */
@@ -52,14 +74,24 @@ export function ownDemandSlugs(file: { views?: Record<string, number[]>; clicks?
 }
 
 /** The listed products, and every culled slug → its category key (its URL 301s there). `demand`: slugs with any demand signal. */
-export function focusCatalog(products: readonly Product[], demand: ReadonlySet<string>, hotEans: ReadonlySet<string> = new Set()) {
+/** `lastCore`: the slugs the last run listed as stocked core; they stay down to CORE_KEEP_STORES. `core`: today's, for the next run. */
+export function focusCatalog(
+  products: readonly Product[],
+  demand: ReadonlySet<string>,
+  hotEans: ReadonlySet<string> = new Set(),
+  lastCore: ReadonlySet<string> = new Set(),
+) {
   const listed: Product[] = [];
   const culled: Record<string, string> = {};
+  const core: string[] = [];
   for (const p of products) {
-    if (demand.has(p.slug) || hotEans.has(p.ean) || widelyStocked(p)) listed.push(p);
+    const n = storesSelling(p);
+    const inCore = n >= CORE_STORES || (lastCore.has(p.slug) && n >= CORE_KEEP_STORES);
+    if (inCore) core.push(p.slug);
+    if (inCore || demand.has(p.slug) || hotEans.has(p.ean)) listed.push(p);
     else culled[p.slug] = p.cat;
   }
-  return { listed, culled };
+  return { listed, culled, core: core.sort() };
 }
 
 /**

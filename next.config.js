@@ -2,6 +2,8 @@
 // Cost notes (DECISIONS.md "A fully static site"): every page is prerendered at
 // the day's one [deploy] build from the committed data/, so a visit is a CDN
 // file, never a function. The only function is eBay's account-deletion hook.
+const { readHubRedirects } = require("./retired-hub-redirects");
+
 module.exports = {
   reactStrictMode: true,
   poweredByHeader: false,
@@ -26,6 +28,11 @@ module.exports = {
       { source: "/account-service/oauth/:provider(google|discord)", destination: "https://riftcompare.com/api/sister-premium/oauth/:provider" },
       { source: "/account-service/oauth/:provider(google|discord)/callback", destination: "https://riftcompare.com/api/auth/oauth/:provider/callback" },
     ];
+  },
+  // Brand, note, "smells like" and category /page/<n> URLs that were pages once and are not now (retired-hub-redirects.js):
+  // a real 308 to their index at the edge, a handful of rules. Nothing else is redirected here.
+  async redirects() {
+    return readHubRedirects();
   },
   async headers() {
     return [

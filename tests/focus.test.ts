@@ -2,7 +2,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { CORE_STORES, demandSlugs, focusCatalog, ownDemandSlugs, widelyStocked } from "../src/lib/focus";
+import { createRequire } from "node:module";
+import { CORE_KEEP_STORES, CORE_STORES, demandSlugs, focusCatalog, ownDemandSlugs, steadyDemand, widelyStocked } from "../src/lib/focus";
+import { retireHubs } from "../src/lib/retired-hubs";
 import type { Offer, Product } from "../src/lib/types";
 
 const o = (s: string, st: Offer["st"] = "in"): Offer => ({ s, p: 1000, st, u: "https://x" });
@@ -38,7 +40,9 @@ test("our own visitors' views and buy clicks count as demand; zero counts and ot
 test("the import applies it, the half-size guard reads the merged count, and a culled page 301s", () => {
   const imp = fs.readFileSync("scripts/import.ts", "utf8");
   assert.match(imp, /const demand = readDemand\(\);/);
-  assert.match(imp, /focusCatalog\(merged, new Set\(\[\.\.\.demand, \.\.\.own\]\), hotEans\)/);
+  assert.match(imp, /steadyDemand\(new Set\(\[\.\.\.demand, \.\.\.own\]\), last\.demand \?\? \[\]\)/);
+  assert.match(imp, /focusCatalog\(merged, steady\.demand, hotEans, new Set\(last\.core \?\? \[\]\)\)/);
+  assert.match(imp, /write\("state\/focus\.json", \{ core, demand: /);
   assert.match(imp, /ownDemandSlugs\(read<.+>\("demand\.json", null\)\)/);
   assert.match(imp, /prevMeta\?\.merged \?\? prevProducts\.length/);
   assert.match(imp, /\}\), merged, today\);/);
@@ -51,4 +55,69 @@ test("the 301 map is sticky: a product that leaves the merge keeps a target, a r
   assert.deepEqual(map, { "ever-eau-de-parfum": "guess", gone: "unisex", old: "women", today: "men" });
   const imp = fs.readFileSync("scripts/import.ts", "utf8");
   assert.match(imp, /stickyCulled\(culled, listedSlugs, read<Record<string, string>>\("public\/culled\.json", \{\}\), prevProducts, Object\.values\(state\.slugs\)/);
+});
+
+test("the stocked core does not flap: a product in it yesterday stays down to five stores, a new one still needs seven", () => {
+  assert.equal(CORE_KEEP_STORES, 5);
+  const day = [P("was6", { US: stores(6) }), P("was5", { US: stores(5) }), P("was4", { US: stores(4) }), P("new6", { US: stores(6) }), P("seven", { US: stores(7) })];
+  const { listed, culled, core } = focusCatalog(day, new Set(), new Set(), new Set(["was6", "was5", "was4"]));
+  assert.deepEqual(listed.map((p) => p.slug), ["was6", "was5", "seven"]);
+  assert.deepEqual(Object.keys(culled), ["was4", "new6"]);
+  assert.deepEqual(core, ["seven", "was5", "was6"], "what the next run keeps");
+  assert.deepEqual(focusCatalog([P("d", { US: stores(1) })], new Set(["d"])).core, [], "a page kept by demand alone is not core");
+});
+
+test("a collapsed demand reading keeps the last run's demand; an ordinary day replaces it", () => {
+  const last = Array.from({ length: 200 }, (_, i) => `p${i}`);
+  const broken = steadyDemand(new Set(["p1", "x"]), last);
+  assert.equal(broken.carried, true);
+  assert.equal(broken.demand.size, 201);
+  const ok = steadyDemand(new Set(last.slice(0, 150)), last);
+  assert.equal(ok.carried, false);
+  assert.equal(ok.demand.size, 150);
+  assert.equal(steadyDemand(new Set(), ["a", "b"]).carried, false, "too few to judge (the first runs)");
+});
+
+test("a culled product URL is redirected by the layout, which is what sets the status (the page streams)", () => {
+  const layout = fs.readFileSync("src/app/product/[slug]/layout.tsx", "utf8");
+  assert.ok(layout.indexOf("permanentRedirect(to)") > 0 && layout.indexOf("permanentRedirect(to)") < layout.indexOf("notFound();"), "redirect before the 404");
+});
+
+test("hub pages that vanish keep a redirect: retired = ever published and not live now; one that returns leaves", () => {
+  const h = (brands: string[], n = 3) => ({ brands, notes: ["rose"], smells: ["s1"], catPages: { women: n } });
+  const d1 = retireHubs(null, h(["chanel", "dior", "kenzo"], 87));
+  assert.deepEqual(d1.retired.brands, []);
+  const d2 = retireHubs(d1, { ...h(["dior"], 15), notes: [], smells: ["s2"] });
+  assert.deepEqual(d2.retired.brands, ["chanel", "kenzo"]);
+  assert.deepEqual(d2.retired.notes, ["rose"]);
+  assert.deepEqual(d2.retired.smells, ["s1"]);
+  assert.equal(d2.retired.catPages.women, 87, "the highest page ever published");
+  const d3 = retireHubs(d2, h(["dior", "chanel"], 16));
+  assert.deepEqual(d3.retired.brands, ["kenzo"], "a brand that is back is a page again; one still gone stays retired");
+  assert.equal(d3.retired.catPages.women, 87);
+  // next.config.js serves them: a few rules with many slugs each, a real Location, and never a rule over a live page.
+  const { hubRedirects, MAX_SOURCE } = createRequire(import.meta.url)("../retired-hub-redirects.js");
+  const rules = hubRedirects(d2) as { source: string; destination: string; permanent: boolean }[];
+  assert.deepEqual(rules, [
+    { source: "/brands/:slug(chanel|kenzo)", destination: "/brands", permanent: true },
+    { source: "/notes/:slug(rose)", destination: "/notes", permanent: true },
+    { source: "/smells-like/:slug(s1)", destination: "/smells-like", permanent: true },
+    { source: `/women/page/:n(${Array.from({ length: 72 }, (_, i) => i + 16).join("|")})`, destination: "/women", permanent: true },
+  ]);
+  assert.deepEqual(hubRedirects({ live: h(["chanel"]), retired: { ...h(["chanel", "bad slug", "ok"]), notes: [], smells: [] } }).map((r: { source: string }) => r.source), ["/brands/:slug(ok)"]);
+  const many = hubRedirects({ live: h([]), retired: { ...h(Array.from({ length: 600 }, (_, i) => `brand-number-${i}`)), notes: [], smells: [] } });
+  assert.ok(many.length > 1 && many.length < 10 && many.every((r: { source: string }) => r.source.length <= MAX_SOURCE + 40), "chunked into a few rules");
+  assert.deepEqual(hubRedirects(null), []);
+  assert.match(fs.readFileSync("next.config.js", "utf8"), /async redirects\(\) \{\s+return readHubRedirects\(\);/);
+  const wf = fs.readFileSync(".github/workflows/import.yml", "utf8");
+  assert.ok(wf.indexOf("hub-pages.ts before") < wf.indexOf("scripts/import.ts") && wf.indexOf("scripts/import.ts") < wf.indexOf("hub-pages.ts after"));
+});
+
+test("the ops monitor fails on an old URL that is a 404 or a redirect without its Location", async () => {
+  const { judgeOldUrls } = await import("../scripts/ops-monitor");
+  assert.equal(judgeOldUrls([["/product/a", 308, "/women"], ["/brands/b", 308, "/brands"], ["/product/c", 200, null]]).status, "ok");
+  assert.match(judgeOldUrls([["/product/a", 404, null]]).detail, /\/product\/a: HTTP 404/);
+  assert.equal(judgeOldUrls([["/product/a", 308, null]]).status, "fail");
+  assert.match(judgeOldUrls([["/product/a", 308, null]]).detail, /no Location/);
+  assert.equal(judgeOldUrls([]).status, "ok");
 });
