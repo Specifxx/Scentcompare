@@ -18,6 +18,7 @@ import { Footer } from "@/components/Footer";
 import { IconSprite } from "@/components/IconSprite";
 import { QuickView } from "@/components/QuickView";
 import { RailDock } from "@/components/InlineAds";
+import { PhoneTopAd } from "@/components/PhoneTopAd";
 import { SideRails } from "@/components/SideRails";
 import { DealsPopup } from "@/components/DealsPopup";
 import { RateCard } from "@/components/site-reviews/RateCard";
@@ -94,6 +95,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <HolidayStrip />
         <div className="flex">
           <main id="main" className="min-w-0 flex-1 pb-6">
+            {/* Phones: one eBay row at the top, in the first screen (owner, 2026-12-10; components/PhoneTopAd.tsx). */}
+            <PhoneTopAd />
             {children}
           </main>
         </div>
