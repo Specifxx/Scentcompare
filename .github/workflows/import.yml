@@ -85,6 +85,13 @@ jobs:
       - name: Hub pages as released (only the first time)
         continue-on-error: true
         run: npx tsx scripts/hub-pages.ts before
+      # The home pages' ranking input (src/lib/home-rank.ts, DECISIONS.md 2026-11-18): product page views and buy clicks per
+      # item, last 28 and 7 days, from RiftCompare's /api/demand/sc, written into the data commit below.
+      #  Before the store import (2026-12-10): the demand cull reads this file, and a day-old copy culled 22 products clicked that day.
+      #  Never fatal: a failed fetch keeps yesterday's file and the home page keeps its order.
+      - name: Home page demand
+        continue-on-error: true
+        run: DEMAND_WRITE_ONLY=1 bash scripts/pull-demand.sh sc data/demand.json
       - name: Stores
         if: github.event_name != 'workflow_dispatch' || inputs.stores
         run: npx tsx scripts/import.ts
@@ -136,13 +143,6 @@ jobs:
         if: ${{ !cancelled() }}
         continue-on-error: true
         run: npx tsx scripts/codes.ts
-      # The home pages' ranking input (src/lib/home-rank.ts, DECISIONS.md 2026-11-18): product page views and buy clicks per
-      # item, last 28 and 7 days, from RiftCompare's /api/demand/sc, written into the data commit below.
-      #  Never fatal: a failed fetch keeps yesterday's file and the home page keeps its order.
-      - name: Home page demand
-        if: ${{ !cancelled() }}
-        continue-on-error: true
-        run: DEMAND_WRITE_ONLY=1 bash scripts/pull-demand.sh sc data/demand.json
       - name: Commit data (this commit is the daily release)
         run: |
           set -euo pipefail

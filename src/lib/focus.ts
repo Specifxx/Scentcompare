@@ -62,6 +62,24 @@ export function steadyDemand(today: ReadonlySet<string>, last: readonly string[]
   return { demand: carried ? new Set([...today, ...last]) : new Set(today), carried };
 }
 
+/** Days a product stays listed after a demand reading last named it. */
+export const DEMAND_KEEP_DAYS = 28;
+
+/**
+ * Demand is remembered, not re-read from scratch (live check, 2026-12-10): RiftCompare's demand API answers with about 160
+ * clicked products and about a third of them change from one day to the next (48 left the 9 Dec reading, 22 came in, most
+ * with a click that week), so a product people buy from was listed one day and redirected the next. Every slug a reading
+ * names is kept for DEMAND_KEEP_DAYS after the last reading that named it. `seen`: slug → that day (state/focus.json).
+ */
+export function rememberDemand(today: ReadonlySet<string>, seen: Readonly<Record<string, string>>, day: string, keepDays = DEMAND_KEEP_DAYS) {
+  const floor = new Date(Date.parse(`${day}T00:00:00Z`) - keepDays * 86_400_000).toISOString().slice(0, 10);
+  const out: Record<string, string> = {};
+  for (const [s, d] of Object.entries(seen)) if (/^\d{4}-\d{2}-\d{2}$/.test(d) && d > floor && d <= day) out[s] = d;
+  for (const s of today) out[s] = day;
+  const sorted = Object.fromEntries(Object.entries(out).sort(([a], [b]) => (a < b ? -1 : 1)));
+  return { demand: new Set(Object.keys(sorted)), seen: sorted };
+}
+
 /** Product slugs our own visitors viewed or clicked (data/demand.json, RiftCompare's /api/demand/sc: [28 days, 7 days]). */
 export function ownDemandSlugs(file: { views?: Record<string, number[]>; clicks?: Record<string, number[]> } | null | undefined): Set<string> {
   const out = new Set<string>();

@@ -2487,3 +2487,17 @@ rows of a price table, a scroll down. Below 768px ONE eBay-only line now sits at
 Amazon (no Amazon in strips), small Ad label, rel sponsored, its own tag so it reads apart, never fixed, no prompt. It supersedes, on
 phones only, the 2026-11-13 rule that the one ad block sits below the main content. Placement only, no copy, URL or metadata change
 (Google's spam update runs to about 22 Dec). Switch: `PHONE_TOP_ON` / `DEAL_STRIP_PHONE_ON`. Read 22 Dec with the other sites' phone read.
+
+## 2026-12-10: demand is remembered for 28 days, and read before the import (live check of the cull)
+
+The first culled release (2,195 of 38,316 merged products listed) checked out live: culled product URLs and retired hub URLs
+redirect with a Location on first and repeat visits, the top-clicked pages show prices, the sitemap lists only live pages.
+One thing was wrong. RiftCompare's demand API answers with about 160 clicked products, and about a third change from one
+day to the next: 48 left the 9 Dec reading and 22 came in, most with a buy click that same week. The import also read the
+file BEFORE the workflow refreshed it, so 22 products people had clicked that day were culled. A product that earns was
+going to be listed one day and redirected the next.
+
+- `rememberDemand` (`lib/focus.ts`): every slug a demand reading names stays for `DEMAND_KEEP_DAYS` (28) after the last
+  reading that named it (`seen` in `data/state/focus.json`; seeded from the last run's demand slugs).
+- `import.yml`: "Home page demand" now runs before "Stores", so the cull reads today's clicks.
+- `steadyDemand` still guards a collapsed reading. `tests/focus.test.ts`.
