@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { createRequire } from "node:module";
-import { CORE_KEEP_STORES, CORE_STORES, demandSlugs, focusCatalog, ownDemandSlugs, steadyDemand, widelyStocked } from "../src/lib/focus";
+import { CORE_KEEP_STORES, CORE_STORES, demandSlugs, focusCatalog, ownDemandSlugs, rememberDemand, steadyDemand, widelyStocked } from "../src/lib/focus";
 import { retireHubs } from "../src/lib/retired-hubs";
 import type { Offer, Product } from "../src/lib/types";
 
@@ -40,7 +40,11 @@ test("our own visitors' views and buy clicks count as demand; zero counts and ot
 test("the import applies it, the half-size guard reads the merged count, and a culled page 301s", () => {
   const imp = fs.readFileSync("scripts/import.ts", "utf8");
   assert.match(imp, /const demand = readDemand\(\);/);
-  assert.match(imp, /steadyDemand\(new Set\(\[\.\.\.demand, \.\.\.own\]\), last\.demand \?\? \[\]\)/);
+  assert.match(imp, /rememberDemand\(new Set\(\[\.\.\.demand, \.\.\.own\]\), seenBefore, today\)/);
+  assert.match(imp, /steadyDemand\(remembered\.demand, last\.demand \?\? \[\]\)/);
+  // The cull reads today's clicks: the demand file is pulled before the store import.
+  const wf = fs.readFileSync(".github/workflows/import.yml", "utf8");
+  assert.ok(wf.indexOf("name: Home page demand") < wf.indexOf("name: Stores\n"));
   assert.match(imp, /focusCatalog\(merged, steady\.demand, hotEans, new Set\(last\.core \?\? \[\]\)\)/);
   assert.match(imp, /write\("state\/focus\.json", \{ core, demand: /);
   assert.match(imp, /ownDemandSlugs\(read<.+>\("demand\.json", null\)\)/);
@@ -120,4 +124,17 @@ test("the ops monitor fails on an old URL that is a 404 or a redirect without it
   assert.equal(judgeOldUrls([["/product/a", 308, null]]).status, "fail");
   assert.match(judgeOldUrls([["/product/a", 308, null]]).detail, /no Location/);
   assert.equal(judgeOldUrls([]).status, "ok");
+});
+
+test("demand is remembered for 28 days after the last reading that named a product", () => {
+  // The demand API names a different 160 products each day: a product clicked on the 9th and missing on the 10th stays listed.
+  const day1 = rememberDemand(new Set(["a", "b"]), {}, "2026-12-09");
+  assert.deepEqual(day1.seen, { a: "2026-12-09", b: "2026-12-09" });
+  const day2 = rememberDemand(new Set(["b", "c"]), day1.seen, "2026-12-10");
+  assert.deepEqual([...day2.demand], ["a", "b", "c"]);
+  assert.deepEqual(day2.seen, { a: "2026-12-09", b: "2026-12-10", c: "2026-12-10" });
+  // 28 days after its last reading a slug is forgotten; a bad date in the state file is dropped, never kept for ever.
+  const later = rememberDemand(new Set(), { ...day2.seen, x: "soon", y: "2027-03-01" }, "2027-01-06");
+  assert.deepEqual(later.seen, { b: "2026-12-10", c: "2026-12-10" });
+  assert.deepEqual(rememberDemand(new Set(), later.seen, "2027-01-07").seen, {});
 });

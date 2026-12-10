@@ -4,7 +4,7 @@
 // shows in meta.json, where the ops monitor reads it.
 import { loadDenylist, withoutDenied } from "@/lib/denylist";
 import { execFileSync } from "node:child_process";
-import { demandSlugs, focusCatalog, ownDemandSlugs, steadyDemand, stickyCulled } from "@/lib/focus";
+import { demandSlugs, focusCatalog, ownDemandSlugs, rememberDemand, steadyDemand, stickyCulled } from "@/lib/focus";
 import { categoryOf } from "@/lib/title";
 import fs from "node:fs";
 import path from "node:path";
@@ -148,11 +148,15 @@ async function main() {
   const hotEans = new Set(merged.filter((f) => isHotScore(scores.get(f.ean))).map((f) => f.ean));
   // state/focus.json: what the last run listed as stocked core (it stays down to CORE_KEEP_STORES, so the line of seven does
   // not flap) and its demand slugs (kept as well when today's reading collapsed: a broken read must not 301 the pages that earn).
-  const last = read<{ core?: string[]; demand?: string[] }>("state/focus.json", {});
-  const steady = steadyDemand(new Set([...demand, ...own]), last.demand ?? []);
+  const last = read<{ core?: string[]; demand?: string[]; seen?: Record<string, string> }>("state/focus.json", {});
+  // Remembered demand (rememberDemand): the demand API names a different 160 products each day, so a slug stays 28 days after
+  // the last reading that named it. A state file from before `seen` existed seeds it with the last run's demand slugs.
+  const seenBefore = last.seen ?? Object.fromEntries((last.demand ?? []).map((s) => [s, today]));
+  const remembered = rememberDemand(new Set([...demand, ...own]), seenBefore, today);
+  const steady = steadyDemand(remembered.demand, last.demand ?? []);
   if (steady.carried) console.log(`::warning::focus: today's demand reading (${demand.size + own.size}) is under half of the last run's (${last.demand?.length}); the last run's demand is kept too.`);
   const { listed: products, culled, core } = focusCatalog(merged, steady.demand, hotEans, new Set(last.core ?? []));
-  console.log(`focus: ${products.length} of ${merged.length} products listed (search ${demand.size}, own visitors ${own.size}, hot ${hotEans.size}, stocked core ${core.length})`);
+  console.log(`focus: ${products.length} of ${merged.length} products listed (search ${demand.size}, own visitors ${own.size}, remembered demand ${remembered.demand.size}, hot ${hotEans.size}, stocked core ${core.length})`);
   // History keeps every merged product, so a product that is listed again returns with its chart.
   const history = recordHistory(read<History>("public/history.json", {}), merged, today);
 
@@ -174,7 +178,7 @@ async function main() {
   write("public/meta.json", meta, true);
   write("state/barcodes.json", cache);
   write("state/slugs.json", state.slugs, true);
-  write("state/focus.json", { core, demand: [...steady.demand].filter((s) => listedSlugs.has(s)).sort() });
+  write("state/focus.json", { core, demand: [...steady.demand].filter((s) => listedSlugs.has(s)).sort(), seen: remembered.seen });
   write("state/first-seen.json", state.first, true);
   console.log(`\n${products.length} products from ${listings.length} listings (${Object.values(runs).filter((r) => !r.ok).length} store(s) failed, ${PRODUCT_LOOKUPS_PER_RUN - budget.lookups} barcode lookups, ${Object.keys(notes).length} with notes).`);
 }
