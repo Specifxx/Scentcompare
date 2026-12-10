@@ -1,7 +1,7 @@
 {
- "updatedAt": "2026-12-08T20:57:15.687Z",
- "products": 14159,
- "merged": 39436,
+ "updatedAt": "2026-12-09T23:29:27.795Z",
+ "products": 2195,
+ "merged": 38316,
  "stores": {
   "scentrabbit": {
    "ok": true,
@@ -15,24 +15,24 @@
     "mystery": 1
    },
    "noEan": 191,
-   "ms": 10547,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 10366,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "fragrancevault": {
    "ok": true,
-   "listings": 2485,
+   "listings": 2486,
    "matched": 1580,
    "refused": {
-    "decant": 1858,
+    "decant": 1859,
     "bundle": 13,
     "tester": 488,
     "pre-owned": 27,
     "not-fragrance": 84,
     "damaged": 4
    },
-   "noEan": 1195,
-   "ms": 11870,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 1199,
+   "ms": 14121,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "scentsplit": {
    "ok": true,
@@ -45,25 +45,8 @@
     "dupe": 4
    },
    "noEan": 33617,
-   "ms": 57866,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
-  },
-  "rafaelos": {
-   "ok": true,
-   "listings": 7123,
-   "matched": 7237,
-   "refused": {
-    "tester": 258,
-    "bundle": 567,
-    "dupe": 13,
-    "mystery": 3,
-    "decant": 6,
-    "not-fragrance": 6,
-    "no-price": 1
-   },
-   "noEan": 1736,
-   "ms": 45291,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 59340,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "olfactoryfactoryllc": {
    "ok": true,
@@ -79,8 +62,53 @@
     "not-fragrance": 101
    },
    "noEan": 4326,
-   "ms": 257123,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 66679,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
+  },
+  "rafaelos": {
+   "ok": true,
+   "listings": 7123,
+   "matched": 7237,
+   "refused": {
+    "tester": 258,
+    "bundle": 567,
+    "dupe": 13,
+    "mystery": 3,
+    "decant": 6,
+    "not-fragrance": 6,
+    "no-price": 1
+   },
+   "noEan": 1736,
+   "ms": 44796,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
+  },
+  "fragranceoutlet": {
+   "ok": true,
+   "listings": 4836,
+   "matched": 5773,
+   "refused": {
+    "tester": 183,
+    "decant": 13,
+    "bundle": 3,
+    "mystery": 3
+   },
+   "noEan": 423,
+   "ms": 32524,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
+  },
+  "fragrancemarket": {
+   "ok": true,
+   "listings": 4608,
+   "matched": 5526,
+   "refused": {
+    "tester": 178,
+    "decant": 12,
+    "bundle": 4,
+    "mystery": 3
+   },
+   "noEan": 408,
+   "ms": 32366,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "perfumeoutlet": {
    "ok": true,
@@ -96,36 +124,8 @@
     "not-fragrance": 1
    },
    "noEan": 1604,
-   "ms": 469909,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
-  },
-  "fragranceoutlet": {
-   "ok": true,
-   "listings": 4836,
-   "matched": 5773,
-   "refused": {
-    "tester": 182,
-    "decant": 13,
-    "bundle": 3,
-    "mystery": 3
-   },
-   "noEan": 423,
-   "ms": 386630,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
-  },
-  "fragrancemarket": {
-   "ok": true,
-   "listings": 4608,
-   "matched": 5526,
-   "refused": {
-    "tester": 177,
-    "decant": 12,
-    "bundle": 4,
-    "mystery": 3
-   },
-   "noEan": 408,
-   "ms": 391549,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 81964,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "perfumeplusoutlet": {
    "ok": true,
@@ -135,13 +135,28 @@
     "decant": 5
    },
    "noEan": 604,
-   "ms": 549861,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 10473,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
+  },
+  "zgoperfumery": {
+   "ok": true,
+   "listings": 1864,
+   "matched": 2315,
+   "refused": {
+    "bundle": 11,
+    "decant": 7,
+    "mystery": 6,
+    "no-price": 3,
+    "not-fragrance": 7
+   },
+   "noEan": 1109,
+   "ms": 13086,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "beautyencounter": {
    "ok": true,
    "listings": 5656,
-   "matched": 7952,
+   "matched": 7955,
    "refused": {
     "tester": 637,
     "decant": 198,
@@ -152,23 +167,8 @@
     "dupe": 2
    },
    "noEan": 738,
-   "ms": 72808,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
-  },
-  "zgoperfumery": {
-   "ok": true,
-   "listings": 1863,
-   "matched": 2313,
-   "refused": {
-    "bundle": 11,
-    "decant": 7,
-    "mystery": 6,
-    "no-price": 3,
-    "not-fragrance": 7
-   },
-   "noEan": 1109,
-   "ms": 493683,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 29069,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "perfumedefrance": {
    "ok": true,
@@ -181,13 +181,13 @@
     "tester": 1
    },
    "noEan": 1393,
-   "ms": 188748,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 843033,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "ministryofscent": {
    "ok": true,
    "listings": 1430,
-   "matched": 1526,
+   "matched": 1530,
    "refused": {
     "decant": 1190,
     "no-price": 1,
@@ -195,37 +195,37 @@
     "dupe": 3,
     "not-fragrance": 10
    },
-   "noEan": 463,
-   "ms": 8303,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 459,
+   "ms": 334559,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "inscentivesperfume": {
    "ok": true,
-   "listings": 1435,
-   "matched": 1164,
+   "listings": 1424,
+   "matched": 1149,
    "refused": {
     "tester": 93,
     "bundle": 14,
     "not-fragrance": 5,
     "decant": 2
    },
-   "noEan": 205,
-   "ms": 7234,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 211,
+   "ms": 138298,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "twistedlily": {
    "ok": true,
-   "listings": 1212,
-   "matched": 797,
+   "listings": 1152,
+   "matched": 796,
    "refused": {
     "no-price": 24,
-    "decant": 587,
+    "decant": 528,
     "not-fragrance": 7,
     "bundle": 4
    },
    "noEan": 36,
-   "ms": 5331,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 5347,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "osmeperfumery": {
    "ok": true,
@@ -236,28 +236,28 @@
     "not-fragrance": 18
    },
    "noEan": 1215,
-   "ms": 5459,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 5131,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "mysticperfume": {
    "ok": true,
-   "listings": 777,
-   "matched": 614,
+   "listings": 781,
+   "matched": 616,
    "refused": {
-    "decant": 2739,
-    "tester": 318,
+    "decant": 2755,
+    "tester": 320,
     "bundle": 1,
     "mystery": 3,
     "not-fragrance": 205
    },
-   "noEan": 171,
-   "ms": 5914,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 176,
+   "ms": 5874,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "perfumesamerica": {
    "ok": true,
-   "listings": 8236,
-   "matched": 3530,
+   "listings": 8249,
+   "matched": 3541,
    "refused": {
     "tester": 313,
     "decant": 14,
@@ -267,23 +267,23 @@
     "mystery": 2,
     "dupe": 10
    },
-   "noEan": 4724,
-   "ms": 52814,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 4726,
+   "ms": 1318817,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "perfumology": {
    "ok": true,
-   "listings": 1228,
+   "listings": 1231,
    "matched": 970,
    "refused": {
-    "decant": 1034,
+    "decant": 1037,
     "bundle": 13,
     "tester": 3,
     "not-fragrance": 5
    },
-   "noEan": 772,
-   "ms": 5766,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 775,
+   "ms": 5691,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "sprayonyx": {
    "ok": true,
@@ -294,37 +294,8 @@
     "mystery": 1
    },
    "noEan": 632,
-   "ms": 3411,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
-  },
-  "fumerie": {
-   "ok": true,
-   "listings": 705,
-   "matched": 457,
-   "refused": {
-    "decant": 122,
-    "bundle": 7,
-    "no-price": 2,
-    "not-fragrance": 6,
-    "damaged": 1,
-    "tester": 1
-   },
-   "noEan": 823,
-   "ms": 3051,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
-  },
-  "fragranceoriginal": {
-   "ok": true,
-   "listings": 552,
-   "matched": 499,
-   "refused": {
-    "dupe": 20,
-    "tester": 15,
-    "bundle": 1
-   },
-   "noEan": 17,
-   "ms": 3065,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 2969,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "eclecticlady": {
    "ok": true,
@@ -336,23 +307,52 @@
     "not-fragrance": 1
    },
    "noEan": 9283,
-   "ms": 17103,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 17594,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
+  },
+  "fumerie": {
+   "ok": true,
+   "listings": 704,
+   "matched": 457,
+   "refused": {
+    "decant": 122,
+    "bundle": 7,
+    "no-price": 2,
+    "not-fragrance": 6,
+    "damaged": 1,
+    "tester": 1
+   },
+   "noEan": 823,
+   "ms": 3124,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
+  },
+  "fragranceoriginal": {
+   "ok": true,
+   "listings": 552,
+   "matched": 499,
+   "refused": {
+    "dupe": 20,
+    "tester": 15,
+    "bundle": 1
+   },
+   "noEan": 17,
+   "ms": 3498,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "arielleshoshana": {
    "ok": true,
-   "listings": 554,
+   "listings": 555,
    "matched": 523,
    "refused": {
-    "bundle": 23,
+    "bundle": 24,
     "decant": 10,
     "mystery": 1,
     "not-fragrance": 13,
     "dupe": 1
    },
    "noEan": 171,
-   "ms": 3811,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 3367,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "fragranceusa": {
    "ok": true,
@@ -365,20 +365,8 @@
     "not-fragrance": 6
    },
    "noEan": 562,
-   "ms": 3124,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
-  },
-  "microperfumes": {
-   "ok": true,
-   "listings": 1752,
-   "matched": 1024,
-   "refused": {
-    "decant": 651,
-    "not-fragrance": 3
-   },
-   "noEan": 84,
-   "ms": 8534,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 3099,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "oakcha": {
    "ok": true,
@@ -390,37 +378,49 @@
     "not-fragrance": 4
    },
    "noEan": 4,
-   "ms": 1443,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 1584,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
+  },
+  "microperfumes": {
+   "ok": true,
+   "listings": 1752,
+   "matched": 1024,
+   "refused": {
+    "decant": 651,
+    "not-fragrance": 3
+   },
+   "noEan": 84,
+   "ms": 8745,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "perfumeboutique": {
    "ok": true,
-   "listings": 237,
-   "matched": 61,
+   "listings": 243,
+   "matched": 75,
    "refused": {
-    "dupe": 207,
+    "dupe": 204,
     "damaged": 3,
     "tester": 4,
     "decant": 27,
     "no-price": 1
    },
    "noEan": 2,
-   "ms": 1038,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 475,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "fragflex": {
    "ok": true,
    "listings": 498,
-   "matched": 233,
+   "matched": 232,
    "refused": {
     "tester": 33,
     "damaged": 3,
     "pre-owned": 46,
-    "decant": 140
+    "decant": 135
    },
-   "noEan": 142,
-   "ms": 1673,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 150,
+   "ms": 1739,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "perfumarie": {
    "ok": false,
@@ -429,7 +429,7 @@
    "matched": 0,
    "refused": {},
    "noEan": 0,
-   "ms": 71
+   "ms": 176
   },
   "scentsyndicate": {
    "ok": true,
@@ -440,22 +440,22 @@
     "tester": 52
    },
    "noEan": 57,
-   "ms": 721,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 284,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "scentrushfragrances": {
    "ok": true,
-   "listings": 2711,
-   "matched": 310,
+   "listings": 2710,
+   "matched": 309,
    "refused": {
-    "tester": 237,
-    "decant": 9867,
+    "decant": 9869,
+    "tester": 233,
     "not-fragrance": 75,
     "pre-owned": 11
    },
-   "noEan": 438,
-   "ms": 14879,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 440,
+   "ms": 15690,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "perfumecentre": {
    "ok": true,
@@ -468,39 +468,39 @@
     "dupe": 1
    },
    "noEan": 811,
-   "ms": 12996,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 15508,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "beautybase": {
    "ok": true,
-   "listings": 3935,
+   "listings": 3936,
    "matched": 3360,
    "refused": {
-    "bundle": 34,
+    "bundle": 35,
     "not-fragrance": 6,
     "decant": 11,
     "damaged": 2
    },
    "noEan": 525,
-   "ms": 18035,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 19770,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "thebeautystore": {
    "ok": true,
-   "listings": 6168,
+   "listings": 6172,
    "matched": 3234,
    "refused": {
-    "tester": 341,
+    "tester": 343,
+    "damaged": 30,
     "bundle": 95,
     "mystery": 2,
-    "damaged": 29,
     "decant": 14,
     "not-fragrance": 6,
     "dupe": 5
    },
-   "noEan": 2565,
-   "ms": 29262,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 2566,
+   "ms": 29882,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "slickboys": {
    "ok": true,
@@ -511,8 +511,8 @@
     "not-fragrance": 4
    },
    "noEan": 684,
-   "ms": 7461,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 7572,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "gordonsdirect": {
    "ok": true,
@@ -525,35 +525,35 @@
     "decant": 2
    },
    "noEan": 2820,
-   "ms": 15102,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 15262,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "roullierwhite": {
    "ok": true,
-   "listings": 888,
-   "matched": 913,
+   "listings": 882,
+   "matched": 908,
    "refused": {
     "decant": 260,
     "not-fragrance": 12,
     "bundle": 14
    },
-   "noEan": 752,
-   "ms": 4360,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 749,
+   "ms": 5881,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "lessenteurs": {
    "ok": true,
-   "listings": 1072,
+   "listings": 1077,
    "matched": 428,
    "refused": {
-    "decant": 581,
+    "decant": 582,
     "no-price": 374,
     "bundle": 5,
     "not-fragrance": 7
    },
-   "noEan": 387,
-   "ms": 8295,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 392,
+   "ms": 7823,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "jubileescents": {
    "ok": true,
@@ -565,24 +565,24 @@
     "bundle": 2
    },
    "noEan": 53,
-   "ms": 665,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 810,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "escentual": {
    "ok": true,
-   "listings": 4954,
-   "matched": 3121,
+   "listings": 4953,
+   "matched": 3119,
    "refused": {
-    "no-price": 272,
+    "no-price": 275,
     "decant": 5,
     "damaged": 7,
     "bundle": 16,
     "not-fragrance": 4,
     "mystery": 1
    },
-   "noEan": 4799,
-   "ms": 29373,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 4797,
+   "ms": 32348,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "alexandriauk": {
    "ok": true,
@@ -594,22 +594,39 @@
     "decant": 3
    },
    "noEan": 22,
-   "ms": 1926,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 2097,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "allbeauty": {
    "ok": true,
    "listings": 749,
-   "matched": 236,
+   "matched": 237,
    "refused": {
-    "bundle": 35,
+    "bundle": 36,
     "damaged": 9,
     "decant": 1,
     "not-fragrance": 5
    },
-   "noEan": 504,
-   "ms": 3041,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 502,
+   "ms": 2916,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
+  },
+  "justmylook": {
+   "ok": true,
+   "listings": 17934,
+   "matched": 3979,
+   "refused": {
+    "no-price": 132,
+    "bundle": 195,
+    "not-fragrance": 10,
+    "mystery": 3,
+    "damaged": 65,
+    "decant": 116,
+    "dupe": 1
+   },
+   "noEan": 15936,
+   "ms": 88155,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "sunnamusk": {
    "ok": true,
@@ -621,48 +638,31 @@
     "not-fragrance": 4
    },
    "noEan": 1,
-   "ms": 888,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
-  },
-  "justmylook": {
-   "ok": true,
-   "listings": 17890,
-   "matched": 3979,
-   "refused": {
-    "no-price": 131,
-    "bundle": 195,
-    "not-fragrance": 10,
-    "mystery": 3,
-    "damaged": 65,
-    "decant": 116,
-    "dupe": 1
-   },
-   "noEan": 15893,
-   "ms": 88184,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 640,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "fragrancecanada": {
    "ok": true,
-   "listings": 4814,
+   "listings": 4824,
    "matched": 6115,
    "refused": {
-    "tester": 584,
+    "tester": 585,
     "bundle": 8,
     "decant": 5,
     "mystery": 4,
     "not-fragrance": 105,
     "pre-owned": 1
    },
-   "noEan": 77,
-   "ms": 28163,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 90,
+   "ms": 28982,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "fragrance365": {
    "ok": true,
-   "listings": 12880,
+   "listings": 12887,
    "matched": 1815,
    "refused": {
-    "tester": 1288,
+    "tester": 1289,
     "decant": 179,
     "mystery": 8,
     "damaged": 2,
@@ -670,17 +670,17 @@
     "dupe": 1,
     "not-fragrance": 5
    },
-   "noEan": 10613,
-   "ms": 65059,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 10619,
+   "ms": 67029,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "fragrancebuy": {
    "ok": true,
-   "listings": 11989,
-   "matched": 13732,
+   "listings": 11994,
+   "matched": 13731,
    "refused": {
     "tester": 5154,
-    "pre-owned": 271,
+    "pre-owned": 274,
     "decant": 275,
     "damaged": 131,
     "mystery": 8,
@@ -688,9 +688,9 @@
     "bundle": 7,
     "not-fragrance": 1
    },
-   "noEan": 1317,
-   "ms": 58920,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 1329,
+   "ms": 58473,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "leparfumier": {
    "ok": true,
@@ -703,21 +703,8 @@
     "damaged": 2
    },
    "noEan": 1029,
-   "ms": 23959,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
-  },
-  "parfumexquis": {
-   "ok": true,
-   "listings": 1467,
-   "matched": 1347,
-   "refused": {
-    "decant": 69,
-    "bundle": 5,
-    "dupe": 9
-   },
-   "noEan": 2026,
-   "ms": 8087,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 23852,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "perfumeonline": {
    "ok": true,
@@ -735,8 +722,21 @@
     "no-price": 2
    },
    "noEan": 5875,
-   "ms": 53944,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 51508,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
+  },
+  "parfumexquis": {
+   "ok": true,
+   "listings": 1467,
+   "matched": 1346,
+   "refused": {
+    "decant": 70,
+    "bundle": 5,
+    "dupe": 9
+   },
+   "noEan": 2026,
+   "ms": 8028,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "perfumeelegance": {
    "ok": true,
@@ -748,8 +748,8 @@
     "tester": 1
    },
    "noEan": 149,
-   "ms": 6527,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 6391,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "ephyr": {
    "ok": true,
@@ -762,22 +762,22 @@
     "bundle": 4
    },
    "noEan": 465,
-   "ms": 6167,
-   "lastOkAt": "2026-12-08T20:57:03.173Z",
+   "ms": 6188,
+   "lastOkAt": "2026-12-09T23:29:11.680Z",
    "mirrorOf": "parfumexquis"
   },
   "discountfragrances": {
    "ok": true,
-   "listings": 967,
+   "listings": 988,
    "matched": 1012,
    "refused": {
-    "decant": 43,
-    "tester": 115,
+    "tester": 121,
+    "decant": 45,
     "bundle": 1
    },
-   "noEan": 42,
-   "ms": 6611,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 56,
+   "ms": 6137,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "westernperfumes": {
    "ok": true,
@@ -788,8 +788,8 @@
     "not-fragrance": 3
    },
    "noEan": 1,
-   "ms": 1973,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 1933,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "fragrancesource": {
    "ok": true,
@@ -801,8 +801,8 @@
     "decant": 1
    },
    "noEan": 26,
-   "ms": 441,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 585,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "rabica": {
    "ok": true,
@@ -814,23 +814,23 @@
     "bundle": 2
    },
    "noEan": 948,
-   "ms": 8585,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 8363,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "privateblends": {
    "ok": true,
-   "listings": 3102,
-   "matched": 2857,
+   "listings": 3143,
+   "matched": 2886,
    "refused": {
-    "bundle": 58,
+    "bundle": 59,
     "mystery": 1,
     "decant": 12,
     "dupe": 1,
     "tester": 8
    },
-   "noEan": 285,
-   "ms": 15090,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 297,
+   "ms": 15226,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "priceritemart": {
    "ok": true,
@@ -843,25 +843,8 @@
     "not-fragrance": 1
    },
    "noEan": 114,
-   "ms": 32597,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
-  },
-  "sugapash": {
-   "ok": true,
-   "listings": 12606,
-   "matched": 1367,
-   "refused": {
-    "tester": 937,
-    "decant": 88,
-    "dupe": 6,
-    "bundle": 18,
-    "mystery": 6,
-    "not-fragrance": 1,
-    "pre-owned": 22
-   },
-   "noEan": 10166,
-   "ms": 86169,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 32213,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "myperfumeshop": {
    "ok": true,
@@ -876,21 +859,38 @@
     "not-fragrance": 13
    },
    "noEan": 837,
-   "ms": 66939,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 66587,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
+  },
+  "sugapash": {
+   "ok": true,
+   "listings": 12673,
+   "matched": 1369,
+   "refused": {
+    "tester": 939,
+    "decant": 87,
+    "dupe": 6,
+    "bundle": 18,
+    "mystery": 6,
+    "not-fragrance": 1,
+    "pre-owned": 22
+   },
+   "noEan": 10230,
+   "ms": 85353,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "perfumeclearancecentre": {
    "ok": true,
-   "listings": 1342,
-   "matched": 1332,
+   "listings": 1330,
+   "matched": 1321,
    "refused": {
     "damaged": 1,
     "not-fragrance": 6,
     "no-price": 1
    },
-   "noEan": 7,
-   "ms": 7749,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 6,
+   "ms": 8188,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "witr": {
    "ok": true,
@@ -901,13 +901,13 @@
     "bundle": 3
    },
    "noEan": 87,
-   "ms": 4708,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 5538,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "libertineparfumerie": {
    "ok": true,
-   "listings": 2840,
-   "matched": 3181,
+   "listings": 2823,
+   "matched": 3159,
    "refused": {
     "decant": 54,
     "no-price": 12,
@@ -915,9 +915,9 @@
     "bundle": 2,
     "not-fragrance": 8
    },
-   "noEan": 63,
-   "ms": 16388,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 60,
+   "ms": 15545,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "lamilas": {
    "ok": true,
@@ -927,8 +927,8 @@
     "tester": 1
    },
    "noEan": 55,
-   "ms": 5746,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 5308,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "connectionparfumerie": {
    "ok": true,
@@ -940,22 +940,22 @@
     "not-fragrance": 4
    },
    "noEan": 918,
-   "ms": 6104,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 6158,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "noah": {
    "ok": true,
-   "listings": 1564,
+   "listings": 1565,
    "matched": 1409,
    "refused": {
-    "decant": 671,
+    "decant": 672,
     "tester": 1,
     "bundle": 10,
     "not-fragrance": 15
    },
    "noEan": 237,
-   "ms": 9047,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 8852,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "asedos": {
    "ok": true,
@@ -968,8 +968,8 @@
     "not-fragrance": 3
    },
    "noEan": 147,
-   "ms": 2549,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 2286,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "aerre": {
    "ok": true,
@@ -980,8 +980,8 @@
     "not-fragrance": 7
    },
    "noEan": 20,
-   "ms": 355,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 378,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "perfumeaustralia": {
    "ok": true,
@@ -991,8 +991,8 @@
     "bundle": 1
    },
    "noEan": 1,
-   "ms": 411,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 512,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "cosmeticcapital": {
    "ok": true,
@@ -1006,8 +1006,8 @@
     "dupe": 1
    },
    "noEan": 2159,
-   "ms": 12988,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 13352,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "ry": {
    "ok": true,
@@ -1020,9 +1020,9 @@
     "decant": 8,
     "not-fragrance": 18
    },
-   "noEan": 8189,
-   "ms": 43882,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 8191,
+   "ms": 43527,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "brandshd": {
    "ok": true,
@@ -1038,8 +1038,8 @@
     "damaged": 1
    },
    "noEan": 5811,
-   "ms": 91604,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 90870,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "brands": {
    "ok": true,
@@ -1051,51 +1051,51 @@
     "bundle": 7
    },
    "noEan": 5,
-   "ms": 1665,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 1728,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "freshbeautyco": {
    "ok": true,
    "listings": 20000,
-   "matched": 5619,
+   "matched": 5612,
    "refused": {
+    "decant": 917,
+    "bundle": 1005,
     "tester": 1885,
-    "decant": 914,
     "damaged": 84,
     "not-fragrance": 46,
-    "bundle": 1003,
     "mystery": 53
    },
-   "noEan": 16922,
-   "ms": 102697,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 16923,
+   "ms": 100999,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "thescentvault": {
    "ok": true,
-   "listings": 12300,
-   "matched": 8120,
+   "listings": 12303,
+   "matched": 8090,
    "refused": {
-    "tester": 454,
+    "tester": 452,
     "no-price": 32,
     "bundle": 2,
     "mystery": 8,
     "not-fragrance": 128,
     "dupe": 10
    },
-   "noEan": 7480,
-   "ms": 68434,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 7511,
+   "ms": 67827,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "parfumslubner": {
    "ok": true,
-   "listings": 1612,
-   "matched": 1978,
+   "listings": 1605,
+   "matched": 1967,
    "refused": {
     "decant": 1
    },
-   "noEan": 164,
-   "ms": 8858,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 165,
+   "ms": 9183,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "jada": {
    "ok": true,
@@ -1108,24 +1108,24 @@
     "bundle": 1
    },
    "noEan": 754,
-   "ms": 4695,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 5235,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "snud": {
    "ok": true,
-   "listings": 790,
+   "listings": 783,
    "matched": 754,
    "refused": {
     "decant": 43,
     "bundle": 5
    },
-   "noEan": 150,
-   "ms": 4921,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 143,
+   "ms": 4725,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "parfumgroup": {
    "ok": true,
-   "listings": 13269,
+   "listings": 13276,
    "matched": 22274,
    "refused": {
     "bundle": 60,
@@ -1134,13 +1134,28 @@
     "damaged": 23,
     "dupe": 5
    },
-   "noEan": 178,
-   "ms": 74192,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 186,
+   "ms": 70545,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
+  },
+  "meaghers": {
+   "ok": true,
+   "listings": 3961,
+   "matched": 348,
+   "refused": {
+    "bundle": 155,
+    "no-price": 21,
+    "decant": 2,
+    "damaged": 2,
+    "not-fragrance": 8
+   },
+   "noEan": 4191,
+   "ms": 25361,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "mccabespharmacy": {
    "ok": true,
-   "listings": 9975,
+   "listings": 9976,
    "matched": 1311,
    "refused": {
     "bundle": 59,
@@ -1150,72 +1165,57 @@
     "mystery": 1,
     "pre-owned": 1
    },
-   "noEan": 9001,
-   "ms": 52573,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
-  },
-  "meaghers": {
-   "ok": true,
-   "listings": 3966,
-   "matched": 354,
-   "refused": {
-    "bundle": 155,
-    "no-price": 22,
-    "decant": 2,
-    "damaged": 2,
-    "not-fragrance": 8
-   },
-   "noEan": 4198,
-   "ms": 24897,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 9002,
+   "ms": 50760,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "cloud10beauty": {
    "ok": true,
    "listings": 4220,
    "matched": 570,
    "refused": {
-    "no-price": 278,
-    "bundle": 29,
+    "no-price": 279,
     "decant": 2,
+    "bundle": 28,
     "damaged": 28,
     "not-fragrance": 16,
     "dupe": 1
    },
    "noEan": 5321,
-   "ms": 21749,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 21154,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "ausliebezumduft": {
    "ok": true,
-   "listings": 4960,
-   "matched": 6212,
+   "listings": 4955,
+   "matched": 6207,
    "refused": {
     "mystery": 1,
     "decant": 22,
     "dupe": 25
    },
-   "noEan": 3159,
-   "ms": 26180,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 3157,
+   "ms": 26937,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "theperfumewarehouse": {
    "ok": true,
-   "listings": 4372,
-   "matched": 3702,
+   "listings": 4321,
+   "matched": 3650,
    "refused": {
-    "tester": 559,
+    "tester": 560,
     "decant": 6,
     "no-price": 1,
     "dupe": 1
    },
    "noEan": 156,
-   "ms": 26899,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 26945,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "ascentluxurycosmetics": {
    "ok": true,
-   "listings": 2345,
-   "matched": 4021,
+   "listings": 2341,
+   "matched": 4013,
    "refused": {
     "bundle": 21,
     "not-fragrance": 10,
@@ -1223,9 +1223,9 @@
     "decant": 11,
     "no-price": 1
    },
-   "noEan": 21,
-   "ms": 17531,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 20,
+   "ms": 17824,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "perfumeforever": {
    "ok": true,
@@ -1236,8 +1236,8 @@
     "decant": 12
    },
    "noEan": 30,
-   "ms": 8591,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 9329,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "europacosmetica": {
    "ok": true,
@@ -1253,40 +1253,34 @@
     "decant": 22
    },
    "noEan": 1515,
-   "ms": 106122,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 106472,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "mensbiz": {
    "ok": true,
-   "listings": 1564,
+   "listings": 1565,
    "matched": 1409,
    "refused": {
-    "decant": 671,
+    "decant": 672,
     "tester": 1,
     "bundle": 10,
     "not-fragrance": 15
    },
    "noEan": 237,
-   "ms": 8561,
-   "lastOkAt": "2026-12-08T20:57:03.173Z",
+   "ms": 8466,
+   "lastOkAt": "2026-12-09T23:29:11.680Z",
    "mirrorOf": "noah"
   },
-  "cosmeticsonline": {
+  "perfumebazaar": {
    "ok": true,
-   "listings": 20000,
-   "matched": 7659,
+   "listings": 178,
+   "matched": 0,
    "refused": {
-    "tester": 1299,
-    "dupe": 10,
-    "decant": 430,
-    "not-fragrance": 19,
-    "mystery": 46,
-    "bundle": 40,
-    "damaged": 59
+    "bundle": 6
    },
-   "noEan": 10438,
-   "ms": 99260,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 172,
+   "ms": 473,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "beautyaffairs": {
    "ok": true,
@@ -1302,41 +1296,39 @@
     "dupe": 5
    },
    "noEan": 2290,
-   "ms": 11682,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 11169,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
+  },
+  "cosmeticsonline": {
+   "ok": true,
+   "listings": 20000,
+   "matched": 7659,
+   "refused": {
+    "tester": 1299,
+    "dupe": 10,
+    "decant": 430,
+    "not-fragrance": 19,
+    "mystery": 46,
+    "bundle": 40,
+    "damaged": 59
+   },
+   "noEan": 10438,
+   "ms": 99053,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "lottedutyfree": {
    "ok": true,
-   "listings": 6291,
-   "matched": 713,
+   "listings": 6316,
+   "matched": 712,
    "refused": {
-    "bundle": 32,
+    "bundle": 30,
     "mystery": 2,
     "not-fragrance": 6,
     "tester": 1
    },
-   "noEan": 5537,
-   "ms": 37496,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
-  },
-  "perfumebazaar": {
-   "ok": true,
-   "listings": 20000,
-   "matched": 5581,
-   "refused": {
-    "decant": 627,
-    "no-price": 41,
-    "bundle": 203,
-    "mystery": 11,
-    "tester": 1701,
-    "damaged": 72,
-    "not-fragrance": 26,
-    "dupe": 1,
-    "pre-owned": 1
-   },
-   "noEan": 11736,
-   "ms": 98960,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 5565,
+   "ms": 36350,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "cateschemist": {
    "ok": true,
@@ -1351,13 +1343,13 @@
     "no-price": 2
    },
    "noEan": 1941,
-   "ms": 9701,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 9506,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "giantchemistharbourtown": {
    "ok": true,
-   "listings": 12704,
-   "matched": 11563,
+   "listings": 12699,
+   "matched": 11557,
    "refused": {
     "bundle": 61,
     "not-fragrance": 7,
@@ -1365,13 +1357,13 @@
     "decant": 8,
     "tester": 10
    },
-   "noEan": 1018,
-   "ms": 75652,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 1019,
+   "ms": 74413,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "justperfume": {
    "ok": true,
-   "listings": 7475,
+   "listings": 7505,
    "matched": 5841,
    "refused": {
     "bundle": 9,
@@ -1379,13 +1371,13 @@
     "not-fragrance": 5,
     "mystery": 2
    },
-   "noEan": 3314,
-   "ms": 40804,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 3354,
+   "ms": 43383,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "directchemistoutlet": {
    "ok": true,
-   "listings": 17570,
+   "listings": 17583,
    "matched": 1502,
    "refused": {
     "bundle": 94,
@@ -1396,9 +1388,9 @@
     "not-fragrance": 16,
     "pre-owned": 1
    },
-   "noEan": 15853,
-   "ms": 102432,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 15866,
+   "ms": 101644,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "sensoriam": {
    "ok": true,
@@ -1410,21 +1402,21 @@
     "not-fragrance": 7
    },
    "noEan": 166,
-   "ms": 337,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 614,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "beardandblade": {
    "ok": true,
-   "listings": 1144,
+   "listings": 1178,
    "matched": 65,
    "refused": {
+    "bundle": 18,
     "not-fragrance": 2,
-    "decant": 18,
-    "bundle": 17
+    "decant": 18
    },
-   "noEan": 1077,
-   "ms": 6384,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 1116,
+   "ms": 6432,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "ontrendbeauty": {
    "ok": true,
@@ -1438,12 +1430,12 @@
     "decant": 1
    },
    "noEan": 3137,
-   "ms": 25643,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 25212,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "nourishedlife": {
    "ok": true,
-   "listings": 3488,
+   "listings": 3489,
    "matched": 86,
    "refused": {
     "decant": 47,
@@ -1452,23 +1444,24 @@
     "not-fragrance": 9,
     "mystery": 1
    },
-   "noEan": 4597,
-   "ms": 18584,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 4599,
+   "ms": 18190,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "cosmeticssquad": {
    "ok": true,
-   "listings": 499,
+   "listings": 749,
    "matched": 1,
    "refused": {
+    "bundle": 5,
+    "decant": 3,
     "damaged": 1,
     "not-fragrance": 1,
-    "decant": 2,
     "mystery": 1
    },
-   "noEan": 493,
-   "ms": 4686,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 737,
+   "ms": 6979,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "oudcollection": {
    "ok": true,
@@ -1479,8 +1472,8 @@
     "mystery": 1
    },
    "noEan": 135,
-   "ms": 645,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 755,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "dubaiperfumes": {
    "ok": true,
@@ -1492,8 +1485,8 @@
     "bundle": 1
    },
    "noEan": 1384,
-   "ms": 9099,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 8882,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "parfumgallerie": {
    "ok": true,
@@ -1507,12 +1500,12 @@
     "not-fragrance": 1
    },
    "noEan": 1313,
-   "ms": 11501,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 12146,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "lookfantastic": {
    "ok": true,
-   "listings": 7577,
+   "listings": 7573,
    "matched": 478,
    "refused": {
     "damaged": 26,
@@ -1521,74 +1514,74 @@
     "not-fragrance": 21,
     "decant": 14
    },
-   "noEan": 8647,
-   "ms": 42787,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 8643,
+   "ms": 42626,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "myroyalmusk": {
    "ok": true,
-   "listings": 1996,
+   "listings": 1998,
    "matched": 359,
    "refused": {
-    "tester": 56,
+    "tester": 57,
     "not-fragrance": 4,
     "mystery": 3,
     "decant": 2,
     "dupe": 2,
     "bundle": 8
    },
-   "noEan": 1592,
-   "ms": 9313,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 1593,
+   "ms": 9682,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "thedetoxmarket": {
    "ok": true,
-   "listings": 1742,
+   "listings": 1751,
    "matched": 0,
    "refused": {
-    "no-price": 5,
+    "no-price": 14,
     "bundle": 13,
     "damaged": 8,
     "decant": 4,
     "not-fragrance": 15
    },
    "noEan": 3246,
-   "ms": 8253,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 9363,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "maximumfragrance": {
    "ok": true,
-   "listings": 7684,
-   "matched": 9458,
+   "listings": 7694,
+   "matched": 9476,
    "refused": {
+    "tester": 1899,
     "decant": 2202,
-    "tester": 1895,
     "mystery": 7,
     "bundle": 12,
     "not-fragrance": 20,
     "damaged": 3,
     "pre-owned": 3
    },
-   "noEan": 293,
-   "ms": 38920,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 292,
+   "ms": 39515,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "scentrique": {
    "ok": true,
-   "listings": 702,
+   "listings": 704,
    "matched": 15,
    "refused": {
     "bundle": 9,
     "decant": 12,
     "not-fragrance": 11
    },
-   "noEan": 1641,
-   "ms": 3257,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 1644,
+   "ms": 3205,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "beautebox": {
    "ok": true,
-   "listings": 9919,
+   "listings": 9939,
    "matched": 373,
    "refused": {
     "tester": 25,
@@ -1600,13 +1593,13 @@
     "not-fragrance": 1,
     "mystery": 1
    },
-   "noEan": 11656,
-   "ms": 53195,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 11693,
+   "ms": 52388,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "leparfum": {
    "ok": true,
-   "listings": 10506,
+   "listings": 10528,
    "matched": 0,
    "refused": {
     "tester": 14,
@@ -1615,16 +1608,16 @@
     "bundle": 19,
     "decant": 1
    },
-   "noEan": 12949,
-   "ms": 53722,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 12988,
+   "ms": 54288,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "bellaviacanada": {
    "ok": true,
    "listings": 20000,
    "matched": 1350,
    "refused": {
-    "bundle": 1332,
+    "bundle": 1333,
     "dupe": 220,
     "mystery": 5,
     "tester": 10,
@@ -1633,13 +1626,13 @@
     "decant": 78,
     "pre-owned": 1
    },
-   "noEan": 16682,
-   "ms": 106168,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 16681,
+   "ms": 105615,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "signelocal": {
    "ok": true,
-   "listings": 2825,
+   "listings": 2821,
    "matched": 148,
    "refused": {
     "bundle": 96,
@@ -1647,9 +1640,9 @@
     "decant": 8,
     "not-fragrance": 2
    },
-   "noEan": 5711,
-   "ms": 15155,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 5712,
+   "ms": 15313,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "oakandtonic": {
    "ok": true,
@@ -1660,23 +1653,23 @@
     "not-fragrance": 6
    },
    "noEan": 778,
-   "ms": 4041,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 3875,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "bplatz": {
    "ok": true,
-   "listings": 2421,
+   "listings": 2418,
    "matched": 2365,
    "refused": {
-    "tester": 12,
+    "tester": 9,
     "no-price": 3,
     "mystery": 1,
     "dupe": 6,
     "bundle": 1
    },
    "noEan": 34,
-   "ms": 13266,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 13574,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "houseofniche": {
    "ok": true,
@@ -1688,8 +1681,8 @@
     "not-fragrance": 5
    },
    "noEan": 1849,
-   "ms": 18734,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 18419,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "orientalstyle": {
    "ok": true,
@@ -1702,8 +1695,8 @@
     "mystery": 6
    },
    "noEan": 6304,
-   "ms": 17172,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 17038,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "canadianglow": {
    "ok": true,
@@ -1720,20 +1713,20 @@
     "pre-owned": 1
    },
    "noEan": 17895,
-   "ms": 104345,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 103266,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "premiereavenue": {
    "ok": true,
-   "listings": 2659,
+   "listings": 2673,
    "matched": 1806,
    "refused": {
     "decant": 2,
     "bundle": 5
    },
-   "noEan": 1443,
-   "ms": 15167,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 1457,
+   "ms": 15388,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "lamaisonduparfum": {
    "ok": true,
@@ -1744,13 +1737,13 @@
     "bundle": 3,
     "not-fragrance": 8
    },
-   "noEan": 3424,
-   "ms": 13356,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 3427,
+   "ms": 13515,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "mcgorisks": {
    "ok": true,
-   "listings": 5183,
+   "listings": 5169,
    "matched": 0,
    "refused": {
     "bundle": 50,
@@ -1759,48 +1752,48 @@
     "damaged": 3,
     "decant": 21
    },
-   "noEan": 7841,
-   "ms": 28889,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 7827,
+   "ms": 28785,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "mazzolari": {
    "ok": true,
-   "listings": 5921,
-   "matched": 8854,
+   "listings": 5927,
+   "matched": 8852,
    "refused": {
     "decant": 8,
     "bundle": 18,
     "not-fragrance": 11,
     "damaged": 2
    },
-   "noEan": 131,
-   "ms": 37426,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 133,
+   "ms": 37765,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "averyperfumegallery": {
    "ok": true,
-   "listings": 595,
-   "matched": 506,
+   "listings": 593,
+   "matched": 504,
    "refused": {
     "not-fragrance": 21,
     "dupe": 4,
     "bundle": 6
    },
-   "noEan": 686,
-   "ms": 3428,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 683,
+   "ms": 3375,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "inishpharmacy": {
    "ok": true,
    "listings": 499,
-   "matched": 5,
+   "matched": 6,
    "refused": {
     "bundle": 26,
     "damaged": 1
    },
-   "noEan": 532,
-   "ms": 2464,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 531,
+   "ms": 2957,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "vanitystock": {
    "ok": false,
@@ -1809,19 +1802,19 @@
    "matched": 0,
    "refused": {},
    "noEan": 0,
-   "ms": 311
+   "ms": 314
   },
   "encapturestore": {
    "ok": true,
-   "listings": 1347,
+   "listings": 1368,
    "matched": 0,
    "refused": {
     "damaged": 58,
     "bundle": 42
    },
-   "noEan": 2331,
-   "ms": 7614,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 2354,
+   "ms": 7690,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "hagelshop": {
    "ok": true,
@@ -1829,8 +1822,8 @@
    "matched": 0,
    "refused": {},
    "noEan": 260,
-   "ms": 1391,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 1539,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "parfumswinkel": {
    "ok": true,
@@ -1838,8 +1831,8 @@
    "matched": 57,
    "refused": {},
    "noEan": 236,
-   "ms": 467,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 672,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "whelehans": {
    "ok": true,
@@ -1851,8 +1844,8 @@
     "not-fragrance": 7
    },
    "noEan": 322,
-   "ms": 2366,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 2525,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "essentialparfums": {
    "ok": true,
@@ -1862,27 +1855,27 @@
     "no-price": 19
    },
    "noEan": 19,
-   "ms": 626,
-   "lastOkAt": "2026-12-08T20:57:03.173Z",
+   "ms": 550,
+   "lastOkAt": "2026-12-09T23:29:11.680Z",
    "mirrorOf": "parfumslubner"
   },
   "campomarzio70": {
    "ok": true,
-   "listings": 2589,
+   "listings": 2590,
    "matched": 1530,
    "refused": {
+    "bundle": 47,
     "no-price": 4,
-    "bundle": 46,
     "not-fragrance": 17,
     "decant": 19
    },
    "noEan": 2611,
-   "ms": 17641,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 17523,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "worldbrand": {
    "ok": true,
-   "listings": 2093,
+   "listings": 2094,
    "matched": 740,
    "refused": {
     "not-fragrance": 30,
@@ -1891,13 +1884,13 @@
     "decant": 2,
     "no-price": 1
    },
-   "noEan": 3371,
-   "ms": 12835,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 3372,
+   "ms": 12770,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "unichem": {
    "ok": true,
-   "listings": 7721,
+   "listings": 7724,
    "matched": 297,
    "refused": {
     "no-price": 53,
@@ -1908,9 +1901,9 @@
     "damaged": 13,
     "pre-owned": 1
    },
-   "noEan": 7295,
-   "ms": 51526,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 7298,
+   "ms": 49837,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "lifepharmacy": {
    "ok": true,
@@ -1927,23 +1920,23 @@
     "dupe": 1
    },
    "noEan": 13996,
-   "ms": 110757,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 111892,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "floandfrankie": {
    "ok": true,
-   "listings": 3181,
-   "matched": 1999,
+   "listings": 3170,
+   "matched": 2004,
    "refused": {
     "not-fragrance": 88,
     "decant": 12,
-    "bundle": 150,
+    "bundle": 146,
     "dupe": 1,
     "mystery": 6
    },
-   "noEan": 9584,
-   "ms": 20952,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 9512,
+   "ms": 20494,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "soghaat": {
    "ok": true,
@@ -1954,8 +1947,8 @@
     "mystery": 2
    },
    "noEan": 97,
-   "ms": 15072,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 14622,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "emiratesoud": {
    "ok": true,
@@ -1967,13 +1960,13 @@
     "bundle": 10
    },
    "noEan": 1026,
-   "ms": 11529,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 11295,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "bargainchemist": {
    "ok": true,
-   "listings": 16218,
-   "matched": 962,
+   "listings": 16203,
+   "matched": 957,
    "refused": {
     "bundle": 99,
     "not-fragrance": 132,
@@ -1981,9 +1974,9 @@
     "damaged": 25,
     "decant": 15
    },
-   "noEan": 15084,
-   "ms": 104263,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 15074,
+   "ms": 102817,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "perfumeoasis": {
    "ok": true,
@@ -1996,8 +1989,8 @@
     "decant": 1
    },
    "noEan": 2334,
-   "ms": 18879,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 15970,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "perfumeheaven": {
    "ok": true,
@@ -2010,21 +2003,21 @@
     "bundle": 2
    },
    "noEan": 1092,
-   "ms": 10032,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 9100,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "fragrancelondon": {
    "ok": true,
-   "listings": 4109,
+   "listings": 4111,
    "matched": 0,
    "refused": {
     "dupe": 31,
     "bundle": 21,
     "tester": 7
    },
-   "noEan": 4095,
-   "ms": 21506,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 4097,
+   "ms": 21289,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "glowempire": {
    "ok": true,
@@ -2040,12 +2033,12 @@
     "mystery": 1
    },
    "noEan": 7545,
-   "ms": 58564,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 53605,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "perfumedirect": {
    "ok": true,
-   "listings": 2848,
+   "listings": 2855,
    "matched": 0,
    "refused": {
     "bundle": 29,
@@ -2055,13 +2048,13 @@
     "not-fragrance": 5,
     "dupe": 2
    },
-   "noEan": 4246,
-   "ms": 20675,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 4255,
+   "ms": 18863,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "redlabeloutlet": {
    "ok": true,
-   "listings": 19966,
+   "listings": 19993,
    "matched": 6378,
    "refused": {
     "bundle": 83,
@@ -2072,22 +2065,24 @@
     "not-fragrance": 4,
     "mystery": 1
    },
-   "noEan": 13467,
-   "ms": 103010,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 13494,
+   "ms": 103093,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "ambientbeauty": {
    "ok": true,
-   "listings": 2082,
+   "listings": 2075,
    "matched": 775,
-   "refused": {},
-   "noEan": 1310,
-   "ms": 15951,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "refused": {
+    "bundle": 1
+   },
+   "noEan": 1302,
+   "ms": 15422,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "beautyscent": {
    "ok": true,
-   "listings": 2509,
+   "listings": 2510,
    "matched": 2302,
    "refused": {
     "bundle": 10,
@@ -2096,9 +2091,9 @@
     "tester": 1,
     "dupe": 1
    },
-   "noEan": 239,
-   "ms": 14382,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 240,
+   "ms": 14055,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "fragranza": {
    "ok": true,
@@ -2114,8 +2109,8 @@
     "dupe": 3
    },
    "noEan": 16536,
-   "ms": 107888,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 105998,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "almanaar": {
    "ok": true,
@@ -2129,8 +2124,8 @@
     "decant": 32
    },
    "noEan": 5296,
-   "ms": 19162,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 17784,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "perfumescents": {
    "ok": true,
@@ -2143,8 +2138,8 @@
     "damaged": 4
    },
    "noEan": 977,
-   "ms": 10757,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 10492,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "opulensi": {
    "ok": true,
@@ -2156,8 +2151,8 @@
     "bundle": 1
    },
    "noEan": 73,
-   "ms": 4372,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 4228,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "fragrancehub": {
    "ok": true,
@@ -2169,8 +2164,8 @@
     "dupe": 4
    },
    "noEan": 594,
-   "ms": 3182,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 2799,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "pulseofperfumery": {
    "ok": true,
@@ -2181,25 +2176,8 @@
     "decant": 8
    },
    "noEan": 37,
-   "ms": 4723,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
-  },
-  "peleven": {
-   "ok": true,
-   "listings": 17943,
-   "matched": 63,
-   "refused": {
-    "bundle": 54,
-    "tester": 1,
-    "damaged": 20,
-    "decant": 13,
-    "dupe": 27,
-    "not-fragrance": 4,
-    "mystery": 2
-   },
-   "noEan": 17759,
-   "ms": 107239,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 4809,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "fragranceofarabia": {
    "ok": true,
@@ -2210,8 +2188,25 @@
     "bundle": 2
    },
    "noEan": 1001,
-   "ms": 3784,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 3937,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
+  },
+  "peleven": {
+   "ok": true,
+   "listings": 18006,
+   "matched": 63,
+   "refused": {
+    "decant": 14,
+    "bundle": 54,
+    "tester": 1,
+    "damaged": 20,
+    "dupe": 27,
+    "not-fragrance": 4,
+    "mystery": 2
+   },
+   "noEan": 17821,
+   "ms": 105611,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "thegroomingclinic": {
    "ok": true,
@@ -2224,12 +2219,12 @@
     "not-fragrance": 7
    },
    "noEan": 107,
-   "ms": 11711,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 11374,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "amsons": {
    "ok": true,
-   "listings": 8280,
+   "listings": 8308,
    "matched": 2,
    "refused": {
     "bundle": 30,
@@ -2238,27 +2233,27 @@
     "decant": 1,
     "damaged": 1
    },
-   "noEan": 15604,
-   "ms": 44432,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 15632,
+   "ms": 43508,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "fenwick": {
    "ok": true,
    "listings": 20000,
-   "matched": 980,
+   "matched": 976,
    "refused": {
-    "not-fragrance": 165,
-    "no-price": 123,
-    "bundle": 2420,
+    "not-fragrance": 175,
+    "no-price": 121,
+    "bundle": 2416,
     "decant": 5,
     "mystery": 14,
     "dupe": 16,
     "pre-owned": 7,
     "damaged": 2
    },
-   "noEan": 52596,
-   "ms": 137235,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 52672,
+   "ms": 129991,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "belvera": {
    "ok": true,
@@ -2274,28 +2269,28 @@
     "mystery": 1
    },
    "noEan": 18840,
-   "ms": 108788,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 107856,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "contentbeautywellbeing": {
    "ok": true,
-   "listings": 1000,
+   "listings": 1001,
    "matched": 0,
    "refused": {
     "decant": 1,
     "not-fragrance": 21
    },
-   "noEan": 1686,
-   "ms": 8305,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 1687,
+   "ms": 7749,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "elyswimbledon": {
    "ok": true,
-   "listings": 14376,
+   "listings": 14381,
    "matched": 2,
    "refused": {
+    "no-price": 7,
     "bundle": 1677,
-    "no-price": 12,
     "mystery": 33,
     "not-fragrance": 61,
     "damaged": 1,
@@ -2304,9 +2299,9 @@
     "pre-owned": 8,
     "tester": 1
    },
-   "noEan": 29286,
-   "ms": 76639,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 29295,
+   "ms": 72860,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "fragrancedealz": {
    "ok": true,
@@ -2322,8 +2317,24 @@
     "no-price": 4
    },
    "noEan": 121,
-   "ms": 17776,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 18910,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
+  },
+  "scentsangel": {
+   "ok": true,
+   "listings": 4599,
+   "matched": 1186,
+   "refused": {
+    "tester": 1614,
+    "decant": 692,
+    "bundle": 5,
+    "dupe": 3,
+    "not-fragrance": 100,
+    "mystery": 6
+   },
+   "noEan": 11789,
+   "ms": 33678,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "tjhughes": {
    "ok": true,
@@ -2339,24 +2350,8 @@
     "mystery": 2
    },
    "noEan": 23983,
-   "ms": 108947,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
-  },
-  "scentsangel": {
-   "ok": true,
-   "listings": 4593,
-   "matched": 1186,
-   "refused": {
-    "tester": 1624,
-    "decant": 692,
-    "bundle": 5,
-    "dupe": 3,
-    "not-fragrance": 100,
-    "mystery": 6
-   },
-   "noEan": 11768,
-   "ms": 35320,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 107562,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "perfumebox": {
    "ok": false,
@@ -2365,7 +2360,7 @@
    "matched": 0,
    "refused": {},
    "noEan": 0,
-   "ms": 75,
+   "ms": 124,
    "lastOkAt": "2026-12-06T18:15:02.075Z"
   },
   "intenseoud": {
@@ -2381,15 +2376,15 @@
     "tester": 27
    },
    "noEan": 4509,
-   "ms": 30302,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 30217,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "nearstore": {
    "ok": true,
-   "listings": 9461,
-   "matched": 4170,
+   "listings": 9463,
+   "matched": 4169,
    "refused": {
-    "tester": 2168,
+    "tester": 2166,
     "decant": 985,
     "bundle": 7,
     "mystery": 4,
@@ -2397,24 +2392,24 @@
     "damaged": 1,
     "not-fragrance": 1
    },
-   "noEan": 5469,
-   "ms": 49169,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 5474,
+   "ms": 49290,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "labelleperfumes": {
    "ok": true,
-   "listings": 5737,
+   "listings": 5739,
    "matched": 2169,
    "refused": {
-    "dupe": 703,
+    "no-price": 10,
+    "dupe": 704,
     "tester": 6,
-    "no-price": 9,
     "mystery": 2,
     "bundle": 1
    },
    "noEan": 2847,
-   "ms": 28425,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 28424,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "perfumeparadise": {
    "ok": true,
@@ -2428,8 +2423,8 @@
     "mystery": 1
    },
    "noEan": 1319,
-   "ms": 9803,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 9873,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "perfumeempire": {
    "ok": true,
@@ -2442,15 +2437,15 @@
     "damaged": 8
    },
    "noEan": 4701,
-   "ms": 28198,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 28650,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "tripletraders": {
    "ok": true,
-   "listings": 6772,
-   "matched": 6251,
+   "listings": 6792,
+   "matched": 6265,
    "refused": {
-    "tester": 141,
+    "tester": 146,
     "bundle": 55,
     "damaged": 4,
     "mystery": 3,
@@ -2459,9 +2454,9 @@
     "no-price": 1,
     "not-fragrance": 1
    },
-   "noEan": 230,
-   "ms": 48959,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 231,
+   "ms": 47888,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "perfumem": {
    "ok": true,
@@ -2475,37 +2470,37 @@
     "damaged": 1
    },
    "noEan": 5841,
-   "ms": 20225,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 19354,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "perfumes": {
    "ok": true,
-   "listings": 4165,
+   "listings": 4174,
    "matched": 2751,
    "refused": {
-    "tester": 912,
+    "tester": 913,
     "no-price": 1,
     "bundle": 3,
     "decant": 2,
     "mystery": 1
    },
-   "noEan": 495,
-   "ms": 23941,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 503,
+   "ms": 24085,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "perfumania": {
    "ok": true,
    "listings": 4464,
    "matched": 0,
    "refused": {
-    "tester": 176,
+    "tester": 177,
     "decant": 13,
     "bundle": 2,
     "mystery": 3
    },
    "noEan": 5812,
-   "ms": 20317,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 20579,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "perfumora": {
    "ok": true,
@@ -2515,15 +2510,15 @@
     "decant": 7
    },
    "noEan": 131,
-   "ms": 347,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 377,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "sensabeauty": {
    "ok": true,
-   "listings": 11090,
+   "listings": 11119,
    "matched": 0,
    "refused": {
-    "tester": 1733,
+    "tester": 1736,
     "decant": 107,
     "bundle": 7,
     "dupe": 1,
@@ -2531,13 +2526,13 @@
     "not-fragrance": 6,
     "pre-owned": 4
    },
-   "noEan": 12568,
-   "ms": 56192,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 12613,
+   "ms": 56260,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "oasisperfumesusa": {
    "ok": true,
-   "listings": 1552,
+   "listings": 1555,
    "matched": 1,
    "refused": {
     "pre-owned": 1,
@@ -2548,16 +2543,16 @@
     "mystery": 2,
     "dupe": 2
    },
-   "noEan": 1556,
-   "ms": 9975,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 1559,
+   "ms": 9709,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "soavantgarde": {
    "ok": true,
-   "listings": 1452,
-   "matched": 1403,
+   "listings": 1453,
+   "matched": 1404,
    "refused": {
-    "decant": 412,
+    "decant": 413,
     "bundle": 11,
     "dupe": 20,
     "no-price": 3,
@@ -2565,8 +2560,8 @@
     "not-fragrance": 6
    },
    "noEan": 799,
-   "ms": 8020,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 9197,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "perfumecity": {
    "ok": true,
@@ -2579,23 +2574,23 @@
     "bundle": 6
    },
    "noEan": 1738,
-   "ms": 6872,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 6633,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "credobeauty": {
    "ok": true,
-   "listings": 1707,
+   "listings": 1710,
    "matched": 0,
    "refused": {
-    "no-price": 35,
+    "no-price": 38,
     "not-fragrance": 19,
     "decant": 2,
     "bundle": 8,
     "damaged": 2
    },
    "noEan": 3651,
-   "ms": 8563,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 8639,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "lrlux": {
    "ok": true,
@@ -2611,23 +2606,23 @@
     "decant": 2
    },
    "noEan": 1125,
-   "ms": 4962,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 4532,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "thedetoxmarketus": {
    "ok": true,
-   "listings": 1850,
+   "listings": 1853,
    "matched": 2,
    "refused": {
-    "no-price": 5,
+    "no-price": 6,
     "damaged": 8,
     "bundle": 8,
     "decant": 4,
     "not-fragrance": 15
    },
-   "noEan": 3394,
-   "ms": 9522,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 3408,
+   "ms": 9937,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "99perfume": {
    "ok": true,
@@ -2642,8 +2637,8 @@
     "mystery": 2
    },
    "noEan": 16431,
-   "ms": 55879,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 55944,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "alrashad": {
    "ok": true,
@@ -2654,52 +2649,52 @@
     "decant": 3
    },
    "noEan": 868,
-   "ms": 3979,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 4088,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "monc13": {
    "ok": true,
-   "listings": 1820,
-   "matched": 186,
+   "listings": 1819,
+   "matched": 185,
    "refused": {
     "decant": 507,
     "not-fragrance": 8
    },
    "noEan": 2728,
-   "ms": 12446,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 11904,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "alhusseinperfumes": {
    "ok": true,
-   "listings": 678,
+   "listings": 680,
    "matched": 488,
    "refused": {
     "no-price": 34
    },
-   "noEan": 156,
-   "ms": 3631,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 158,
+   "ms": 3574,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "shoprescuespa": {
    "ok": true,
-   "listings": 2951,
+   "listings": 2959,
    "matched": 81,
    "refused": {
     "bundle": 132,
     "not-fragrance": 2
    },
-   "noEan": 4718,
-   "ms": 14563,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 4730,
+   "ms": 14486,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "buymoreperfumes": {
    "ok": true,
-   "listings": 465,
+   "listings": 469,
    "matched": 1,
    "refused": {},
-   "noEan": 476,
-   "ms": 2643,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 480,
+   "ms": 2439,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "mutamayezperfume": {
    "ok": true,
@@ -2712,13 +2707,13 @@
     "mystery": 2
    },
    "noEan": 553,
-   "ms": 3156,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 3079,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "cosbar": {
    "ok": true,
-   "listings": 1946,
-   "matched": 3880,
+   "listings": 1947,
+   "matched": 3882,
    "refused": {
     "no-price": 11,
     "bundle": 13,
@@ -2727,8 +2722,8 @@
     "not-fragrance": 8
    },
    "noEan": 22,
-   "ms": 11786,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 11401,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "thedsshop": {
    "ok": true,
@@ -2740,12 +2735,12 @@
     "damaged": 1
    },
    "noEan": 3113,
-   "ms": 8065,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 8346,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "violetgrey": {
    "ok": true,
-   "listings": 1369,
+   "listings": 1370,
    "matched": 0,
    "refused": {
     "no-price": 7,
@@ -2754,9 +2749,9 @@
     "decant": 2,
     "mystery": 1
    },
-   "noEan": 2337,
-   "ms": 6939,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 2338,
+   "ms": 6895,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "dunyaaloud": {
    "ok": true,
@@ -2764,20 +2759,20 @@
    "matched": 0,
    "refused": {},
    "noEan": 334,
-   "ms": 1722,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 1682,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "bluemercury": {
    "ok": true,
    "listings": 499,
    "matched": 63,
    "refused": {
-    "no-price": 67,
+    "no-price": 68,
     "decant": 1
    },
-   "noEan": 518,
-   "ms": 1637,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 516,
+   "ms": 1684,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "kbeautyx": {
    "ok": true,
@@ -2794,24 +2789,24 @@
     "mystery": 2
    },
    "noEan": 5466,
-   "ms": 20956,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 20614,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "bezali": {
    "ok": true,
    "listings": 20000,
-   "matched": 3577,
+   "matched": 3535,
    "refused": {
-    "tester": 1478,
+    "tester": 1475,
     "decant": 82,
     "damaged": 86,
     "bundle": 10,
     "not-fragrance": 81,
     "dupe": 5
    },
-   "noEan": 14788,
-   "ms": 116374,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 14833,
+   "ms": 115282,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "theperfumeshopusa": {
    "ok": true,
@@ -2822,12 +2817,12 @@
     "bundle": 1
    },
    "noEan": 4065,
-   "ms": 12434,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 12443,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "bazaralhaya": {
    "ok": true,
-   "listings": 1037,
+   "listings": 1043,
    "matched": 0,
    "refused": {
     "bundle": 19,
@@ -2835,20 +2830,9 @@
     "dupe": 18,
     "not-fragrance": 8
    },
-   "noEan": 2785,
-   "ms": 4847,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
-  },
-  "scentbeauty": {
-   "ok": true,
-   "listings": 87,
-   "matched": 0,
-   "refused": {
-    "bundle": 2
-   },
-   "noEan": 112,
-   "ms": 309,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 2791,
+   "ms": 5688,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "beautyhabit": {
    "ok": true,
@@ -2862,32 +2846,43 @@
     "dupe": 3
    },
    "noEan": 6645,
-   "ms": 32988,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 31081,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
+  },
+  "scentbeauty": {
+   "ok": true,
+   "listings": 87,
+   "matched": 0,
+   "refused": {
+    "bundle": 2
+   },
+   "noEan": 112,
+   "ms": 412,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "belensperfume": {
    "ok": true,
-   "listings": 464,
+   "listings": 463,
    "matched": 0,
    "refused": {
     "tester": 4
    },
-   "noEan": 480,
-   "ms": 2873,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 479,
+   "ms": 2629,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "gadgetsonline": {
    "ok": true,
-   "listings": 2661,
-   "matched": 2543,
+   "listings": 2659,
+   "matched": 2541,
    "refused": {
     "decant": 71,
     "tester": 12,
     "bundle": 8
    },
    "noEan": 29,
-   "ms": 17776,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 18086,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "spadezstore": {
    "ok": true,
@@ -2902,8 +2897,8 @@
     "pre-owned": 1
    },
    "noEan": 11763,
-   "ms": 32812,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 31308,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "perfumefactory": {
    "ok": true,
@@ -2914,12 +2909,12 @@
     "tester": 44
    },
    "noEan": 773,
-   "ms": 5425,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 5167,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "guardianpharmacy": {
    "ok": true,
-   "listings": 3139,
+   "listings": 3137,
    "matched": 0,
    "refused": {
     "no-price": 1,
@@ -2929,9 +2924,9 @@
     "dupe": 3,
     "damaged": 1
    },
-   "noEan": 3111,
-   "ms": 15930,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 3109,
+   "ms": 16048,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "dansunjardin": {
    "ok": true,
@@ -2942,89 +2937,89 @@
     "bundle": 1
    },
    "noEan": 765,
-   "ms": 4240,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 4227,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "druni": {
    "ok": true,
-   "listings": 4304,
+   "listings": 4302,
    "matched": 319,
    "refused": {},
    "noEan": 1690,
-   "ms": 16,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 18,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "arenal": {
    "ok": true,
    "listings": 2733,
-   "matched": 300,
+   "matched": 380,
    "refused": {},
-   "noEan": 1043,
-   "ms": 11,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 954,
+   "ms": 16,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "kicksfi": {
    "ok": true,
-   "listings": 8838,
-   "matched": 682,
+   "listings": 8803,
+   "matched": 688,
    "refused": {},
-   "noEan": 4745,
-   "ms": 36,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 4751,
+   "ms": 48,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "perfumesclub": {
    "ok": true,
-   "listings": 13105,
-   "matched": 435,
+   "listings": 13409,
+   "matched": 445,
    "refused": {},
    "noEan": 2,
-   "ms": 71,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 86,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "perfumesclubuk": {
    "ok": true,
-   "listings": 13949,
-   "matched": 478,
+   "listings": 14323,
+   "matched": 515,
    "refused": {},
    "noEan": 0,
-   "ms": 75,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 103,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "parfimo": {
    "ok": true,
-   "listings": 7647,
-   "matched": 4306,
+   "listings": 7707,
+   "matched": 4205,
    "refused": {},
-   "noEan": 37,
-   "ms": 42,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 59,
+   "ms": 50,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "tendanceparfums": {
    "ok": true,
-   "listings": 20256,
-   "matched": 787,
+   "listings": 20856,
+   "matched": 794,
    "refused": {},
-   "noEan": 739,
-   "ms": 334,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 740,
+   "ms": 430,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "parfumwebshop": {
    "ok": true,
-   "listings": 3725,
-   "matched": 2133,
+   "listings": 3783,
+   "matched": 2127,
    "refused": {},
-   "noEan": 850,
-   "ms": 137,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 911,
+   "ms": 46,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "seuren": {
    "ok": true,
    "listings": 3046,
-   "matched": 799,
+   "matched": 831,
    "refused": {},
    "noEan": 207,
-   "ms": 12,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 18,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "maisondesfragrances": {
    "ok": true,
@@ -3032,17 +3027,17 @@
    "matched": 0,
    "refused": {},
    "noEan": 59,
-   "ms": 12,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 17,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "pacoperfumerias": {
    "ok": true,
    "listings": 3218,
-   "matched": 1475,
+   "matched": 1472,
    "refused": {},
    "noEan": 64,
-   "ms": 13,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 18,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "perfumeuk": {
    "ok": true,
@@ -3050,75 +3045,76 @@
    "matched": 1069,
    "refused": {},
    "noEan": 150,
-   "ms": 6,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 5,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "fragrancecounter": {
    "ok": true,
-   "listings": 2773,
-   "matched": 1680,
+   "listings": 2757,
+   "matched": 1662,
    "refused": {},
    "noEan": 1397,
-   "ms": 9,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 11,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "luckyscent": {
    "ok": true,
    "listings": 4694,
-   "matched": 2885,
+   "matched": 2877,
    "refused": {},
-   "noEan": 2211,
-   "ms": 15,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 2217,
+   "ms": 23,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "feelingsexy": {
    "ok": true,
-   "listings": 3876,
-   "matched": 1721,
+   "listings": 3866,
+   "matched": 1719,
    "refused": {},
-   "noEan": 744,
-   "ms": 21,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 734,
+   "ms": 26,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "terrywhite": {
    "ok": true,
-   "listings": 1238,
-   "matched": 1216,
+   "listings": 1244,
+   "matched": 1222,
    "refused": {},
    "noEan": 22,
-   "ms": 5,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 7,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "theperfumespot": {
    "ok": true,
-   "listings": 7865,
-   "matched": 4489,
+   "listings": 8014,
+   "matched": 4538,
    "refused": {},
-   "noEan": 523,
-   "ms": 39,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 526,
+   "ms": 46,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "fragrancenevaeh": {
    "ok": true,
-   "listings": 1498,
+   "listings": 1516,
    "matched": 0,
    "refused": {
-    "decant": 1981,
+    "not-fragrance": 115,
+    "dupe": 202,
+    "decant": 1972,
     "tester": 482,
-    "not-fragrance": 114,
     "no-price": 2,
     "damaged": 2,
     "mystery": 8,
     "pre-owned": 1
    },
-   "noEan": 1495,
-   "ms": 7865,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 1313,
+   "ms": 7840,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "herabeauty": {
    "ok": true,
    "listings": 4793,
-   "matched": 12018,
+   "matched": 12015,
    "refused": {
     "bundle": 996,
     "not-fragrance": 45,
@@ -3129,13 +3125,13 @@
     "pre-owned": 14
    },
    "noEan": 21,
-   "ms": 29168,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 28612,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "aurafragrance": {
    "ok": true,
    "listings": 6270,
-   "matched": 4625,
+   "matched": 4626,
    "refused": {
     "tester": 2638,
     "decant": 171,
@@ -3145,9 +3141,9 @@
     "damaged": 3,
     "dupe": 1
    },
-   "noEan": 5337,
-   "ms": 35374,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 5336,
+   "ms": 36398,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "fragrancecomeu": {
    "ok": true,
@@ -3157,20 +3153,20 @@
     "bundle": 1
    },
    "noEan": 563,
-   "ms": 1897,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 1712,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "haarspullen": {
    "ok": true,
    "listings": 244,
-   "matched": 386,
+   "matched": 380,
    "refused": {
     "bundle": 5,
     "not-fragrance": 1
    },
-   "noEan": 44,
-   "ms": 2031,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 46,
+   "ms": 1541,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "profumidinicchia": {
    "ok": true,
@@ -3185,41 +3181,41 @@
     "not-fragrance": 10
    },
    "noEan": 1856,
-   "ms": 16987,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "ms": 16502,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   },
   "freshbeautycoau": {
    "ok": true,
    "listings": 20000,
    "matched": 192,
    "refused": {
-    "decant": 591,
-    "tester": 1452,
+    "decant": 592,
+    "bundle": 724,
+    "tester": 1450,
     "mystery": 43,
     "damaged": 49,
     "not-fragrance": 45,
-    "bundle": 722,
     "dupe": 11
    },
-   "noEan": 20401,
-   "ms": 95301,
-   "lastOkAt": "2026-12-08T20:57:03.173Z"
+   "noEan": 20395,
+   "ms": 95743,
+   "lastOkAt": "2026-12-09T23:29:11.680Z"
   }
  },
  "ebay": {
-  "at": "2026-12-08T21:58:34.629Z",
-  "day": "2026-12-08",
+  "at": "2026-12-10T00:16:23.696Z",
+  "day": "2026-12-09",
   "calls": 4800,
   "budget": 4800,
-  "listings": 9746,
-  "qday": "2026-12-08",
+  "listings": 1850,
+  "qday": "2026-12-09",
   "qcalls": 4800,
   "qregions": {
-   "EU": 808,
-   "AU": 638,
-   "US": 2494,
-   "UK": 503,
-   "CA": 357
+   "US": 1266,
+   "EU": 977,
+   "AU": 887,
+   "UK": 762,
+   "CA": 908
   }
  }
 }
