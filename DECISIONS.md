@@ -2478,3 +2478,12 @@ repeat visit; the check above reads exactly that).
 Search risk, measured from the 56-day Search Console file: the site had 40 clicks and 2,568 impressions in all. The culled
 product pages had 0 clicks and 1,078 impressions; the retired hubs 0 clicks and 143. Google had not opened the December core
 update on 7 Dec; the cull is a structural change, so nothing else structural ships here until that rollout has ended.
+
+## Phone ads at the top, in the first screen (2026-12-10)
+
+Owner: "Mobile phone ads for our websites must be near the top … not near the bottom … should appear without having to scroll."
+Phones had no ad block here since 2026-12-03 (the in-content block, dock and strips are off); the only ads were the eBay and Amazon
+rows of a price table, a scroll down. Below 768px ONE eBay-only line now sits at the top of every page, under the header, never
+Amazon (no Amazon in strips), small Ad label, rel sponsored, its own tag so it reads apart, never fixed, no prompt. It supersedes, on
+phones only, the 2026-11-13 rule that the one ad block sits below the main content. Placement only, no copy, URL or metadata change
+(Google's spam update runs to about 22 Dec). Switch: `PHONE_TOP_ON` / `DEAL_STRIP_PHONE_ON`. Read 22 Dec with the other sites' phone read.
