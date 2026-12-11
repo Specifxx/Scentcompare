@@ -2517,3 +2517,12 @@ orderable price per product and region, one point per change):
 On the 11 Dec data: 1,482 of 11,055 product-regions get it (US Baccarat Rouge 540 70 ml, Mancera Cedrat Boise…), all
 reading "36 days" or less until the history passes 90 days. No new URL, no title, no sitemap or link change; the
 chip is plain text inside the existing price card. Never a sort, a deal, an alert or structured data.
+
+
+## 2026-12-11 — Weekly releases; the site is on autopilot (owner)
+
+The owner approved the traffic-first focus plan (strategy/traffic-first-plan-2026-12-11): DexCompare, MTG Compare and RiftCompare get
+the growth work, and this site runs on autopilot until 18 Jan 2027 (imports and fixes only, no new features). Vercel was at about
+A$12.75 a day against a A$6 cap. So the import still runs and commits every day, but only Monday's (UTC) data commit, or a manual run,
+carries `[deploy]`: one production build a week. Amazon rows older than 24 hours fall back to their search link, as designed.
+`tests/weekly-release.test.ts` pins it. The ops monitor reads the committed data, so its freshness check is unchanged.
