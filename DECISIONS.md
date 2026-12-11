@@ -2501,3 +2501,19 @@ going to be listed one day and redirected the next.
   reading that named it (`seen` in `data/state/focus.json`; seeded from the last run's demand slugs).
 - `import.yml`: "Home page demand" now runs before "Stores", so the cull reads today's clicks.
 - `steadyDemand` still guards a collapsed reading. `tests/focus.test.ts`.
+
+## 2026-12-11: "Lowest price in N days" on the product page (competitor review, owner: "do it all")
+
+The competitor review (11 Dec) found PriceSpy and Keepa flag a price that is the lowest in a while, and that no
+perfume site does it across stores. The product page's price card now carries a small green "Lowest price in N days"
+chip under the big price (`lib/low-badge.ts`, `tests/low-badge.test.ts`), read only from `history.json` (the lowest
+orderable price per product and region, one point per change):
+
+- today's lowest orderable price equals the history's last point (they come from the same import; if not, nothing);
+- N is 90, cut to the days tracked; under 30 tracked days, nothing ("lowest in 9 days" is not worth trusting);
+- today's price is at or under every price in the window AND at least 5% under the window's highest (a wobble is not news);
+- the drop to today's price happened in the last 30 days (a launch-week artefact that sat still for a month is not a fresh low).
+
+On the 11 Dec data: 1,482 of 11,055 product-regions get it (US Baccarat Rouge 540 70 ml, Mancera Cedrat Boise…), all
+reading "36 days" or less until the history passes 90 days. No new URL, no title, no sitemap or link change; the
+chip is plain text inside the existing price card. Never a sort, a deal, an alert or structured data.
