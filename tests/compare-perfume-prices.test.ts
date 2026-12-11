@@ -31,15 +31,16 @@ test("compare perfume prices: in the sitemap, title and description fit", () => 
 });
 
 test("compare perfume prices: counts come from the site's own data", () => {
+  // Floors follow the demand trim of 2026-12-09 (owner: only products with demand are listed; 14,159 became about 2,000).
+  // The old floors (10,000 products, 1,000 men's, 100 a house) kept CI red on main from that day.
   const all = getProducts();
-  // Floors for the catalogue after the demand trim (owner, 2026-12-09: 14,159 products down to about 2,000; lib/focus.ts).
-  assert.ok(all.length >= 1000, `products with offers: ${all.length}`);
+  assert.ok(all.length >= 1500, `products with offers: ${all.length}`);
   const brands = getBrands();
   assert.ok(brands.length >= 100, `brands: ${brands.length}`);
   assert.ok(Object.keys(activeStores()).length >= 50, `stores: ${Object.keys(activeStores()).length}`);
   const counts = catCounts();
   assert.equal(Object.values(counts).reduce((n, c) => n + c, 0), all.length, "section counts add up to the catalogue");
-  assert.ok(counts.men >= 300, `men's colognes: ${counts.men}`);
+  assert.ok(counts.men >= 400, `men's colognes: ${counts.men}`);
   // The by-house section lists only houses with real depth.
   assert.ok(brands.slice(0, 12).every((b) => b.products.length >= 20), "top 12 houses each have 20+ products");
   assert.ok(productsOfCat("men").length === counts.men, "men's section matches its count");
