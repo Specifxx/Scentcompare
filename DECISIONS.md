@@ -2588,3 +2588,16 @@ Grok none. Every site had blocked Meta's crawler (meta-externalagent) for cost s
 (Sept 2026), was already sending visitors. It is now allowed everywhere (CDN-cached static pages). `tests/robots-ai.test.ts`.
 Grok fetches with ordinary browser strings, so robots.txt neither helps nor blocks it; Claude's search reads Brave's index; Gemini
 and AI Overviews read Google's; Copilot reads Bing's. Those are worked on through search, not robots.txt. Bytespider stays blocked.
+
+## 2026-12-14 · The ad block's Amazon tiles go through our own redirect (SteerCo action A11)
+
+- 7-9 Dec Amazon Associates AU counted 651 clicks on scentcompare-22 with 0 items while our own `buy_click` events showed ~0 Amazon
+  clicks: something read the tagged Amazon links straight out of the static HTML and `/rails/<region>` JSON. KaeYoung runs the same
+  block, so both sites change together (Revenue and Affiliates SteerCo, 14 Dec, action A11).
+- An Amazon tile now points at `/api/go/amazon?r=<region>&a=<ASIN>|q=<name>&s=<sub-ID>`; the route builds the same tagged
+  `/dp/` or `/s?k=` link with `lib/affiliate.ts` and 302s to it. A self-declared crawler or script, no User-Agent, or a script's TLS
+  (no ALPN AND no Sec-Fetch-Mode) gets the same Amazon page untagged (`lib/bot-click.ts`, Rift Compare's rules). Owner,
+  2026-11-22: zero false negatives, so a real person always keeps the tag; an old iPhone, a pasted link or no Accept-Language is a person.
+- It is the site's one new function, on purpose: only an Amazon tile press reaches it (a handful a day), it reads no data file,
+  sits under `/api/` (robots.txt already disallows it), is never cached (`private, no-store`), and only ever redirects to the
+  region's own Amazon with one of our own sub-IDs. The price table's Amazon row and the phone dock are unchanged.
