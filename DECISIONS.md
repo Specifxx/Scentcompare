@@ -2601,3 +2601,11 @@ and AI Overviews read Google's; Copilot reads Bing's. Those are worked on throug
 - It is the site's one new function, on purpose: only an Amazon tile press reaches it (a handful a day), it reads no data file,
   sits under `/api/` (robots.txt already disallows it), is never cached (`private, no-store`), and only ever redirects to the
   region's own Amazon with one of our own sub-IDs. The price table's Amazon row and the phone dock are unchanged.
+
+## Scent's spare Amazon searches go back to the network (2026-12-15)
+
+After the gift test read red, Scent's searchItems ceiling drops from US 2,000 / other 600 to US 300 / other 150. On
+14 Dec Scent searched 46 products and had none left waiting: the demand trim (9 Dec) left about 2,000 products, nearly
+all of them already searched. Builds keep their getItems budget so the ~1,600 known US ASINs stay priced. The freed
+headroom matters because the US account's Amazon limit has been revenue-based since about 8 Dec. MTG Compare's build
+gets more getItems calls in the same change (it priced only 200 of its 642 known US ASINs).

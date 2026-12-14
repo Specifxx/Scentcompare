@@ -54,7 +54,8 @@ export function searchWords(p: { brand: string; name: string; size: string | nul
  * (ten ASINs each). AMAZON_SEARCH_BUDGET / AMAZON_BUILD_CALLS can only lower these.
  */
 export const AMAZON_BUDGET = {
-  search: { US: 2000, other: 600 },
+  // Searches cut 2026-12-15 after the gift test read red (DECISIONS.md): Scent used ~50 a day with no backlog.
+  search: { US: 300, other: 150 },
   build: { US: 200, other: 100 },
 } as const;
 
