@@ -2613,3 +2613,10 @@ from Singapore and 72 from Hong Kong, most on Windows Chrome desktop with about 
 serve, about A$0.005. Both are far below the red line (under A$40 and under A$0.03 a visitor), so the boardroom's rule
 applies: no further Scent investment and no extension. The site keeps running on its daily import, and `giftTestEans` adds
 nothing after 14 Dec. The audit workflow `traffic-audit.yml` is removed.
+## Scent's spare Amazon searches go back to the network (2026-12-15)
+
+After the gift test read red, Scent's searchItems ceiling drops from US 2,000 / other 600 to US 300 / other 150. On
+14 Dec Scent searched 46 products and had none left waiting: the demand trim (9 Dec) left about 2,000 products, nearly
+all of them already searched. Builds keep their getItems budget so the ~1,600 known US ASINs stay priced. The freed
+headroom matters because the US account's Amazon limit has been revenue-based since about 8 Dec. MTG Compare's build
+gets more getItems calls in the same change (it priced only 200 of its 642 known US ASINs).
