@@ -2601,3 +2601,22 @@ and AI Overviews read Google's; Copilot reads Bing's. Those are worked on throug
 - It is the site's one new function, on purpose: only an Amazon tile press reaches it (a handful a day), it reads no data file,
   sits under `/api/` (robots.txt already disallows it), is never cached (`private, no-store`), and only ever redirects to the
   region's own Amazon with one of our own sub-IDs. The price table's Amazon row and the phone dock are unchanged.
+
+## The gift test read red: Scent investment is frozen (boardroom rule, read 2026-12-15)
+
+The gift test (2026-11-20, "The bot-or-human audit passed") ran to 14 Dec. In the four weeks 17 Nov to 14 Dec Scent
+earned A$28.99 tagged (eBay `sc`, 10 sales; growth report of 15 Dec). Amazon's US tag is shared with other sites, so its
+part there cannot be read, and Awin and InRewards paid nothing. Vercel Web Analytics counted 12,353 visitors in the same
+28 days. From early December a large part of that was bot-shaped: in the last 7 days 997 visitors came from China, 568
+from Singapore and 72 from Hong Kong, most on Windows Chrome desktop with about one page each, and only about 1,250 of
+3,506 came from the regions we serve. Even if every visitor counts, that is about A$0.002 a visitor; on the regions we
+serve, about A$0.005. Both are far below the red line (under A$40 and under A$0.03 a visitor), so the boardroom's rule
+applies: no further Scent investment and no extension. The site keeps running on its daily import, and `giftTestEans` adds
+nothing after 14 Dec. The audit workflow `traffic-audit.yml` is removed.
+## Scent's spare Amazon searches go back to the network (2026-12-15)
+
+After the gift test read red, Scent's searchItems ceiling drops from US 2,000 / other 600 to US 300 / other 150. On
+14 Dec Scent searched 46 products and had none left waiting: the demand trim (9 Dec) left about 2,000 products, nearly
+all of them already searched. Builds keep their getItems budget so the ~1,600 known US ASINs stay priced. The freed
+headroom matters because the US account's Amazon limit has been revenue-based since about 8 Dec. MTG Compare's build
+gets more getItems calls in the same change (it priced only 200 of its 642 known US ASINs).
