@@ -112,7 +112,7 @@ test("hub pages that vanish keep a redirect: retired = ever published and not li
   const many = hubRedirects({ live: h([]), retired: { ...h(Array.from({ length: 600 }, (_, i) => `brand-number-${i}`)), notes: [], smells: [] } });
   assert.ok(many.length > 1 && many.length < 10 && many.every((r: { source: string }) => r.source.length <= MAX_SOURCE + 40), "chunked into a few rules");
   assert.deepEqual(hubRedirects(null), []);
-  assert.match(fs.readFileSync("next.config.js", "utf8"), /async redirects\(\) \{\s+return readHubRedirects\(\);/);
+  assert.match(fs.readFileSync("next.config.js", "utf8"), /async redirects\(\) \{[\s\S]*?\.\.\.readHubRedirects\(\),\s+\];/);
   const wf = fs.readFileSync(".github/workflows/import.yml", "utf8");
   assert.ok(wf.indexOf("hub-pages.ts before") < wf.indexOf("scripts/import.ts") && wf.indexOf("scripts/import.ts") < wf.indexOf("hub-pages.ts after"));
 });
