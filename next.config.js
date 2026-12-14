@@ -32,7 +32,14 @@ module.exports = {
   // Brand, note, "smells like" and category /page/<n> URLs that were pages once and are not now (retired-hub-redirects.js):
   // a real 308 to their index at the edge, a handful of rules. Nothing else is redirected here.
   async redirects() {
-    return readHubRedirects();
+    return [
+      // The Vercel project alias scentcompare.vercel.app 308s to https://scentcompare.app (2026-12-14, AEO research: Google listed
+      // mtgcompare.vercel.app beside mtgcompare.app). Only the project's own alias: deployment URLs keep serving for the deploy
+      // probes, and /api/* is left alone so a webhook or eBay POST is never sent through a redirect.
+      { source: "/", has: [{ type: "host", value: "scentcompare.vercel.app" }], destination: "https://scentcompare.app/", permanent: true },
+      { source: "/:path((?!api/).+)", has: [{ type: "host", value: "scentcompare.vercel.app" }], destination: "https://scentcompare.app/:path", permanent: true },
+      ...readHubRedirects(),
+    ];
   },
   async headers() {
     return [
