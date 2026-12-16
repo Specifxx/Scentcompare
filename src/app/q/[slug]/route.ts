@@ -3,7 +3,8 @@
 // from the CDN, never a function. Rows come from priceRows(), the same rows the
 // product page draws: eBay first, Amazon second, then the stores by price.
 import { REGIONS } from "@/site";
-import { getEbay, getProduct, getProducts, notesOf, regionsOf } from "@/lib/data";
+import { availableVariant } from "@/lib/shop-suggestions";
+import { variantsOf, bestIn, getEbay, getProduct, getProducts, notesOf, regionsOf } from "@/lib/data";
 import { headlineNotes, smellsLikeText } from "@/lib/notes";
 import { priceRows } from "@/components/PriceTable";
 import { prebuiltProducts } from "@/lib/index-tiers";
@@ -34,5 +35,10 @@ export function GET(_req: Request, { params }: { params: { slug: string } }) {
   // "Smells like" in one line, from the same agreed notes as the product page's panel; absent when no store lists notes.
   const n = notesOf(f);
   const smells = n ? smellsLikeText(headlineNotes(n)) : "";
-  return Response.json({ slug: f.slug, size: f.size, ean: f.ean, rows, tiles, share: shareTexts(f), ...(smells ? { smells } : {}) });
+  const variants = variantsOf(f);
+  const alternatives = Object.fromEntries(REGIONS.flatMap(({ code }) => {
+    const alt = availableVariant(f, variants, item => bestIn(item, code)?.offer.p);
+    return alt ? [[code, alt]] : [];
+  }));
+  return Response.json({ slug: f.slug, alternatives, size: f.size, ean: f.ean, rows, tiles, share: shareTexts(f), ...(smells ? { smells } : {}) });
 }
