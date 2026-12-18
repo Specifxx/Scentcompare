@@ -2643,3 +2643,10 @@ same four weeks but A$3.55 in the last week (after the 9 Dec trim and weekly rel
   18 Jan (28 days). If the 4-week net (earned minus Vercel) is still negative on 18 Jan, propose pausing the site the way
   MotorCompare was paused (Vercel project paused, workflows disabled, nothing deleted).
 - KaeYoung not mirrored: 32 tracked buy clicks and A$1.43 in four weeks, too little to show a cull would change anything.
+
+## 2026-12-18: Ad placement impressions (boxes and cases programme, W1)
+
+No placement here sent an impression, so no click rate per placement could be worked out. `lib/ad-seen.ts` (the same file in every
+repo of the programme) watches every element with `data-ad` or `data-place` and sends ONE `ad_seen` {k: placement, w: 5} per page
+view when it is half in view, from 1 page view in 5 (Vercel bills per event; a reader multiplies by w). `AdSeenTracker` in the
+layout starts it on each page view. Hidden placements never count. Rift Compare's placement table reads it beside buy_click.
