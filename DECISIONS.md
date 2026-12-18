@@ -2621,3 +2621,25 @@ checkout would refuse never gets a checkout button: their plan reads "Your curre
 (an in-place Stripe update through the same route, never a second subscription), anything else opens billing. A pass holder,
 whom checkout accepts, keeps the ordinary buttons and the price-rise note; nobody already paying sees that note. Passes a member
 cannot buy show as prices only. `tests/premium-member-plans.test.ts`; RiftCompare DECISIONS.md, 2026-12-17.
+
+## 2026-12-18: The cull to what people buy (owner: "do a big cull and focus on what people actually are buying")
+
+The 15 Dec freeze (gift test RED) is not a pause: the site keeps its weekly release. Data on 17 Dec (data/demand.json, 28 days;
+the Growth report of 17 Dec): 917 buy clicks went to 155 products, every one of them a product our visitors or search already
+named. 1,271 of the 2,338 listed products were there only because seven shops stock them (the stocked core) and had no buy click
+or view in 28 days; 642 more were listed only because a shop's best-seller list named them, also with none. Earnings: A$17.36 in
+four weeks (sc eBay, 9 orders in 30 days, 781 eBay clicks at 1.2% conversion against the network's 5.7%), Vercel A$36.36 over the
+same four weeks but A$3.55 in the last week (after the 9 Dec trim and weekly releases), so last week netted +A$0.92.
+
+- `STOCKED_CORE_LISTS = false` (lib/focus.ts): the core is still worked out and kept in state/focus.json, but no longer lists a
+  product by itself. One line switches it back.
+- `HOT_ONLY_MAX = 200`: hot products with no demand of our own are capped at the 200 hottest (more shops' lists, then points).
+- `CAT_FLOOR = 12`: a section under 12 products is topped up with its hottest, then most stocked, culled products (no thin page).
+- About 2,338 → 645 listed (simulated on the 17 Dec data). Culled URLs 301 to their category through the product layout, and
+  brand, note, "smells like" and category page URLs that stop being pages go to their index (retired-hubs.json), as on 9 Dec.
+- The ad rails and so the eBay takeover pop-up lead with best sellers: our own buy clicks, then hot, then most stocked
+  (lib/best-sellers.ts). Never a price order, the cheapest or what is listed. eBay and Amazon stay the only rows on top (2026-12-08).
+- Live with the next Monday release (21 Dec). Profit reads on the Growth report's ScentCompare line: 4 Jan (14 days) and
+  18 Jan (28 days). If the 4-week net (earned minus Vercel) is still negative on 18 Jan, propose pausing the site the way
+  MotorCompare was paused (Vercel project paused, workflows disabled, nothing deleted).
+- KaeYoung not mirrored: 32 tracked buy clicks and A$1.43 in four weeks, too little to show a cull would change anything.

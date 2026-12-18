@@ -91,14 +91,46 @@ export function ownDemandSlugs(file: { views?: Record<string, number[]>; clicks?
   return out;
 }
 
+/**
+ * The stocked core no longer lists a product on its own (owner, 2026-12-18: "a big cull and focus on what people actually are
+ * buying"). On 17 Dec 1,271 of the 2,338 listed products were there only because seven shops stock them, and not one of them had
+ * a buy click or a view in 28 days (data/demand.json); every one of the 917 buy clicks went to a product our visitors or search
+ * already named. The core is still worked out (and kept in state/focus.json) so it can be switched back with this one line.
+ */
+export const STOCKED_CORE_LISTS = false;
+
+/**
+ * Hot products with no demand of our own: the shops' best-seller lists name 600+ products, and on 17 Dec 642 hot-only products had
+ * no buy click or view in 28 days. The hottest HOT_ONLY_MAX of them stay listed (the home shelf, /popular and the pop-up keep what
+ * sells in the shops this week, and a new hit can earn its first clicks); a hot product people view or click is listed anyway.
+ */
+export const HOT_ONLY_MAX = 200;
+
+/**
+ * No thin section page: the demand cull alone left gift sets with 4 products, body with 9 and minis with 11 (17 Dec data). Each
+ * section keeps at least CAT_FLOOR products, topped up with its hottest, then most stocked, culled products.
+ */
+export const CAT_FLOOR = 12;
+
 /** The listed products, and every culled slug → its category key (its URL 301s there). `demand`: slugs with any demand signal. */
+/** `hotEans`: hot barcodes, hottest first (only the first HOT_ONLY_MAX without demand are listed). */
 /** `lastCore`: the slugs the last run listed as stocked core; they stay down to CORE_KEEP_STORES. `core`: today's, for the next run. */
 export function focusCatalog(
   products: readonly Product[],
   demand: ReadonlySet<string>,
-  hotEans: ReadonlySet<string> = new Set(),
+  hotEans: Iterable<string> = [],
   lastCore: ReadonlySet<string> = new Set(),
+  { coreLists = STOCKED_CORE_LISTS, hotOnlyMax = HOT_ONLY_MAX, catFloor = CAT_FLOOR }: { coreLists?: boolean; hotOnlyMax?: number; catFloor?: number } = {},
 ) {
+  const hotRank = new Map<string, number>();
+  for (const e of hotEans) if (!hotRank.has(e)) hotRank.set(e, hotRank.size);
+  const demanded = new Set(products.filter((p) => demand.has(p.slug)).map((p) => p.ean));
+  const hot = new Set<string>();
+  for (const e of hotRank.keys()) {
+    if (demanded.has(e)) continue;
+    if (hot.size >= hotOnlyMax) break;
+    hot.add(e);
+  }
   const listed: Product[] = [];
   const culled: Record<string, string> = {};
   const core: string[] = [];
@@ -106,10 +138,26 @@ export function focusCatalog(
     const n = storesSelling(p);
     const inCore = n >= CORE_STORES || (lastCore.has(p.slug) && n >= CORE_KEEP_STORES);
     if (inCore) core.push(p.slug);
-    if (inCore || demand.has(p.slug) || hotEans.has(p.ean)) listed.push(p);
+    if ((coreLists && inCore) || demand.has(p.slug) || hot.has(p.ean)) listed.push(p);
     else culled[p.slug] = p.cat;
   }
-  return { listed, culled, core: core.sort() };
+  // The section floor (CAT_FLOOR): hottest first, then most stocked, then by slug, so the same products stay day to day.
+  const perCat = new Map<string, number>();
+  for (const p of listed) perCat.set(p.cat, (perCat.get(p.cat) ?? 0) + 1);
+  const rank = (p: Product) => hotRank.get(p.ean) ?? Number.MAX_SAFE_INTEGER;
+  const spare = products
+    .filter((p) => p.slug in culled)
+    .sort((a, b) => rank(a) - rank(b) || storesSelling(b) - storesSelling(a) || a.slug.localeCompare(b.slug));
+  const topped = new Set<string>();
+  for (const p of spare) {
+    const n = perCat.get(p.cat) ?? 0;
+    if (n >= catFloor) continue;
+    perCat.set(p.cat, n + 1);
+    topped.add(p.slug);
+    delete culled[p.slug];
+  }
+  const keep = new Set(listed);
+  return { listed: topped.size ? products.filter((p) => topped.has(p.slug) || keep.has(p)) : listed, culled, core: core.sort() };
 }
 
 /**

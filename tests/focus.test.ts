@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { createRequire } from "node:module";
-import { CORE_KEEP_STORES, CORE_STORES, demandSlugs, focusCatalog, ownDemandSlugs, rememberDemand, steadyDemand, widelyStocked } from "../src/lib/focus";
+import { CAT_FLOOR, CORE_KEEP_STORES, CORE_STORES, demandSlugs, focusCatalog, HOT_ONLY_MAX, STOCKED_CORE_LISTS, ownDemandSlugs, rememberDemand, steadyDemand, widelyStocked } from "../src/lib/focus";
 import { retireHubs } from "../src/lib/retired-hubs";
 import type { Offer, Product } from "../src/lib/types";
 
@@ -20,15 +20,36 @@ test("stocked core: seven stores selling today in one region (owner 2026-12-09: 
   assert.equal(widelyStocked({ offers: { US: [...stores(6), o("s0")] } }), false, "one store listing twice counts once");
 });
 
-test("only demand keeps a page: search, our visitors, hot, or the stocked core; the rest is culled to its category", () => {
-  const { listed, culled } = focusCatalog(
+test("only demand keeps a page: search, our visitors, or hot; the stocked core alone no longer does (owner 2026-12-18)", () => {
+  const { listed, culled, core } = focusCatalog(
     [P("core", { US: stores(7) }), P("thin", { US: stores(6) }), P("searched", { US: [o("a")] }), P("hot", { US: stores(2) })],
     new Set(["searched"]),
-    new Set(["hot"]),
+    ["hot"],
+    new Set(),
+    { catFloor: 0 },
   );
-  assert.deepEqual(listed.map((p) => p.slug), ["core", "searched", "hot"]);
-  assert.deepEqual(culled, { thin: "women" });
+  assert.deepEqual(listed.map((p) => p.slug), ["searched", "hot"]);
+  assert.deepEqual(culled, { core: "women", thin: "women" });
+  assert.deepEqual(core, ["core"], "the core is still worked out, for the switch back");
+  assert.equal(STOCKED_CORE_LISTS, false);
   assert.deepEqual([...demandSlugs({ "/product/a": [1, 1, 3], "/product/b": [0, 10, 5], "/product/c": [0, 9, 5], "/women": [9, 99, 1] })].sort(), ["a", "b"]);
+});
+
+test("hot products with no demand of our own: only the hottest HOT_ONLY_MAX are listed; a demanded hot one does not use a place", () => {
+  assert.equal(HOT_ONLY_MAX, 200);
+  const day = [P("h1", { US: stores(2) }), P("h2", { US: stores(2) }), P("h3", { US: stores(2) }), P("seen", { US: stores(2) })];
+  const { listed, culled } = focusCatalog(day, new Set(["seen"]), ["seen", "h2", "h1", "h3"], new Set(), { hotOnlyMax: 2, catFloor: 0 });
+  assert.deepEqual(listed.map((p) => p.slug), ["h1", "h2", "seen"]);
+  assert.deepEqual(Object.keys(culled), ["h3"]);
+});
+
+test("no thin section: a section under CAT_FLOOR is topped up with its hottest, then most stocked, culled products", () => {
+  assert.equal(CAT_FLOOR, 12);
+  const S = (slug: string, n: number, cat: string) => ({ ...P(slug, { US: stores(n) }), cat }) as Product;
+  const day = [S("w1", 2, "women"), S("s-few", 2, "sets"), S("s-many", 6, "sets"), S("s-hot", 1, "sets"), S("s-x", 1, "sets")];
+  const { listed, culled } = focusCatalog(day, new Set(["w1"]), ["s-hot"], new Set(), { hotOnlyMax: 0, catFloor: 3 });
+  assert.deepEqual(listed.map((p) => p.slug), ["w1", "s-few", "s-many", "s-hot"]);
+  assert.deepEqual(culled, { "s-x": "sets" });
 });
 
 test("our own visitors' views and buy clicks count as demand; zero counts and other paths do not", () => {
@@ -61,10 +82,10 @@ test("the 301 map is sticky: a product that leaves the merge keeps a target, a r
   assert.match(imp, /stickyCulled\(culled, listedSlugs, read<Record<string, string>>\("public\/culled\.json", \{\}\), prevProducts, Object\.values\(state\.slugs\)/);
 });
 
-test("the stocked core does not flap: a product in it yesterday stays down to five stores, a new one still needs seven", () => {
+test("the stocked core does not flap (when switched back on): a product in it yesterday stays down to five stores, a new one still needs seven", () => {
   assert.equal(CORE_KEEP_STORES, 5);
   const day = [P("was6", { US: stores(6) }), P("was5", { US: stores(5) }), P("was4", { US: stores(4) }), P("new6", { US: stores(6) }), P("seven", { US: stores(7) })];
-  const { listed, culled, core } = focusCatalog(day, new Set(), new Set(), new Set(["was6", "was5", "was4"]));
+  const { listed, culled, core } = focusCatalog(day, new Set(), [], new Set(["was6", "was5", "was4"]), { coreLists: true, catFloor: 0 });
   assert.deepEqual(listed.map((p) => p.slug), ["was6", "was5", "seven"]);
   assert.deepEqual(Object.keys(culled), ["was4", "new6"]);
   assert.deepEqual(core, ["seven", "was5", "was6"], "what the next run keeps");
