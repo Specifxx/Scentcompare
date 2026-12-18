@@ -4,7 +4,7 @@
 // shows in meta.json, where the ops monitor reads it.
 import { loadDenylist, withoutDenied } from "@/lib/denylist";
 import { execFileSync } from "node:child_process";
-import { demandSlugs, focusCatalog, ownDemandSlugs, rememberDemand, steadyDemand, stickyCulled } from "@/lib/focus";
+import { demandSlugs, focusCatalog, ownDemandSlugs, rememberDemand, STOCKED_CORE_LISTS, steadyDemand, stickyCulled } from "@/lib/focus";
 import { categoryOf } from "@/lib/title";
 import fs from "node:fs";
 import path from "node:path";
@@ -145,7 +145,11 @@ async function main() {
   const own = ownDemandSlugs(read<Parameters<typeof ownDemandSlugs>[0]>("demand.json", null));
   const hype = mergeHype(read<HypeFile | null>("public/hype.json", null), hypeRead, today);
   const scores = hypeScores(merged, hype, HYPE_SEEDS, today);
-  const hotEans = new Set(merged.filter((f) => isHotScore(scores.get(f.ean))).map((f) => f.ean));
+  // Hottest first (lib/focus.ts HOT_ONLY_MAX keeps the first 200 with no demand of our own): more shops' lists, then more points.
+  const hotEans = merged
+    .filter((f) => isHotScore(scores.get(f.ean)))
+    .sort((a, b) => (scores.get(b.ean)?.stores ?? 0) - (scores.get(a.ean)?.stores ?? 0) || (scores.get(b.ean)?.points ?? 0) - (scores.get(a.ean)?.points ?? 0) || a.ean.localeCompare(b.ean))
+    .map((f) => f.ean);
   // state/focus.json: what the last run listed as stocked core (it stays down to CORE_KEEP_STORES, so the line of seven does
   // not flap) and its demand slugs (kept as well when today's reading collapsed: a broken read must not 301 the pages that earn).
   const last = read<{ core?: string[]; demand?: string[]; seen?: Record<string, string> }>("state/focus.json", {});
@@ -156,7 +160,7 @@ async function main() {
   const steady = steadyDemand(remembered.demand, last.demand ?? []);
   if (steady.carried) console.log(`::warning::focus: today's demand reading (${demand.size + own.size}) is under half of the last run's (${last.demand?.length}); the last run's demand is kept too.`);
   const { listed: products, culled, core } = focusCatalog(merged, steady.demand, hotEans, new Set(last.core ?? []));
-  console.log(`focus: ${products.length} of ${merged.length} products listed (search ${demand.size}, own visitors ${own.size}, remembered demand ${remembered.demand.size}, hot ${hotEans.size}, stocked core ${core.length})`);
+  console.log(`focus: ${products.length} of ${merged.length} products listed (search ${demand.size}, own visitors ${own.size}, remembered demand ${remembered.demand.size}, hot ${hotEans.length}, stocked core ${core.length} (lists: ${STOCKED_CORE_LISTS}))`);
   // History keeps every merged product, so a product that is listed again returns with its chart.
   const history = recordHistory(read<History>("public/history.json", {}), merged, today);
 

@@ -14,11 +14,12 @@
 import { REGIONS, REGION_BY_CODE, type RegionCode } from "@/site";
 import { amazonOutUrl, ebayAffiliateUrl, ebaySearchUrl, ebayShopHost, subId } from "./affiliate";
 import { readAsins } from "./amazon-asins";
-import { getEbay, popularIn } from "./data";
+import { getEbay } from "./data";
+import { bestSellersIn } from "./best-sellers";
 import { money } from "./format";
 import type { Product } from "./types";
 
-/** Up to ten tiles a row, popular first; the row scrolls sideways (about six show on a desktop). */
+/** Up to ten tiles a row, best sellers first; the row scrolls sideways (about six show on a desktop). */
 export const MAX_TILES = 10;
 /** A row with fewer live tiles than this is not drawn. */
 export const MIN_TILES = 2;
@@ -49,12 +50,13 @@ export function railsFor(region: RegionCode): Rails {
   if (hit) return hit;
   const r = REGION_BY_CODE[region];
   const ebay = getEbay();
-  const popular = popularIn(region, 400);
+  // Best sellers first (owner, 2026-12-18): our own buy clicks, then hot, then most stocked (lib/best-sellers.ts).
+  const popular = bestSellersIn(region, 400);
 
   // New Zealand shops on eBay Australia (lib/affiliate.ts ebayShopHost): its rail is Australia's listings, priced in A$.
   const ebayRegion: RegionCode = region === "NZ" ? "AU" : region;
   const ebayTiles: RailTile[] = [];
-  for (const f of region === "NZ" ? popularIn("AU", 400) : popular) {
+  for (const f of region === "NZ" ? bestSellersIn("AU", 400) : popular) {
     const pick = ebay[f.ean]?.[ebayRegion];
     if (!pick?.img || pick.p == null) continue;
     ebayTiles.push({ id: f.ean, name: f.name, img: pick.img, price: money(pick.p, ebayRegion), href: ebayAffiliateUrl(pick.u, subId(region, "inline-ebay", f.ean)) });
