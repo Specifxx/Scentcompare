@@ -2650,3 +2650,11 @@ No placement here sent an impression, so no click rate per placement could be wo
 repo of the programme) watches every element with `data-ad` or `data-place` and sends ONE `ad_seen` {k: placement, w: 5} per page
 view when it is half in view, from 1 page view in 5 (Vercel bills per event; a reader multiplies by w). `AdSeenTracker` in the
 layout starts it on each page view. Hidden placements never count. Rift Compare's placement table reads it beside buy_click.
+
+## 2026-12-18: Direct Beauty (UK) listed
+
+Direct Beauty (www.directbeauty.co.uk; DV Supplies Ltd, Luton, Co. 15844869, incorporated 17 Jul 2024, owner Jay Halai wrote to us)
+added to the UK list as a `mixed` Shopify store. Vetted: robots.txt allows products.json, GBP, branded fragrance with real barcodes
+on `/products/<handle>.json` (3423222106188 on a Zadig & Voltaire 50 ml), normal discount prices (about 40% under RRP). The site's
+catalogue was re-created on 27 Sep 2026 (a replatform; the company is 17 months old), so the 3-month rule is read on the company.
+Free listing, no link asked; affiliate code and shopper code requested.

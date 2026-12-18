@@ -86,6 +86,7 @@ export const STORES: Store[] = [
   { id: "justmylook", name: "Justmylook", region: "UK", base: "https://justmylook.com", platform: "shopify", mixed: true },
   { id: "slickboys", name: "Slickboys", region: "UK", base: "https://slickboys.co.uk", platform: "shopify" },
   { id: "gordonsdirect", name: "Gordons Direct", region: "UK", base: "https://gordonsdirect.com", platform: "shopify", mixed: true },
+  { id: "directbeauty", name: "Direct Beauty", region: "UK", base: "https://www.directbeauty.co.uk", platform: "shopify", mixed: true },
   { id: "roullierwhite", name: "Roullier White", region: "UK", base: "https://roullierwhite.com", platform: "shopify" },
   { id: "lessenteurs", name: "Les Senteurs", region: "UK", base: "https://lessenteurs.com", platform: "shopify" },
   { id: "jubileescents", name: "Jubilee Scents", region: "UK", base: "https://jubileescents.co.uk", platform: "shopify" },
