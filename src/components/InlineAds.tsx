@@ -1,4 +1,5 @@
 "use client";
+import { ADS_ON } from "@/lib/traffic-gate";
 
 import { useEffect, useState } from "react";
 import { OutLink } from "./OutLink";
@@ -70,7 +71,7 @@ function amazonRow(r: Rails): RowProps | null {
 
 /** The block. `page` says where it sits (home, product, list…) for the click report; one per page. */
 /** OFF since 2026-12-03 (owner: "remove any of the other ads that aren't getting clicks"): under the bar of 2 clicks per 100 viewers or A$20 a week outside a sale. DECISIONS.md, 2026-12-03. */
-export const INLINE_ADS_ON = false;
+export const INLINE_ADS_ON = (false) && ADS_ON; // traffic gate (owner, 19 Dec 2026)
 
 export function InlineAds(props: { page: string; className?: string }) {
   if (!INLINE_ADS_ON) return null;
@@ -147,7 +148,7 @@ function Row({ brand, heading, label, tiles, more, region, page }: RowProps & { 
 
 /** Phones: the eBay tiles in the phone dock (AdDock.tsx). Never Amazon. */
 /** OFF since 2026-12-03 (owner: "remove any of the other ads that aren't getting clicks"): under the bar of 2 clicks per 100 viewers or A$20 a week outside a sale. DECISIONS.md, 2026-12-03. */
-export const RAIL_DOCK_ON = false;
+export const RAIL_DOCK_ON = (false) && ADS_ON; // traffic gate (owner, 19 Dec 2026)
 
 export function RailDock() {
   if (!RAIL_DOCK_ON) return null;

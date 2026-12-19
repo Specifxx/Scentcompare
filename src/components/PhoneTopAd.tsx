@@ -1,4 +1,5 @@
 "use client";
+import { ADS_ON } from "@/lib/traffic-gate";
 // The phone top strip (owner, 2026-12-10: "Mobile phone ads for our websites must be near the top … not near the bottom … should appear
 // without having to scroll"). Phones had no ad block at all (the in-content block and the dock are off since 2026-12-03); their only ads
 // were the eBay and Amazon rows inside a product's price table, a scroll down. Below md the layout now puts ONE compact eBay row at the
@@ -17,7 +18,7 @@ import { DOCK_MIN_WIDTH, MIN_TILES, useRails } from "./InlineAds";
 import { CORE_QUIET } from "@/lib/core-quiet";
 
 /** Off while the core update rolls out (lib/core-quiet.ts); nothing replaces it meanwhile. */
-export const PHONE_TOP_ON = !CORE_QUIET;
+export const PHONE_TOP_ON = (!CORE_QUIET) && ADS_ON; // traffic gate (owner, 19 Dec 2026)
 export const TOP_MAX = 8;
 /** The strip's height: padding 16 + head 20 + gap 6 + row 74. */
 export const PHONE_TOP_H = 116;
