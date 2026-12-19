@@ -2658,3 +2658,11 @@ added to the UK list as a `mixed` Shopify store. Vetted: robots.txt allows produ
 on `/products/<handle>.json` (3423222106188 on a Zadig & Voltaire 50 ml), normal discount prices (about 40% under RRP). The site's
 catalogue was re-created on 27 Sep 2026 (a replatform; the company is 17 months old), so the 3-month rule is read on the company.
 Free listing, no link asked; affiliate code and shopper code requested.
+
+## 2026-12-19: calmer pop-ups (owner)
+
+A visitor wrote that a site of ours was "really annoying … mandatory pop up ads, with countdown timers … avoid it". The owner: "make
+the pop-ups less mandatory … like 3 seconds". The takeover pop-up now locks its close button for 3 s (was 5), shows at most every
+second page, never comes back on a page after it was closed (the 45-60 s same-page repeat is gone), and shows at most 6 times a visit
+(was 8-12). Holdouts, Premium exclusion and the window are unchanged. Events carry a new settings version so the old and new periods
+read apart.
