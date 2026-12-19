@@ -1,4 +1,5 @@
 "use client";
+import { POPUPS_ON } from "@/lib/traffic-gate";
 // The takeover pop-up (owner, 2026-12-16: "apply the optimal recommendation to all our other sites too", "All sites should have
 // popups", by the programmes each site has: here eBay only, never Amazon in a pop-up). An explicit override of this site's
 // 2026-10-30 "no pop-ups" line, on the owner's word. The rules are lib/takeover-kit.ts, shared with the other sites.
@@ -14,7 +15,7 @@ import type { Rails } from "@/lib/side-rails";
 import { SITE } from "@/site";
 
 // Off since 19 Dec 2026 (owner: "Tone it down"; the pop-up retention read found weak tile clicks here). Kit k3.
-export const SITE_TAKEOVER_ON = false;
+export const SITE_TAKEOVER_ON = (false) && POPUPS_ON; // traffic gate (owner, 19 Dec 2026)
 
 const loaded = new Map<string, Promise<Rails | null>>();
 function load(region: string): Promise<Rails | null> {
