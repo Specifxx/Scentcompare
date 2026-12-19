@@ -1,0 +1,98 @@
+{
+ "v": 1,
+ "site": "scentcompare.app",
+ "at": "2026-12-19T15:13:32.443Z",
+ "overall": "warn",
+ "checks": [
+  {
+   "name": "Live site",
+   "status": "ok",
+   "detail": "HTTP 200"
+  },
+  {
+   "name": "Search index",
+   "status": "ok",
+   "detail": "2354 products live"
+  },
+  {
+   "name": "Old URLs redirect",
+   "status": "ok",
+   "detail": "6 of 7 old URLs redirect, none is a 404"
+  },
+  {
+   "name": "Daily price import",
+   "status": "ok",
+   "detail": "0.5h old"
+  },
+  {
+   "name": "Store imports",
+   "status": "warn",
+   "detail": "vanitystock: https://shop.vanitystock.com/products.json?limit=250&page=1&country=DE: HTTP 403 <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/ht; perfumebox: https://perfumebox.com/products.json?limit=250&page=1&country=US: HTTP 403 <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; ch; perfumem: https://perfumem.com/products.json?limit=250&page=1&country=US: HTTP 402 {\"errors\":\"Unavailable Shop\"}"
+  },
+  {
+   "name": "Catalogue",
+   "status": "ok",
+   "detail": "672 products"
+  },
+  {
+   "name": "Data size",
+   "status": "ok",
+   "detail": "1.7 MB"
+  },
+  {
+   "name": "Smells like notes",
+   "status": "ok",
+   "detail": "643 products (96%) have notes"
+  },
+  {
+   "name": "Ratings and reviews",
+   "status": "ok",
+   "detail": "0 products rated"
+  },
+  {
+   "name": "Delivery quotes",
+   "status": "ok",
+   "detail": "183 of 214 stores quoted"
+  },
+  {
+   "name": "Discount codes",
+   "status": "ok",
+   "detail": "38 live codes and deals, 0.2h old"
+  },
+  {
+   "name": "Hype lists",
+   "status": "ok",
+   "detail": "89 stores' best-seller lists in use, 23 live seeds"
+  },
+  {
+   "name": "Store deals",
+   "status": "ok",
+   "detail": "131 of 214 stores checked; 0 run multi-buys or gifts on 0 products"
+  },
+  {
+   "name": "Page readers",
+   "status": "warn",
+   "detail": "maisondesfragrances: not read since 2026-11-10"
+  },
+  {
+   "name": "InRewards links",
+   "status": "ok",
+   "detail": "8282 links, 4 made last run, 0 waiting"
+  },
+  {
+   "name": "Partner feeds",
+   "status": "ok",
+   "detail": "stylevana 0/44429, beautystore 97/6097 prices kept"
+  },
+  {
+   "name": "Amazon ASINs",
+   "status": "ok",
+   "detail": "US 463 ASINs (0 waiting); UK 443 ASINs (0 waiting); CA 415 ASINs (0 waiting); EU waiting for Amazon API access; AU 454 ASINs (0 waiting)"
+  },
+  {
+   "name": "eBay listings",
+   "status": "ok",
+   "detail": "2677/4800 calls on 2026-12-19"
+  }
+ ]
+}
