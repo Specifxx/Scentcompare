@@ -1,6 +1,6 @@
 {
  "99perfume": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 0,
   "freeFrom": 2699,
@@ -8,7 +8,7 @@
   "maxTested": 2699
  },
  "aerre": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Sydney",
   "fee": 0,
   "freeFrom": 2500,
@@ -16,7 +16,7 @@
   "maxTested": 2500
  },
  "alexandriauk": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "London",
   "fee": 700,
   "freeFrom": 10300,
@@ -24,31 +24,31 @@
   "maxTested": 10300
  },
  "alhusseinperfumes": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
-  "fee": 1921,
+  "fee": 1911,
   "freeFrom": null,
-  "paidAt": 25721,
-  "maxTested": 25721
+  "paidAt": 25711,
+  "maxTested": 25711
  },
  "allbeauty": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "London",
   "fee": 395,
-  "freeFrom": 3097,
-  "paidAt": 2678,
-  "maxTested": 3911
+  "freeFrom": 3208,
+  "paidAt": 2789,
+  "maxTested": 3208
  },
  "alrashad": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
-  "fee": 842,
+  "fee": 875,
   "freeFrom": null,
   "paidAt": 25026,
   "maxTested": 25026
  },
  "ambientbeauty": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "London",
   "fee": 199,
   "freeFrom": 5196,
@@ -64,7 +64,7 @@
   "maxTested": 25200
  },
  "arielleshoshana": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 500,
   "freeFrom": 7500,
@@ -72,7 +72,7 @@
   "maxTested": 12000
  },
  "asedos": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Sydney",
   "fee": 600,
   "freeFrom": 8000,
@@ -80,7 +80,7 @@
   "maxTested": 8000
  },
  "aurafragrance": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 695,
   "freeFrom": 7182,
@@ -88,15 +88,15 @@
   "maxTested": 7182
  },
  "ausliebezumduft": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Berlin",
   "fee": 390,
-  "freeFrom": 8526,
+  "freeFrom": 6090,
   "paidAt": 5262,
-  "maxTested": 8526
+  "maxTested": 6090
  },
  "averyperfumegallery": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Berlin",
   "fee": 1700,
   "freeFrom": 5500,
@@ -104,7 +104,7 @@
   "maxTested": 8800
  },
  "beardandblade": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Sydney",
   "fee": 499,
   "freeFrom": 3591,
@@ -112,15 +112,15 @@
   "maxTested": 6384
  },
  "beautebox": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Toronto",
   "fee": 1399,
-  "freeFrom": 20680,
-  "paidAt": 21180,
-  "maxTested": 23377
+  "freeFrom": 20218,
+  "paidAt": 21055,
+  "maxTested": 23588
  },
  "beautyaffairs": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Sydney",
   "fee": 995,
   "freeFrom": 18070,
@@ -128,7 +128,7 @@
   "maxTested": 22240
  },
  "beautyencounter": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 795,
   "freeFrom": 5187,
@@ -136,15 +136,15 @@
   "maxTested": 6384
  },
  "beautyscent": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "London",
   "fee": 299,
-  "freeFrom": 4450,
-  "paidAt": 4254,
-  "maxTested": 4450
+  "freeFrom": 4770,
+  "paidAt": 4274,
+  "maxTested": 6360
  },
  "belensperfume": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 0,
   "freeFrom": 2250,
@@ -152,36 +152,36 @@
   "maxTested": 2250
  },
  "bellaviacanada": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Toronto",
   "fee": 0,
-  "freeFrom": 2900,
+  "freeFrom": 2946,
   "paidAt": 0,
-  "maxTested": 2900
+  "maxTested": 2946
  },
  "belvera": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "London",
   "fee": 0,
-  "freeFrom": 1361,
+  "freeFrom": 1392,
   "paidAt": 0,
-  "maxTested": 1361
+  "maxTested": 1392
  },
  "bezali": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 0,
-  "freeFrom": 4133,
+  "freeFrom": 1773,
   "paidAt": 0,
-  "maxTested": 4133
+  "maxTested": 1773
  },
  "bluemercury": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 995,
-  "freeFrom": 10000,
-  "paidAt": 9995,
-  "maxTested": 13600
+  "freeFrom": 7500,
+  "paidAt": 7745,
+  "maxTested": 12000
  },
  "bplatz": {
   "at": "2026-12-06",
@@ -192,7 +192,7 @@
   "maxTested": 11168
  },
  "brands": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Auckland",
   "fee": 699,
   "freeFrom": 6250,
@@ -200,7 +200,7 @@
   "maxTested": 10000
  },
  "brandshd": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Auckland",
   "fee": 0,
   "freeFrom": 2000,
@@ -208,15 +208,15 @@
   "maxTested": 2000
  },
  "campomarzio70": {
-  "at": "2026-12-06",
+  "at": "2026-12-20",
   "to": "Rome",
   "fee": 900,
-  "freeFrom": 6000,
-  "paidAt": 6300,
+  "freeFrom": 5400,
+  "paidAt": 5700,
   "maxTested": 9600
  },
  "canadianglow": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Toronto",
   "fee": 0,
   "freeFrom": 2285,
@@ -224,7 +224,7 @@
   "maxTested": 2285
  },
  "cloud10beauty": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Berlin",
   "fee": 702,
   "freeFrom": 7182,
@@ -232,31 +232,31 @@
   "maxTested": 8208
  },
  "connectionparfumerie": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Sydney",
   "fee": 999,
-  "freeFrom": 15200,
-  "paidAt": 15799,
-  "maxTested": 20000
+  "freeFrom": 15000,
+  "paidAt": 15399,
+  "maxTested": 19200
  },
  "contentbeautywellbeing": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "London",
   "fee": 600,
-  "freeFrom": 4800,
-  "paidAt": 5100,
-  "maxTested": 5100
+  "freeFrom": 4500,
+  "paidAt": 4800,
+  "maxTested": 4800
  },
  "cosbar": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 795,
-  "freeFrom": 10680,
-  "paidAt": 10275,
-  "maxTested": 10680
+  "freeFrom": 10800,
+  "paidAt": 10395,
+  "maxTested": 19200
  },
  "cosmeticcapital": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Sydney",
   "fee": 895,
   "freeFrom": 7505,
@@ -264,12 +264,12 @@
   "maxTested": 12640
  },
  "cosmeticsonline": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Sydney",
   "fee": 0,
-  "freeFrom": 4695,
+  "freeFrom": 675,
   "paidAt": 0,
-  "maxTested": 4695
+  "maxTested": 675
  },
  "cosmeticssquad": {
   "at": "2026-12-13",
@@ -280,23 +280,31 @@
   "maxTested": 13176
  },
  "credobeauty": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 595,
   "freeFrom": 5200,
   "paidAt": 4795,
   "maxTested": 5200
  },
+ "directbeauty": {
+  "at": "2026-12-20",
+  "to": "London",
+  "fee": 0,
+  "freeFrom": 709,
+  "paidAt": 0,
+  "maxTested": 709
+ },
  "directchemistoutlet": {
-  "at": "2026-12-06",
+  "at": "2026-12-20",
   "to": "Sydney",
   "fee": 990,
-  "freeFrom": 11970,
-  "paidAt": 12561,
-  "maxTested": 12768
+  "freeFrom": 17799,
+  "paidAt": 12158,
+  "maxTested": 17799
  },
  "discountfragrances": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Toronto",
   "fee": 995,
   "freeFrom": 13584,
@@ -304,7 +312,7 @@
   "maxTested": 13730
  },
  "dubaiperfumes": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Toronto",
   "fee": 2995,
   "freeFrom": null,
@@ -312,7 +320,7 @@
   "maxTested": 30995
  },
  "dunyaaloud": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 1500,
   "freeFrom": 17500,
@@ -320,12 +328,12 @@
   "maxTested": 24500
  },
  "eclecticlady": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 0,
-  "freeFrom": 1299,
+  "freeFrom": 1199,
   "paidAt": 0,
-  "maxTested": 1299
+  "maxTested": 1199
  },
  "elyswimbledon": {
   "at": "2026-12-13",
@@ -336,7 +344,7 @@
   "maxTested": 10075
  },
  "emiratesoud": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "London",
   "fee": 600,
   "freeFrom": 7500,
@@ -352,23 +360,23 @@
   "maxTested": 11907
  },
  "ephyr": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Toronto",
   "fee": 1500,
   "freeFrom": 10000,
   "paidAt": 11100,
-  "maxTested": 11100
+  "maxTested": 12800
  },
  "escentual": {
-  "at": "2026-12-06",
+  "at": "2026-12-20",
   "to": "London",
   "fee": 500,
-  "freeFrom": 4800,
-  "paidAt": 4100,
-  "maxTested": 4800
+  "freeFrom": 4400,
+  "paidAt": 3800,
+  "maxTested": 4400
  },
  "essentialparfums": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Berlin",
   "fee": 500,
   "freeFrom": 8400,
@@ -376,12 +384,12 @@
   "maxTested": 8400
  },
  "europacosmetica": {
-  "at": "2026-11-29",
+  "at": "2026-12-20",
   "to": "Sydney",
   "fee": 795,
   "freeFrom": null,
-  "paidAt": 27003,
-  "maxTested": 27003
+  "paidAt": 25443,
+  "maxTested": 25443
  },
  "fenwick": {
   "at": "2026-11-22",
@@ -392,7 +400,7 @@
   "maxTested": 10579
  },
  "fragflex": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 995,
   "freeFrom": 17114,
@@ -400,31 +408,39 @@
   "maxTested": 17114
  },
  "fragrance365": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Toronto",
   "fee": 1495,
-  "freeFrom": 21600,
-  "paidAt": 21295,
-  "maxTested": 25200
+  "freeFrom": 20900,
+  "paidAt": 20495,
+  "maxTested": 24700
  },
  "fragrancecanada": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Toronto",
   "fee": 1795,
   "freeFrom": null,
-  "paidAt": 25675,
-  "maxTested": 25675
+  "paidAt": 25795,
+  "maxTested": 25795
  },
  "fragrancecomeu": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Berlin",
   "fee": 395,
-  "freeFrom": 3585,
-  "paidAt": 2799,
-  "maxTested": 3585
+  "freeFrom": 4026,
+  "paidAt": 3355,
+  "maxTested": 5368
+ },
+ "fragrancedealz": {
+  "at": "2026-12-20",
+  "to": "New York",
+  "fee": 875,
+  "freeFrom": 9975,
+  "paidAt": 10451,
+  "maxTested": 12768
  },
  "fragrancehub": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "London",
   "fee": 499,
   "freeFrom": 10292,
@@ -440,7 +456,7 @@
   "maxTested": 7140
  },
  "fragrancemarket": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 750,
   "freeFrom": 7155,
@@ -448,23 +464,23 @@
   "maxTested": 7950
  },
  "fragrancenevaeh": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
-  "fee": 955,
+  "fee": 930,
   "freeFrom": 10800,
   "paidAt": 9720,
-  "maxTested": 11880
+  "maxTested": 10800
  },
  "fragranceofarabia": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "London",
   "fee": 0,
-  "freeFrom": 1200,
+  "freeFrom": 1000,
   "paidAt": 0,
-  "maxTested": 1200
+  "maxTested": 1000
  },
  "fragranceoutlet": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 750,
   "freeFrom": 5995,
@@ -472,7 +488,7 @@
   "maxTested": 9592
  },
  "fragrancesource": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Toronto",
   "fee": 850,
   "freeFrom": 18854,
@@ -488,31 +504,31 @@
   "maxTested": 14999
  },
  "fragrancevault": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
-  "fee": 681,
+  "fee": 721,
   "freeFrom": null,
   "paidAt": 25400,
   "maxTested": 25400
  },
  "fragranza": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "London",
   "fee": 400,
-  "freeFrom": 13900,
-  "paidAt": 13000,
-  "maxTested": 14800
+  "freeFrom": 22100,
+  "paidAt": 11600,
+  "maxTested": 22100
  },
  "freshbeautyco": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Auckland",
   "fee": 600,
-  "freeFrom": 9100,
-  "paidAt": 8400,
-  "maxTested": 10400
+  "freeFrom": 8400,
+  "paidAt": 7600,
+  "maxTested": 11200
  },
  "freshbeautycoau": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Sydney",
   "fee": 600,
   "freeFrom": 10500,
@@ -520,7 +536,7 @@
   "maxTested": 12000
  },
  "fumerie": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 1000,
   "freeFrom": 10000,
@@ -528,12 +544,12 @@
   "maxTested": 12800
  },
  "gadgetsonline": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Auckland",
   "fee": 900,
   "freeFrom": null,
-  "paidAt": 26900,
-  "maxTested": 26900
+  "paidAt": 25400,
+  "maxTested": 25400
  },
  "giantchemistharbourtown": {
   "at": "2026-11-29",
@@ -544,15 +560,15 @@
   "maxTested": 15366
  },
  "glowempire": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "London",
   "fee": 350,
-  "freeFrom": 6840,
-  "paidAt": 5310,
-  "maxTested": 6840
+  "freeFrom": 5360,
+  "paidAt": 5040,
+  "maxTested": 5360
  },
  "gordonsdirect": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "London",
   "fee": 599,
   "freeFrom": null,
@@ -560,7 +576,7 @@
   "maxTested": 25029
  },
  "guardianpharmacy": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Auckland",
   "fee": 400,
   "freeFrom": 3700,
@@ -568,31 +584,31 @@
   "maxTested": 5200
  },
  "haarspullen": {
-  "at": "2026-12-06",
+  "at": "2026-12-20",
   "to": "Amsterdam",
   "fee": 450,
-  "freeFrom": 3555,
-  "paidAt": 3160,
-  "maxTested": 6320
+  "freeFrom": 3740,
+  "paidAt": 3400,
+  "maxTested": 5440
  },
  "hagelshop": {
-  "at": "2026-12-06",
+  "at": "2026-12-20",
   "to": "Berlin",
   "fee": 499,
-  "freeFrom": 4246,
-  "paidAt": 4359,
-  "maxTested": 6176
+  "freeFrom": 3951,
+  "paidAt": 4011,
+  "maxTested": 7024
  },
  "herabeauty": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Toronto",
-  "fee": 1408,
+  "fee": 1381,
   "freeFrom": 7182,
   "paidAt": 6783,
   "maxTested": 7581
  },
  "houseofniche": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Amsterdam",
   "fee": 600,
   "freeFrom": 5600,
@@ -600,23 +616,31 @@
   "maxTested": 5800
  },
  "inscentivesperfume": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 0,
-  "freeFrom": 2500,
+  "freeFrom": 3900,
   "paidAt": 0,
-  "maxTested": 2500
+  "maxTested": 3900
  },
  "intenseoud": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 599,
   "freeFrom": 7191,
   "paidAt": 6991,
   "maxTested": 12784
  },
+ "jada": {
+  "at": "2026-12-20",
+  "to": "Dublin",
+  "fee": 650,
+  "freeFrom": 11150,
+  "paidAt": 10450,
+  "maxTested": 11150
+ },
  "jubileescents": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "London",
   "fee": 199,
   "freeFrom": 5489,
@@ -624,15 +648,15 @@
   "maxTested": 7984
  },
  "justmylook": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "London",
   "fee": 299,
-  "freeFrom": 2765,
-  "paidAt": 2669,
-  "maxTested": 3160
+  "freeFrom": 2660,
+  "paidAt": 2579,
+  "maxTested": 3040
  },
  "justperfume": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Sydney",
   "fee": 0,
   "freeFrom": 3400,
@@ -640,7 +664,7 @@
   "maxTested": 3400
  },
  "kbeautyx": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 900,
   "freeFrom": null,
@@ -648,7 +672,7 @@
   "maxTested": 25200
  },
  "lamaisonduparfum": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Berlin",
   "fee": 1200,
   "freeFrom": 20000,
@@ -656,7 +680,7 @@
   "maxTested": 24000
  },
  "lamilas": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Sydney",
   "fee": 1500,
   "freeFrom": 20000,
@@ -664,12 +688,12 @@
   "maxTested": 23500
  },
  "leparfum": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Toronto",
   "fee": 1399,
-  "freeFrom": 20520,
-  "paidAt": 20839,
-  "maxTested": 23760
+  "freeFrom": 20218,
+  "paidAt": 21055,
+  "maxTested": 23588
  },
  "leparfumier": {
   "at": "2026-12-13",
@@ -680,15 +704,15 @@
   "maxTested": 13000
  },
  "libertineparfumerie": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Sydney",
   "fee": 1200,
-  "freeFrom": 11700,
-  "paidAt": 9000,
-  "maxTested": 15600
+  "freeFrom": 11980,
+  "paidAt": 10185,
+  "maxTested": 11980
  },
  "lookfantastic": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Sydney",
   "fee": 899,
   "freeFrom": 7545,
@@ -696,7 +720,7 @@
   "maxTested": 11325
  },
  "lrlux": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 677,
   "freeFrom": null,
@@ -712,23 +736,23 @@
   "maxTested": 10800
  },
  "mcgorisks": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Dublin",
   "fee": 500,
-  "freeFrom": 6500,
-  "paidAt": 5900,
-  "maxTested": 10100
+  "freeFrom": 5875,
+  "paidAt": 5680,
+  "maxTested": 6570
  },
  "meaghers": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Dublin",
-  "fee": 549,
-  "freeFrom": 6050,
-  "paidAt": 5829,
-  "maxTested": 6050
+  "fee": 543,
+  "freeFrom": 6083,
+  "paidAt": 5757,
+  "maxTested": 6952
  },
  "mensbiz": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Sydney",
   "fee": 600,
   "freeFrom": 6600,
@@ -736,7 +760,7 @@
   "maxTested": 9600
  },
  "microperfumes": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 599,
   "freeFrom": 7150,
@@ -744,7 +768,7 @@
   "maxTested": 10400
  },
  "ministryofscent": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 600,
   "freeFrom": 7500,
@@ -752,7 +776,7 @@
   "maxTested": 8000
  },
  "mutamayezperfume": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 653,
   "freeFrom": 8483,
@@ -768,15 +792,15 @@
   "maxTested": 16000
  },
  "myroyalmusk": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Toronto",
-  "fee": 999,
-  "freeFrom": 7787,
-  "paidAt": 8187,
-  "maxTested": 9584
+  "fee": 800,
+  "freeFrom": 5600,
+  "paidAt": 5600,
+  "maxTested": 6400
  },
  "mysticperfume": {
-  "at": "2026-12-06",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 699,
   "freeFrom": 10178,
@@ -784,15 +808,15 @@
   "maxTested": 10178
  },
  "nearstore": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 795,
-  "freeFrom": 10785,
-  "paidAt": 9786,
-  "maxTested": 16779
+  "freeFrom": 11280,
+  "paidAt": 10581,
+  "maxTested": 11979
  },
  "noah": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Sydney",
   "fee": 600,
   "freeFrom": 6600,
@@ -800,23 +824,23 @@
   "maxTested": 9600
  },
  "nourishedlife": {
-  "at": "2026-11-29",
+  "at": "2026-12-20",
   "to": "Sydney",
   "fee": 995,
-  "freeFrom": 9900,
-  "paidAt": 8255,
-  "maxTested": 9900
+  "freeFrom": 9875,
+  "paidAt": 9290,
+  "maxTested": 9875
  },
  "oakandtonic": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Toronto",
   "fee": 800,
-  "freeFrom": 3600,
-  "paidAt": 3500,
-  "maxTested": 3600
+  "freeFrom": 4000,
+  "paidAt": 3800,
+  "maxTested": 4000
  },
  "oakcha": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 599,
   "freeFrom": 8000,
@@ -832,20 +856,20 @@
   "maxTested": 27987
  },
  "olfactoryfactoryllc": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 1000,
-  "freeFrom": 10200,
-  "paidAt": 9500,
-  "maxTested": 13600
+  "freeFrom": 14000,
+  "paidAt": 9000,
+  "maxTested": 14000
  },
  "ontrendbeauty": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Sydney",
   "fee": 895,
   "freeFrom": null,
-  "paidAt": 25295,
-  "maxTested": 25295
+  "paidAt": 25495,
+  "maxTested": 25495
  },
  "opulensi": {
   "at": "2026-12-13",
@@ -856,7 +880,7 @@
   "maxTested": 3049
  },
  "orientalstyle": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Berlin",
   "fee": 380,
   "freeFrom": 6000,
@@ -864,7 +888,7 @@
   "maxTested": 9600
  },
  "oudcollection": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Sydney",
   "fee": 600,
   "freeFrom": 9200,
@@ -872,7 +896,7 @@
   "maxTested": 9200
  },
  "parfumexquis": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Toronto",
   "fee": 1100,
   "freeFrom": 4200,
@@ -880,15 +904,15 @@
   "maxTested": 5600
  },
  "parfumgroup": {
-  "at": "2026-11-22",
+  "at": "2026-12-20",
   "to": "Berlin",
   "fee": 490,
-  "freeFrom": 12511,
-  "paidAt": 11102,
-  "maxTested": 13920
+  "freeFrom": null,
+  "paidAt": 25825,
+  "maxTested": 25825
  },
  "parfumslubner": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Berlin",
   "fee": 600,
   "freeFrom": 5200,
@@ -896,11 +920,11 @@
   "maxTested": 5200
  },
  "parfumswinkel": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Amsterdam",
   "fee": 495,
   "freeFrom": 4452,
-  "paidAt": 3710,
+  "paidAt": 4205,
   "maxTested": 5936
  },
  "peleven": {
@@ -912,7 +936,7 @@
   "maxTested": 7984
  },
  "perfumania": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 750,
   "freeFrom": 5975,
@@ -920,7 +944,7 @@
   "maxTested": 9560
  },
  "perfumarie": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 812,
   "freeFrom": null,
@@ -928,23 +952,23 @@
   "maxTested": 25600
  },
  "perfumeaustralia": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Sydney",
   "fee": 999,
-  "freeFrom": 15075,
-  "paidAt": 12979,
-  "maxTested": 15075
+  "freeFrom": 16016,
+  "paidAt": 13727,
+  "maxTested": 16016
  },
  "perfumebazaar": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Sydney",
   "fee": 795,
-  "freeFrom": 9959,
-  "paidAt": 7959,
-  "maxTested": 12754
+  "freeFrom": 10475,
+  "paidAt": 8975,
+  "maxTested": 10475
  },
  "perfumeboutique": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 1228,
   "freeFrom": 9950,
@@ -960,7 +984,7 @@
   "maxTested": 6145
  },
  "perfumecentre": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "London",
   "fee": 0,
   "freeFrom": 370,
@@ -968,7 +992,7 @@
   "maxTested": 370
  },
  "perfumecity": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 490,
   "freeFrom": 5997,
@@ -976,7 +1000,7 @@
   "maxTested": 5997
  },
  "perfumeclearancecentre": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Sydney",
   "fee": 1095,
   "freeFrom": 11160,
@@ -984,7 +1008,7 @@
   "maxTested": 11160
  },
  "perfumedefrance": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 799,
   "freeFrom": 8390,
@@ -992,7 +1016,7 @@
   "maxTested": 8390
  },
  "perfumedirect": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "London",
   "fee": 299,
   "freeFrom": 5593,
@@ -1008,7 +1032,7 @@
   "maxTested": 24727
  },
  "perfumeempire": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 0,
   "freeFrom": 964,
@@ -1016,7 +1040,7 @@
   "maxTested": 964
  },
  "perfumefactory": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Toronto",
   "fee": 1295,
   "freeFrom": null,
@@ -1024,7 +1048,7 @@
   "maxTested": 25235
  },
  "perfumeforever": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Sydney",
   "fee": 999,
   "freeFrom": 16200,
@@ -1048,7 +1072,7 @@
   "maxTested": 25433
  },
  "perfumeoasis": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "London",
   "fee": 99,
   "freeFrom": 2297,
@@ -1056,15 +1080,15 @@
   "maxTested": 2297
  },
  "perfumeonline": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Toronto",
   "fee": 995,
-  "freeFrom": 14972,
-  "paidAt": 15179,
-  "maxTested": 24428
+  "freeFrom": 14915,
+  "paidAt": 15125,
+  "maxTested": 24335
  },
  "perfumeoutlet": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 595,
   "freeFrom": 6270,
@@ -1072,15 +1096,15 @@
   "maxTested": 6270
  },
  "perfumeparadise": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 799,
-  "freeFrom": 17493,
-  "paidAt": 17391,
-  "maxTested": 17493
+  "freeFrom": 16892,
+  "paidAt": 12495,
+  "maxTested": 16892
  },
  "perfumeplusoutlet": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 695,
   "freeFrom": 7000,
@@ -1088,15 +1112,15 @@
   "maxTested": 8000
  },
  "perfumes": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 1500,
-  "freeFrom": 11038,
-  "paidAt": 10739,
-  "maxTested": 11038
+  "freeFrom": 11037,
+  "paidAt": 11049,
+  "maxTested": 11049
  },
  "perfumesamerica": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 595,
   "freeFrom": null,
@@ -1104,23 +1128,23 @@
   "maxTested": 25236
  },
  "perfumescents": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "London",
   "fee": 495,
-  "freeFrom": 4770,
-  "paidAt": 4470,
-  "maxTested": 6360
+  "freeFrom": 4025,
+  "paidAt": 3945,
+  "maxTested": 4600
  },
  "perfumology": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 500,
   "freeFrom": 4000,
   "paidAt": 3200,
-  "maxTested": 6400
+  "maxTested": 4000
  },
  "perfumora": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 700,
   "freeFrom": 15000,
@@ -1136,15 +1160,15 @@
   "maxTested": 13100
  },
  "priceritemart": {
-  "at": "2026-11-29",
+  "at": "2026-12-20",
   "to": "Sydney",
   "fee": 950,
-  "freeFrom": 9900,
-  "paidAt": 9860,
-  "maxTested": 15840
+  "freeFrom": 10900,
+  "paidAt": 10760,
+  "maxTested": 17440
  },
  "privateblends": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Sydney",
   "fee": 500,
   "freeFrom": 7000,
@@ -1152,7 +1176,7 @@
   "maxTested": 8000
  },
  "profumidinicchia": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Berlin",
   "fee": 1499,
   "freeFrom": null,
@@ -1160,12 +1184,20 @@
   "maxTested": 25499
  },
  "pulseofperfumery": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "London",
   "fee": 600,
   "freeFrom": null,
   "paidAt": 26200,
   "maxTested": 26200
+ },
+ "rafaelos": {
+  "at": "2026-12-20",
+  "to": "New York",
+  "fee": 1095,
+  "freeFrom": null,
+  "paidAt": 25190,
+  "maxTested": 25190
  },
  "redlabeloutlet": {
   "at": "2026-12-13",
@@ -1176,7 +1208,7 @@
   "maxTested": 939
  },
  "roullierwhite": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "London",
   "fee": 300,
   "freeFrom": 21075,
@@ -1184,7 +1216,7 @@
   "maxTested": 21075
  },
  "scentbeauty": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 895,
   "freeFrom": 7800,
@@ -1192,7 +1224,7 @@
   "maxTested": 9600
  },
  "scentrabbit": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 595,
   "freeFrom": 3600,
@@ -1200,7 +1232,7 @@
   "maxTested": 3600
  },
  "scentrique": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Toronto",
   "fee": 300,
   "freeFrom": 3000,
@@ -1208,7 +1240,7 @@
   "maxTested": 4000
  },
  "scentrushfragrances": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 499,
   "freeFrom": 10582,
@@ -1216,7 +1248,7 @@
   "maxTested": 10582
  },
  "scentsangel": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 500,
   "freeFrom": 5112,
@@ -1224,7 +1256,7 @@
   "maxTested": 6816
  },
  "scentsyndicate": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 799,
   "freeFrom": 10497,
@@ -1232,7 +1264,7 @@
   "maxTested": 13996
  },
  "sensabeauty": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 0,
   "freeFrom": 1300,
@@ -1240,31 +1272,31 @@
   "maxTested": 1300
  },
  "sensoriam": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Sydney",
   "fee": 1800,
-  "freeFrom": 8200,
-  "paidAt": 8800,
-  "maxTested": 8800
+  "freeFrom": 8400,
+  "paidAt": 9000,
+  "maxTested": 9600
  },
  "shoprescuespa": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 785,
   "freeFrom": 5000,
   "paidAt": 4000,
-  "maxTested": 8000
+  "maxTested": 7000
  },
  "signelocal": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Toronto",
   "fee": 2000,
-  "freeFrom": 10387,
-  "paidAt": 9588,
-  "maxTested": 12784
+  "freeFrom": 10485,
+  "paidAt": 9786,
+  "maxTested": 11184
  },
  "snud": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Vienna",
   "fee": 480,
   "freeFrom": 4410,
@@ -1272,7 +1304,7 @@
   "maxTested": 4410
  },
  "soavantgarde": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 1000,
   "freeFrom": 7665,
@@ -1280,7 +1312,7 @@
   "maxTested": 11680
  },
  "soghaat": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "London",
   "fee": 499,
   "freeFrom": 5997,
@@ -1288,7 +1320,7 @@
   "maxTested": 7996
  },
  "spadezstore": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 600,
   "freeFrom": 5593,
@@ -1296,7 +1328,7 @@
   "maxTested": 6392
  },
  "sprayonyx": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 1295,
   "freeFrom": 5985,
@@ -1304,15 +1336,15 @@
   "maxTested": 6384
  },
  "sugapash": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Sydney",
   "fee": 1000,
-  "freeFrom": 19600,
-  "paidAt": 15700,
-  "maxTested": 19600
+  "freeFrom": 15699,
+  "paidAt": 10800,
+  "maxTested": 15699
  },
  "sunnamusk": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "London",
   "fee": 395,
   "freeFrom": 6890,
@@ -1320,7 +1352,7 @@
   "maxTested": 9229
  },
  "thebeautystore": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "London",
   "fee": 295,
   "freeFrom": 5250,
@@ -1328,7 +1360,7 @@
   "maxTested": 5600
  },
  "thedetoxmarket": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Toronto",
   "fee": 999,
   "freeFrom": 7188,
@@ -1336,7 +1368,7 @@
   "maxTested": 9584
  },
  "thedetoxmarketus": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 599,
   "freeFrom": 9085,
@@ -1344,9 +1376,9 @@
   "maxTested": 9085
  },
  "thedsshop": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
-  "fee": 930,
+  "fee": 970,
   "freeFrom": 5397,
   "paidAt": 3598,
   "maxTested": 5397
@@ -1360,7 +1392,7 @@
   "maxTested": 3040
  },
  "theperfumeshopusa": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 599,
   "freeFrom": 7574,
@@ -1368,12 +1400,12 @@
   "maxTested": 9899
  },
  "theperfumewarehouse": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Sydney",
   "fee": 990,
   "freeFrom": null,
-  "paidAt": 28290,
-  "maxTested": 28290
+  "paidAt": 27090,
+  "maxTested": 27090
  },
  "thescentvault": {
   "at": "2026-11-22",
@@ -1392,23 +1424,23 @@
   "maxTested": 25200
  },
  "tripletraders": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
-  "fee": 793,
+  "fee": 676,
   "freeFrom": null,
   "paidAt": 25172,
   "maxTested": 25172
  },
  "twistedlily": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 850,
-  "freeFrom": 15800,
-  "paidAt": 13400,
-  "maxTested": 15800
+  "freeFrom": 17000,
+  "paidAt": 15000,
+  "maxTested": 17000
  },
  "unichem": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Auckland",
   "fee": 520,
   "freeFrom": 8005,
@@ -1416,7 +1448,7 @@
   "maxTested": 8504
  },
  "violetgrey": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 800,
   "freeFrom": 6000,
@@ -1424,7 +1456,7 @@
   "maxTested": 8000
  },
  "westernperfumes": {
-  "at": "2026-12-06",
+  "at": "2026-12-20",
   "to": "Toronto",
   "fee": 1099,
   "freeFrom": null,
@@ -1432,7 +1464,7 @@
   "maxTested": 27599
  },
  "whelehans": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Dublin",
   "fee": 1000,
   "freeFrom": 5500,
@@ -1440,15 +1472,15 @@
   "maxTested": 6050
  },
  "witr": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Sydney",
   "fee": 799,
   "freeFrom": 10000,
   "paidAt": 9799,
-  "maxTested": 10000
+  "maxTested": 11000
  },
  "worldbrand": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "Auckland",
   "fee": 1000,
   "freeFrom": 22600,
@@ -1456,11 +1488,11 @@
   "maxTested": 26200
  },
  "zgoperfumery": {
-  "at": "2026-12-13",
+  "at": "2026-12-20",
   "to": "New York",
   "fee": 895,
   "freeFrom": 10000,
   "paidAt": 9500,
-  "maxTested": 11000
+  "maxTested": 11500
  }
 }
