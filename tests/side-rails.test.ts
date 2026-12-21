@@ -95,7 +95,7 @@ test("the phone dock: phones only, never on the first screen, beside another uni
 
 test("phones see one eBay row at the top, in the first screen (owner, 2026-12-10)", async () => {
   const { PHONE_TOP_ON, PHONE_TOP_H, topHref } = await import("../src/components/PhoneTopAd");
-  assert.equal(PHONE_TOP_ON, !(await import("../src/lib/core-quiet")).CORE_QUIET && (await import("../src/lib/traffic-gate")).ADS_ON);
+  assert.equal(PHONE_TOP_ON, false, "the top banner ad is gone for good (owner, 2026-12-21)");
   assert.equal(PHONE_TOP_H, 116);
   assert.equal(topHref("https://www.ebay.com/itm/1?customid=sc-us-inline-ebay-3348901&x=1"), "https://www.ebay.com/itm/1?customid=sc-us-top-ebay-3348901&x=1");
   const s = read("src/components/PhoneTopAd.tsx").replace(/^\/\/.*$/gm, "");
