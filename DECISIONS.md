@@ -2735,3 +2735,16 @@ no day.
 
 A second release of what merged after the first one. The owner asked for urgent release of the 22 December work ("When all pending tasks are done do an urgent deploys of all
 these changes"), rather than waiting for the next scheduled build. This entry is the second release; no code changes with it.
+
+## 2026-12-22: A product page says the price right under its heading
+
+ChatGPT's own index keeps about 200 characters of a page, from the heading on. Our one sentence with the price, the store and the day stood under the rating
+and up to sixty "Other sizes and shades", and said the product's long name before the price: on 31 of 40 product pages read live today the price came too late.
+
+- The sentence moved up, right under the size and the barcode, and says the price first (`productLine`, `lib/answer-lines.ts`): "As of 21 December 2026: US$84.00
+  at … is the cheapest in-stock price in US stores for …, 12 stores compared." On all 691 products the price now ends inside the first 164 characters.
+- **It says when delivery is counted.** The store it names is the cheapest with delivery, as the table ranks them, but the sentence called its item price the
+  cheapest. On 868 of 3,281 product and country pairs another store's item price is lower. Where we know the delivery it now reads "US$35.00 at …
+  (US$39.99 with delivery) is the cheapest delivered price we found in US stores for …".
+- Same store, price and count as before, and the same six sentences in the HTML with one shown. Titles, headings and descriptions are unchanged (title freeze to
+  25 Dec). A small change only: investment in this site is frozen. `tests/answer-lines.test.ts`.

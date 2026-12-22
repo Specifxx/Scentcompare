@@ -2,7 +2,8 @@
 // price a second store backs up.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { backedBest, dealsLine, nameOnce, wantedLine } from "../src/lib/answer-lines";
+import { readFileSync } from "node:fs";
+import { backedBest, dealsLine, nameOnce, productLine, wantedLine } from "../src/lib/answer-lines";
 import { getShipping } from "../src/lib/data";
 import { deliveryFor } from "../src/lib/shipping";
 import type { Offer, Product } from "../src/lib/types";
@@ -52,4 +53,21 @@ test("a sale page opens with two deals and how far each is under the dearest sto
   );
   assert.match(dealsLine([a], "US", DAY) ?? "", /^Top deal in US stores/);
   assert.equal(dealsLine([lone], "US", DAY), null);
+});
+
+test("a product page says the day, the price and the store before the name its heading already says", () => {
+  const name = "Viktor & Rolf Spicebomb Extreme Eau de Parfum (90ml)";
+  const said = (region: "US" | "NZ", total: number | null, n: number, day?: string) => {
+    const l = productLine(product(name, []), region, offer("store-a", 8400), total, n, day);
+    return `${l.before}${l.price}${l.after}`;
+  };
+  assert.equal(said("US", null, 12, DAY), `As of 21 December 2026: US$84.00 at store-a is the cheapest in-stock price in US stores for ${name}, 12 stores compared.`);
+  // The store is the cheapest once delivery is counted, and another's item price can be lower: the line says which it means.
+  assert.equal(said("US", 8999, 12, DAY), `As of 21 December 2026: US$84.00 at store-a (US$89.99 with delivery) is the cheapest delivered price we found in US stores for ${name}, 12 stores compared.`);
+  assert.equal(said("US", 8400, 2, DAY), `As of 21 December 2026: US$84.00 at store-a with free delivery is the cheapest delivered price we found in US stores for ${name}, 2 stores compared.`);
+  assert.match(said("NZ", null, 1), /^NZ\$84\.00 at store-a .* in New Zealand stores for .*, 1 store compared\.$/); // no day read, none said
+  // Only the size and the barcode stand between the heading and the line: the other sizes can be sixty.
+  const page = readFileSync("src/app/product/[slug]/page.tsx", "utf8");
+  const at = (x: string) => page.indexOf(x);
+  assert.ok(at("<h1") < at("{line.before}") && at("{line.before}") < at("Other sizes and shades"));
 });
