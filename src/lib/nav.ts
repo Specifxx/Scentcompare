@@ -5,6 +5,7 @@
 // so they never disagree. Static links to pages that exist.
 // No data import here: the client menus import isActive from this file.
 import { saleStrip } from "@/lib/black-friday";
+import { CORE_SALES, salesInSeason } from "@/lib/sale-seasons";
 import { CAT_BY_KEY, STEP_MENU_ORDER, type CatKey } from "@/site";
 
 export type NavItem = { href: string; label: string; count?: number; cat?: CatKey };
@@ -22,8 +23,11 @@ export interface MenuFacts {
 }
 
 function saleLinks(): NavItem[] {
-  const s = saleStrip(new Date().toISOString().slice(0, 10));
-  return s ? [{ href: s.href, label: `${s.name} deals` }] : [];
+  const today = new Date().toISOString().slice(0, 10);
+  const s = saleStrip(today);
+  // Boxing Day, January sales and Lunar New Year in their season, the nearest one only (crawl audit, 2026-12-22).
+  const next = salesInSeason(CORE_SALES, today)[0];
+  return s ? [{ href: s.href, label: `${s.name} deals` }] : next ? [{ href: `/${next.slug}`, label: next.linkLabel }] : [];
 }
 
 export function navGroups(counts: Record<CatKey, number>, topBrands: { slug: string; name: string }[] = []): NavGroup[] {

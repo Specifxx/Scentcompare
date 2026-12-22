@@ -2667,6 +2667,13 @@ second page, never comes back on a page after it was closed (the 45-60 s same-pa
 (was 8-12). Holdouts, Premium exclusion and the window are unchanged. Events carry a new settings version so the old and new periods
 read apart.
 
+## 2026-12-22: Crawl audit: pages Google can read whole, and reach
+
+Bill: "I want fully optimised for crawling", and visitors first. From a crawl of the network's sites as phone and desktop Google.
+
+- **The seasonal pages have a way in.** /boxing-day, /january-sales and /lunar-new-year were in the sitemap with no followed link to them. The deals page and the menu links whichever is in season (`salesInSeason`), as one quiet text line. The deals page also links /is-this-a-good-price and /price-report.
+- **No link to a page that does not exist.** /other linked /guides/cheapest-other (a 404), and "smells like" pages linked notes too rare to have a page; those notes are now plain text (`hasNotePage`).
+
 ## 2026-12-19: Ads and pop-ups wait for traffic (traffic gate)
 
 Owner, 19 Dec 2026: "tone it down, the pop-up ads and like even ads in general on our growing websites, until it reaches ...
