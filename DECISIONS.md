@@ -2714,3 +2714,19 @@ and the price table). `tests/buybar-reveal.test.ts`.
 
 The owner asked for one urgent release of everything merged on 22 December ("When all pending tasks are done do an urgent deploys of all
 these changes"), rather than waiting for the next scheduled build. This entry is that release; no code changes with it.
+
+## 2026-12-22: The home, section and sale pages open with a price, a store and a day (AI answers)
+
+AI assistants open these pages more than any other here: ChatGPT opened the home page 77 times and the three people sections 94 times
+in the day to 22 December, and free ChatGPT answers from a page's title and about its first 200 characters. Those held no price and
+no day.
+
+- **The line** (`src/lib/answer-lines.ts`, `AnswerLine.tsx`): "Cheapest Creed Aventus (50ml) in US stores on 21 December 2026:
+  US$284.00 at Fragrance Market." One sentence a region, all in the HTML, CSS shows the visitor's, like every price here.
+- **Which product:** the first of the page's own order (hot, then popular; a section's popularity order) whose price is safe to say:
+  in stock, the same store cheapest by item price and by delivered total (so the tile and the product page agree), and a second store
+  at most a fifth dearer. Never the lowest number on the page: the likeliest wrong one. No product passes: no line for that region.
+- "More fragrance" has no line (candles, hair care and sample sets: no one product speaks for it), nor has page 2 on.
+- **Sale pages** name the two most wanted deals the same way, then the day in one short sentence. What the sale is, and "check the
+  store's page before you buy", stand under the products, so a phone reaches the first product sooner.
+- eBay, Amazon and the partners are never the store. No title, heading, description or link changed (Google freeze to 25 December).
