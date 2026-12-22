@@ -2709,3 +2709,8 @@ product pages: it no longer covers the hero or the price table. `BuyBarReveal` s
 above the top of the screen; hidden, it is `data-buybar="hidden"`, aria-hidden and inert. It is one line and one button (the
 cheapest price, the store, its button): the paid-alternative line and any second eBay button left the bar (they stay in the hero
 and the price table). `tests/buybar-reveal.test.ts`.
+
+## 2026-12-22: Released the same day, on the owner's yes
+
+The owner asked for one urgent release of everything merged on 22 December ("When all pending tasks are done do an urgent deploys of all
+these changes"), rather than waiting for the next scheduled build. This entry is that release; no code changes with it.
