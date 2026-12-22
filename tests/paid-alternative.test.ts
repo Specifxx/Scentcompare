@@ -26,9 +26,9 @@ test("a paid row cheaper than the cheapest store is quoted at its price, never a
   assert.equal(paidAlternative({ p: 2000, paid: false }, [c("eBay", 1900)])?.pctMore, 0);
 });
 
-test("the hero and the phone buy bar carry it, tracked as their own _alt placements", () => {
+test("the hero carries it as its own _alt placement; the phone buy bar is one line, one button (owner, 2026-12-22)", () => {
   const page = fs.readFileSync("src/app/product/[slug]/page.tsx", "utf8");
   assert.match(page, /"hero_alt"/);
-  assert.match(page, /"buybar_alt"/);
+  assert.doesNotMatch(page, /"buybar_alt"/);
   assert.match(fs.readFileSync("src/components/PaidAlt.tsx", "utf8"), /Paid link/);
 });
