@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { CAT_BY_KEY, type CatKey } from "@/site";
-import { brandPages, productsOfCat } from "@/lib/data";
+import { brandPages, getMeta, productsOfCat } from "@/lib/data";
 import { popularity } from "@/lib/ratings";
+import { wantedLine } from "@/lib/answer-lines";
+import { AnswerLine } from "./AnswerLine";
 import { TileGrid } from "./ProductTile";
 import { PageHead, Pager } from "./Section";
 import { CatIcon } from "./Art";
@@ -36,6 +38,7 @@ export function CatHub({ cat, page }: { cat: CatKey; page: number }) {
   const c = CAT_BY_KEY[cat];
   const all = catProducts(cat);
   const pages = pageCount(cat);
+  const checkedAt = getMeta()?.updatedAt;
   const brands = topBrandsOf(all);
   const list = all.slice((page - 1) * PER_PAGE, page * PER_PAGE);
   const href = (p: number) => (p === 1 ? `/${cat}` : `/${cat}/page/${p}`);
@@ -48,7 +51,10 @@ export function CatHub({ cat, page }: { cat: CatKey; page: number }) {
         title={`${c.plural.replace(/^./, (x) => x.toUpperCase())} prices${page > 1 ? `, page ${page}` : ""}`}
         sub={
           <p>
-            {c.about} {all.length.toLocaleString("en-US")} products compared across stores, matched by barcode, most popular first. Sort and filter by brand, rating or stock below. Prices show for your region; change it at the top.{" "}
+            {/* The section's most popular bottle and its price today open page 1 (AI answers, 2026-12-22; lib/answer-lines.ts). "Other"
+                mixes candles, hair care and sample sets: no one product speaks for it. */}
+            {page === 1 && cat !== "other" && <AnswerLine say={(code) => wantedLine(all, code, checkedAt)} />}
+            {c.about} {all.length.toLocaleString("en-US")} products, matched by barcode, most popular first. Prices show for your region; change it at the top.{" "}
             {/* "Other" has no cheapest guide (lib/guides.ts). */}
             {cat !== "other" && (
               <>

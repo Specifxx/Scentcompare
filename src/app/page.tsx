@@ -1,7 +1,7 @@
 import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CAT_BY_KEY, REGIONS, SITE, type CatKey } from "@/site";
+import { CAT_BY_KEY, REGIONS, SITE, type CatKey, type RegionCode } from "@/site";
 import { activeStores, catCounts, getBrands, getMeta, getProducts, productsOfCat } from "@/lib/data";
 import { ago } from "@/lib/format";
 import { LiveAgo } from "@/components/LiveAgo";
@@ -14,6 +14,7 @@ import { Section } from "@/components/Section";
 import { ACTIVE_REGIONS } from "@/lib/regions";
 import { CAT_TINT, CatIcon } from "@/components/Art";
 import { HeroPicks } from "@/components/HeroPicks";
+import { AnswerLine } from "@/components/AnswerLine";
 import { CategoryGrid } from "@/components/explore/CategoryGrid";
 import { RecentlyViewed } from "@/components/explore/RecentlyViewed";
 import { topPhotos } from "@/lib/explore";
@@ -22,6 +23,9 @@ import { GUIDES } from "@/lib/guides";
 import { JsonLd, faqLd, siteLd } from "@/lib/seo";
 import { SiteReviews } from "@/components/site-reviews/SiteReviews";
 import { homeShelves } from "@/lib/home-shelves";
+import { wantedLine } from "@/lib/answer-lines";
+import { popularNow } from "@/lib/ratings";
+import type { Product } from "@/lib/types";
 import { brandsByDemand, peopleSectionsByDemand } from "@/lib/home-demand";
 
 export const metadata: Metadata = {
@@ -73,6 +77,7 @@ export default function Home() {
   // The Holiday Edit line goes to the gift sets post once it is live (it is dated), else to the gift sets section.
   // The same shelves the eBay and Amazon searches put first (lib/home-shelves.ts, owner 2026-11-19).
   const shelves = REGIONS.map((r) => ({ r, ...homeShelves(r.code, all) }));
+  const wanted = Object.fromEntries(shelves.map(({ r, hot, pop }) => [r.code, [...hot, ...pop, ...popularNow(r.code, 60, all)]])) as Record<RegionCode, Product[]>;
   const giftHref = POST_BY_SLUG["fragrance-gift-sets-priced"] ? "/blog/fragrance-gift-sets-priced" : "/sets";
   return (
     <>
@@ -106,7 +111,9 @@ export default function Home() {
               Smell expensive. <span className="mo-shine italic text-accent">Pay less.</span>
             </h1>
             <p className="home-sub mo-enter mt-3 max-w-xl text-base leading-relaxed text-soft [--mo-d:2] sm:mt-5 sm:text-lg">
-              Every fragrance store&apos;s price for the same bottle, side by side: women&apos;s, men&apos;s and unisex. {stores ? `${stores} stores` : "Real stores"}, matched by the barcode on the box and checked every day.
+              {/* The most wanted bottle's price today, then what the site does (AI answers, 2026-12-22; lib/answer-lines.ts). */}
+              <AnswerLine say={(code) => wantedLine(wanted[code], code, meta?.updatedAt)} />
+              {SITE.name} checks {stores ? `${stores} fragrance stores` : "real fragrance stores"} every day: women&apos;s, men&apos;s and unisex, matched by the barcode on the box.
             </p>
             <RegionChips className="mo-enter mt-6 hidden [--mo-d:2] md:flex" />
             <div className="mo-enter mt-4 hidden max-w-xl [--mo-d:3] md:block">
