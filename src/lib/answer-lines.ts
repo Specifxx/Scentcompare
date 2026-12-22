@@ -2,6 +2,7 @@
 // store, the country and the day of our last check. ChatGPT opens these pages more than any other here, and free ChatGPT
 // answers from a page's title and about its first 200 characters, which held no price and no date. Store prices only: eBay,
 // Amazon and the partners are never the store. The product is the most wanted one, never the lowest number on the page.
+// `productLine` is the product page's own.
 import type { RegionCode } from "@/site";
 import { bestIn, bestTotalIn, spreadIn, storeName } from "./data";
 import { money, niceDate } from "./format";
@@ -53,4 +54,19 @@ export function dealsLine(deals: readonly Product[], region: RegionCode, checked
     })
     .slice(0, max);
   return said.length ? `Top deal${said.length > 1 ? "s" : ""} in ${STORES[region]} on ${niceDate(checkedAt)}: ${said.join("; ")}.` : null;
+}
+
+/**
+ * A product page's line: the day, the price and the store before the name, which the heading right above already says. Said first, with the
+ * size, the barcode and the other sizes between them, the name put the price past those 200 characters. The page sets `price` in bold.
+ * `total` is what one item costs with delivery, when we know it: the store is then the cheapest by that total, as the table ranks it, and
+ * another store's item price can be lower, so the line says which of the two it means.
+ */
+export function productLine(f: Pick<Product, "name">, region: RegionCode, best: Offer, total: number | null, stores: number, checkedAt: string | undefined): { before: string; price: string; after: string } {
+  const delivered = total == null ? "" : total === best.p ? " with free delivery" : ` (${money(total, region)} with delivery)`;
+  return {
+    before: checkedAt ? `As of ${niceDate(checkedAt)}: ` : "",
+    price: money(best.p, region),
+    after: ` at ${storeName(best.s)}${delivered} is the cheapest ${total == null ? "in-stock price" : "delivered price we found"} in ${STORES[region]} for ${f.name}, ${stores} store${stores === 1 ? "" : "s"} compared.`,
+  };
 }

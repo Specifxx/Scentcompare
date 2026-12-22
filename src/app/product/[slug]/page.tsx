@@ -7,11 +7,12 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { culledTarget } from "@/lib/culled";
 import { CAT_BY_KEY, REGIONS, SITE, type RegionCode } from "@/site";
-import { productIndexed, smellsLikeForProduct, bestIn, bestTotalIn, familyKey, cheapestDelivered, getMeta, notesOf, brandPages, getEbay, getHistory, getProduct, getProducts, productTitle, productsOfBrand, productsOfCat, regionsOf, spreadIn, storeCount, storeName, variantLabel, variantLabels, variantsOf } from "@/lib/data";
+import { productIndexed, smellsLikeForProduct, bestIn, bestTotalIn, familyKey, cheapestDelivered, deliveredTotalOf, getMeta, notesOf, brandPages, getEbay, getHistory, getProduct, getProducts, productTitle, productsOfBrand, productsOfCat, regionsOf, spreadIn, storeCount, storeName, variantLabel, variantLabels, variantsOf } from "@/lib/data";
 import { dayNumber, lowestOrderable } from "@/lib/history";
 import { lowBadge, lowBadgeText } from "@/lib/low-badge";
 import { decimal, money, niceDate, pct } from "@/lib/format";
 import { prebuiltProducts } from "@/lib/index-tiers";
+import { productLine } from "@/lib/answer-lines";
 import { buyLink } from "@/lib/affiliate";
 import { ProductImage } from "@/components/ProductImage";
 import { popularity } from "@/lib/ratings";
@@ -219,6 +220,23 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
             {f.size && <span className="chip bg-subtle text-ink">{f.size}</span>}
             <span className="chip bg-subtle text-soft">Barcode {f.ean}</span>
           </div>
+          {/* One quotable sentence per region for answer engines (AEO review, 2026-12-18): the same store the price card names, its
+              item price, the day of our last check and how many stores we compared. Each region's sits in the HTML; CSS shows one.
+              Right under the heading and price first since 2026-12-22 (productLine): an assistant keeps about 200 characters. */}
+          {REGIONS.map((r) => {
+            const priced = bestIn(f, r.code);
+            const totalBest = bestTotalIn(f, r.code);
+            const b = priced && totalBest ? { ...priced, offer: totalBest } : priced;
+            if (!b) return null;
+            const line = productLine(f, r.code, b.offer, deliveredTotalOf(b.offer, r.code), b.stores, meta?.updatedAt);
+            return (
+              <p key={r.code} data-answer="" className={`rp rp-${r.code} mt-3 text-sm text-soft`}>
+                {line.before}
+                <strong className="text-ink">{line.price}</strong>
+                {line.after}
+              </p>
+            );
+          })}
           {rated && rated.n > 0 && (
             <a href="#reviews" className="mt-3 inline-flex items-center gap-2 text-sm text-soft hover:text-ink">
               <Stars value={rated.avg} size={16} />
@@ -247,21 +265,6 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
               </ul>
             </div>
           )}
-
-          {/* One quotable sentence per region for answer engines (AEO review, 2026-12-18): the same store the price card names,
-              its item price, the day of our last check and how many stores we compared. Each region's sits in the HTML; CSS shows one. */}
-          {REGIONS.map((r) => {
-            const priced = bestIn(f, r.code);
-            const totalBest = bestTotalIn(f, r.code);
-            const b = priced && totalBest ? { ...priced, offer: totalBest } : priced;
-            if (!b) return null;
-            return (
-              <p key={r.code} data-answer="" className={`rp rp-${r.code} mt-3 text-sm text-soft`}>
-                Cheapest in-stock store price for {f.name} {r.phrase}{meta ? ` (checked ${niceDate(meta.updatedAt)})` : ""}:{" "}
-                <strong className="text-ink">{money(b.offer.p, r.code)}</strong> at {storeName(b.offer.s)}, {b.stores} store{b.stores === 1 ? "" : "s"} compared.
-              </p>
-            );
-          })}
 
           {regions.length > 1 && (
             <div className="mt-5">
