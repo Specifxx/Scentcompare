@@ -25,6 +25,7 @@ import { RegionTabs } from "@/components/RegionPicker";
 import { TileGrid } from "@/components/ProductTile";
 import { OutLink } from "@/components/OutLink";
 import { PaidAlt } from "@/components/PaidAlt";
+import { BuyBarReveal } from "@/components/BuyBarReveal";
 import { paidAlternativeFor } from "@/lib/paid-alternative";
 import { AddToBasket } from "@/components/Basket";
 import { ReportPrice } from "@/components/ReportForms";
@@ -358,7 +359,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
       </section>
 
       <section className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-        <div>
+        <div data-price-table>
           <h2 className="h-display mb-4 text-2xl">Every store&apos;s price</h2>
           {REGIONS.map((r) => (
             <div key={r.code} className={`rp rp-${r.code}`}>
@@ -440,40 +441,21 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
         <Faq f={f} regions={regions} rated={rated} notes={notes} facts={facts} sizes={sizes} />
       </section>
 
-      {/* Phone buy bar: the region's cheapest orderable store, always in reach. */}
+      {/* Phone buy bar: the region's cheapest orderable store, slid up only once the visitor has scrolled past the price
+          table (owner, 2026-12-22: calmer pages). One line, one button; the paid alternative stays in the hero and the table. */}
       {REGIONS.map((r) => {
         const low = lowestOrderable(f.offers[r.code]);
-        const alt = low ? paidAlternativeFor(f, r.code, ebay[r.code], "buybar_alt") : null;
+        if (!low) return null;
         return (
           <div key={r.code} className={`rp rp-${r.code}`}>
-            <div data-buybar className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-line bg-card/95 px-4 py-2.5 backdrop-blur md:hidden">
-              <div className="min-w-0 flex-1">
-                {low ? (
-                  <>
-                    <p className="truncate text-xs text-soft">Lowest {r.phrase}: {storeName(low.s)}</p>
-                    <p className="text-xl font-semibold tabular-nums">{money(low.p, r.code)}</p>
-                    {alt && (
-                      <PaidAlt
-                        className="text-xs"
-                        price={money(alt.c.p, r.code)}
-                        name={alt.c.name}
-                        pctMore={alt.pctMore}
-                        href={alt.c.href}
-                        at={alt.c.at}
-                        event={{ source: alt.c.source, region: r.code, placement: "buybar_alt", ean: f.ean }}
-                      />
-                    )}
-                  </>
-                ) : (
-                  <p className="text-sm text-soft">No store {r.phrase} has it in stock</p>
-                )}
-              </div>
-              {low && (
-                <OutLink href={buyLink(low).href} event={{ source: low.s, region: r.code, placement: "buybar", ean: f.ean, to: buyLink(low).to }} className="btn-pop btn-buy px-6">
-                  Shop
-                </OutLink>
-              )}
-            </div>
+            <BuyBarReveal className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-line bg-card/95 px-4 py-1.5 backdrop-blur md:hidden">
+              <p className="min-w-0 flex-1 truncate text-sm text-soft">
+                <span className="font-semibold tabular-nums text-ink">{money(low.p, r.code)}</span> at {storeName(low.s)}
+              </p>
+              <OutLink href={buyLink(low).href} event={{ source: low.s, region: r.code, placement: "buybar", ean: f.ean, to: buyLink(low).to }} className="btn-pop btn-buy px-5 py-1.5 text-sm">
+                Shop
+              </OutLink>
+            </BuyBarReveal>
           </div>
         );
       })}

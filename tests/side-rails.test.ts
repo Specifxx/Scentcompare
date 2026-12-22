@@ -90,7 +90,7 @@ test("the phone dock: phones only, never on the first screen, beside another uni
   assert.doesNotMatch(d.replace(/^\/\/.*$/gm, ""), /amazon/i);
   const dock = read("src/components/InlineAds.tsx").split("export function RailDock")[1];
   assert.doesNotMatch(dock, /amazon/i, "no Amazon link in an overlay (Associates rule)");
-  assert.match(read("src/app/product/[slug]/page.tsx"), /<div data-buybar /, "never on a product page");
+  assert.match(read("src/app/product/[slug]/page.tsx"), /<BuyBarReveal /, "never on a product page");
 });
 
 test("phones see one eBay row at the top, in the first screen (owner, 2026-12-10)", async () => {
