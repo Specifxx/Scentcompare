@@ -2730,3 +2730,8 @@ no day.
 - **Sale pages** name the two most wanted deals the same way, then the day in one short sentence. What the sale is, and "check the
   store's page before you buy", stand under the products, so a phone reaches the first product sooner.
 - eBay, Amazon and the partners are never the store. No title, heading, description or link changed (Google freeze to 25 December).
+
+## 2026-12-22: Second release of the day, on the owner's yes
+
+A second release of what merged after the first one. The owner asked for urgent release of the 22 December work ("When all pending tasks are done do an urgent deploys of all
+these changes"), rather than waiting for the next scheduled build. This entry is the second release; no code changes with it.
