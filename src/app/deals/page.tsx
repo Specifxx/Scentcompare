@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
+import { CORE_SALES, salesInSeason } from "@/lib/sale-seasons";
 import { REGIONS } from "@/site";
 import { dealsIn } from "@/lib/data";
 import { hotFirst } from "@/lib/hype";
@@ -28,6 +29,14 @@ export default function Deals() {
           Store discount codes →
         </Link>
       </div>
+      {/* The seasonal sale pages in season: this page is their way in (crawl audit, 2026-12-22: only the sitemap led to them). */}
+      <p className="mb-6 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+        {salesInSeason(CORE_SALES, new Date().toISOString().slice(0, 10)).map((s) => (
+          <Link key={s.slug} href={`/${s.slug}`} prefetch={false} className="font-semibold text-accent underline-offset-2 hover:underline">{s.linkLabel}</Link>
+        ))}
+        <Link href="/is-this-a-good-price" prefetch={false} className="font-semibold text-accent underline-offset-2 hover:underline">Is this a good price?</Link>
+        <Link href="/price-report" prefetch={false} className="font-semibold text-accent underline-offset-2 hover:underline">Price report</Link>
+      </p>
       {REGIONS.map((r) => {
         // What is hot now first (owner, 2026-12-07), then the biggest gap: a saving on a fragrance people are buying this week.
         const deals = hotFirst(dealsIn(r.code, 60), (d) => d.f).map((d) => d.f);

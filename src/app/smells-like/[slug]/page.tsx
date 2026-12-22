@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { REGIONS, type RegionCode } from "@/site";
-import { altsIn, bestIn, smellsLikeOf, smellsLikePages } from "@/lib/data";
+import { altsIn, bestIn, hasNotePage, smellsLikeOf, smellsLikePages } from "@/lib/data";
 import { NOTE_BY_KEY } from "@/lib/notes";
 import { ProductTile } from "@/components/ProductTile";
 import { ProductImage } from "@/components/ProductImage";
@@ -77,9 +77,13 @@ export default function SmellsLikePage({ params }: { params: { slug: string } })
           <ul className="mt-2 flex flex-wrap gap-1.5">
             {[...new Set([...(ref.notes.t ?? []), ...(ref.notes.h ?? []), ...(ref.notes.b ?? []), ...(ref.notes.a ?? [])])].map((k) => (
               <li key={k}>
-                <Link prefetch={false} href={`/notes/${k}`} className="chip border border-line bg-card text-ink hover:border-soft">
-                  {noteName(k)}
-                </Link>
+                {hasNotePage(k) ? (
+                  <Link prefetch={false} href={`/notes/${k}`} className="chip border border-line bg-card text-ink hover:border-soft">
+                    {noteName(k)}
+                  </Link>
+                ) : (
+                  <span className="chip border border-line bg-card text-ink">{noteName(k)}</span>
+                )}
               </li>
             ))}
           </ul>
