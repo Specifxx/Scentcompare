@@ -2,8 +2,10 @@ import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CATEGORIES, REGIONS, type RegionCode } from "@/site";
-import { activeStores, bestIn, catCounts, dealsIn, getBrands, getProducts, orderableIn, productsOfCat, type Best } from "@/lib/data";
+import { activeStores, bestIn, catCounts, dealsIn, getBrands, getMeta, getProducts, orderableIn, productsOfCat, type Best } from "@/lib/data";
+import { pricesLine } from "@/lib/answer-lines";
 import { popularNow } from "@/lib/ratings";
+import { AnswerLine } from "@/components/AnswerLine";
 import { TileGrid } from "@/components/ProductTile";
 import { PageHead, Section } from "@/components/Section";
 import { Crumbs, JsonLd, faqLd } from "@/lib/seo";
@@ -70,9 +72,10 @@ export default function ComparePerfumePrices() {
         title="Compare perfume prices"
         sub={
           <>
+            {/* Two of the most popular bottles and their prices today (AI answers, 2026-12-23; lib/answer-lines.ts). */}
+            <AnswerLine say={(code) => pricesLine(popularNow(code, 8), code, getMeta()?.updatedAt)} />
             We compare {total.toLocaleString("en-US")} perfumes and colognes from {brands.length.toLocaleString("en-US")} houses across{" "}
-            {stores.toLocaleString("en-US")} fragrance stores in the US, UK, Canada, Australia, New Zealand and Europe, matched by the
-            barcode on the box, bottle size by bottle size, every day. Prices show for your region; change it at the top.
+            {stores.toLocaleString("en-US")} fragrance stores in the US, UK, Canada, Australia, New Zealand and Europe every day, matched by barcode.
           </>
         }
       />

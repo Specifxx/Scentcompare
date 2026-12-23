@@ -3,11 +3,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CATEGORIES } from "@/site";
-import { notePages, notesOf, productsWithNote } from "@/lib/data";
+import { getMeta, notePages, notesOf, productsWithNote } from "@/lib/data";
+import { pricesLine } from "@/lib/answer-lines";
+import { rankProducts } from "@/lib/home-demand";
 import { allNotes, FAMILY_BY_KEY, NOTE_BY_KEY } from "@/lib/notes";
+import { AnswerLine } from "@/components/AnswerLine";
 import { TileGrid } from "@/components/ProductTile";
 import { PageHead } from "@/components/Section";
 import { JsonLd, breadcrumbLd, fitDescription, fitTitle } from "@/lib/seo";
+import type { Product } from "@/lib/types";
 
 // One page per note at least NOTE_PAGE_MIN products list (lib/data.ts notePages),
 // all prerendered at the release build like the brand pages.
@@ -46,6 +50,9 @@ export default function NotePage({ params }: { params: { note: string } }) {
   for (const f of list) for (const k of allNotes(notesOf(f)!)) if (k !== n.key && pagesSet.has(k)) pair.set(k, (pair.get(k) ?? 0) + 1);
   const paired = [...pair].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([k]) => NOTE_BY_KEY.get(k)!);
   const cats = CATEGORIES.map((c) => ({ c, items: list.filter((f) => f.cat === c.key) })).filter((x) => x.items.length);
+  const shown = cats.flatMap((x) => x.items.slice(0, PER_SECTION));
+  // A bottle named after the note speaks for it better than a bestseller that only lists it.
+  const named = (f: Product) => Number(!f.name.toLowerCase().includes(lower));
   return (
     <div className="mx-auto max-w-6xl px-4">
       <JsonLd data={breadcrumbLd([{ name: "Scent notes", path: "/notes" }, { name: n.name, path: `/notes/${n.key}` }])} />
@@ -57,7 +64,13 @@ export default function NotePage({ params }: { params: { note: string } }) {
       <PageHead
         eyebrow={`Smells like · ${fam.name}`}
         title={`Perfumes with ${lower}`}
-        sub={`${list.length.toLocaleString("en-US")} fragrances whose store note lists name ${lower}, most widely stocked first. Every price is compared across real fragrance stores, matched by the barcode on the box.`}
+        sub={
+          <>
+            {/* Two of the bottles shown and their prices (AI answers, 2026-12-23; lib/answer-lines.ts). */}
+            <AnswerLine say={(code) => pricesLine(rankProducts(shown, code).sort((a, b) => named(a) - named(b)), code, getMeta()?.updatedAt)} />
+            {list.length.toLocaleString("en-US")} fragrances list {lower} in their notes, the most widely stocked first.
+          </>
+        }
       />
       {paired.length > 0 && (
         <section className="mb-8">

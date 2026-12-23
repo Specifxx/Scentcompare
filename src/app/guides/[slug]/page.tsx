@@ -10,6 +10,9 @@ import { shareRows } from "@/lib/og/share-rows";
 import { GUIDES, GUIDE_BY_SLUG, countryName } from "@/lib/guides";
 import { money, niceDate, pct } from "@/lib/format";
 import { storeUrl } from "@/lib/affiliate";
+import { cheapestLine, pricesLine } from "@/lib/answer-lines";
+import { rankProducts } from "@/lib/home-demand";
+import { AnswerLine } from "@/components/AnswerLine";
 import { PageHead } from "@/components/Section";
 import { PriceList } from "@/components/PriceList";
 import type { Product } from "@/lib/types";
@@ -39,6 +42,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
   if (g.kind === "cat") {
     const c = CAT_BY_KEY[g.cat];
     const list = productsOfCat(g.cat);
+    const rows = Object.fromEntries(REGIONS.map((r) => [r.code, popularIn(r.code, 30, list)])) as Record<RegionCode, Product[]>;
     return (
       <div className="mx-auto max-w-5xl px-4">
         <Crumbs items={[{ name: "Guides", path: "/guides" }, { name: g.title, path: `/guides/${g.slug}` }]} />
@@ -47,7 +51,9 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
           title={g.title}
           sub={
             <p>
-              The {c.plural} stocked by the most stores {updated ? `as of ${updated}` : "today"}, cheapest first, with where each is cheapest and how much you save over the dearest store. Same barcode, same size: only the price differs. See every product in{" "}
+              {/* The table's own first rows (AI answers, 2026-12-23; lib/answer-lines.ts). */}
+              <AnswerLine say={(code) => cheapestLine(rows[code], code, meta?.updatedAt)} />
+              Same barcode, same size: only the store&apos;s price differs. See every product in{" "}
               <Link prefetch={false} href={`/${c.key}`} className="font-medium text-ink underline underline-offset-4">
                 {c.name}
               </Link>
@@ -60,7 +66,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
             <h2 className="h-display mb-3 text-xl">
               {c.plural.replace(/^./, (x) => x.toUpperCase())} prices {r.phrase}
             </h2>
-            <PriceList region={r.code} products={popularIn(r.code, 30, list)} />
+            <PriceList region={r.code} products={rows[r.code]} />
           </div>
         ))}
         <p className="mt-4 text-xs text-soft">Prices exclude shipping. Change the region at the top of the page to see another country&apos;s stores.</p>
@@ -72,6 +78,9 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
   const counts = activeStores();
   const stores = STORES.filter((s) => s.region === g.region).sort((a, b) => (counts[b.id] ?? 0) - (counts[a.id] ?? 0));
   const deals = dealsIn(g.region, 15);
+  const known = popularIn(g.region, 30);
+  // The best-known bottles' prices open the guide (AI answers, 2026-12-23; lib/answer-lines.ts); with none to name, the day alone.
+  const line = pricesLine(rankProducts(known, g.region), g.region, meta?.updatedAt);
   const gaps = shareRows(g.region, getProducts(), 5, g.region === "NZ" ? 2 : 3).flatMap((x) => getProduct(x.slug) ?? []);
   return (
     <div className="mx-auto max-w-5xl px-4">
@@ -79,7 +88,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
       <PageHead
         eyebrow="Price guide"
         title={g.title}
-        sub={`${stores.length} specialist fragrance stores sell in ${countryName(g.region)} in ${r.currency}. Here is who they are, which is cheapest for the best-known products, and today's biggest price gaps${updated ? `, as of ${updated}` : ""}.`}
+        sub={`${line ? `${line} ` : ""}${stores.length} fragrance stores that sell in ${countryName(g.region)} in ${r.currency} are below, with today's biggest price gaps${updated && !line ? `, as of ${updated}` : ""}.`}
       />
       <section className="mb-10">
         <h2 className="h-display mb-3 text-xl">The stores</h2>
@@ -103,7 +112,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
       )}
       <section className="mb-10">
         <h2 className="h-display mb-3 text-xl">The best-known products, cheapest first</h2>
-        <PriceList region={g.region} products={popularIn(g.region, 30)} />
+        <PriceList region={g.region} products={known} />
       </section>
       {deals.length > 0 && (
         <section className="mb-10">

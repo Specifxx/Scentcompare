@@ -2764,3 +2764,22 @@ convert to any money as none will be buying at this time", "We want to leverage 
 - Copy says only what is true: Boxing Day sales, our own prices today, TCGplayer's standing offer. No invented discount.
 - Undo: `if (d >= 24 && d <= 26)` back to `d === 26`, `OFFER_BAR_PHASES` back to the three sale days, the Christmas window back to
   26 December. Pinned by `tests/offer-calendar.test.ts` and the season tests.
+
+## 2026-12-23: The brand, guide, note and deal lists open with real prices (AI answers)
+
+ChatGPT's own index (OAI-SearchBot) read /brands 218 times in one day, more than any other page here, then the cheapest guides, the "-priced" posts and the
+"smells like" pages. It keeps the title and about 200 characters from the heading on, and on these pages those 200 characters explained the page: no price and no
+day, so there was nothing to quote.
+
+- **Fourteen kinds of page now open with a sentence of store prices**, one a country, all in the HTML, CSS shows the visitor's (`lib/answer-lines.ts`,
+  `AnswerLine`): the brand list (what a typical bottle of the five most stocked houses costs at its cheapest store) and each brand; the cheapest guides (their
+  table's own first two rows) and the country guides; "smells like" and its index; the notes; /deals, /black-friday and /cyber-monday; /popular;
+  /compare-perfume-prices; the Hot 100 (its two biggest rises); the price report (its two typical prices); and the posts whose address ends in "-priced".
+- **What may be named:** only a price a second store backs up (`backedBest`: at most a fifth dearer; a guide's own first row, half again), in the page's own
+  order, two different fragrances rather than two sizes of one. "Cheapest" is said only of the row that is the cheapest of the table under it. A typical price
+  needs five bottles in stock. A "smells like" page names one of its first three cards; its index, only the closest. A note's page names the bottles called after
+  the note first (Oud Wood for oud), else the most wanted that list it.
+- **The old intros are cut to one short sentence** to make room: on a phone most of these pages start a line or two lower than before, the sale pages sooner
+  (their small print stands under the products). The twelve brand tiles say what a bottle typically costs instead of "products compared".
+- No title, heading, description or link changed. Every page is still a static file with no script for this. `tests/answer-lines.test.ts`.
+- **Undo:** take `<AnswerLine say=…>` off a page. A small change only: investment in this site is frozen.

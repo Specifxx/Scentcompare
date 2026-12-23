@@ -4,6 +4,8 @@ import Link from "next/link";
 import { CATEGORIES, REGIONS, SITE } from "@/site";
 import { getMeta, getProducts } from "@/lib/data";
 import { money } from "@/lib/format";
+import { reportLine } from "@/lib/answer-lines";
+import { AnswerLine } from "@/components/AnswerLine";
 import { PageHead } from "@/components/Section";
 import { pctText, regionStats, reportMonth, typicalPrice } from "@/lib/price-report";
 
@@ -22,7 +24,6 @@ export default function PriceReport() {
   const products = getProducts();
   const meta = getMeta();
   const month = reportMonth(meta?.updatedAt);
-  const asOf = meta?.updatedAt ? new Date(meta.updatedAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : null;
   const regions = REGIONS.map((r) => ({ r, s: regionStats(products, r.code) })).filter((x) => x.s.orderable > 0);
   const cats = CATEGORIES.filter((c) => ["women", "men", "unisex", "sets", "minis", "body"].includes(c.key));
   const citation = `${SITE.name}, "Fragrance price report, ${month}", ${SITE.url}/price-report`;
@@ -31,7 +32,13 @@ export default function PriceReport() {
       <PageHead
         eyebrow="Updated with every day's prices"
         title={`Fragrance price report, ${month}`}
-        sub={<>The same perfume product, matched by its barcode, at real fragrance stores in each region: how far apart the stores are, and what things typically cost.{asOf ? ` Last updated ${asOf}.` : ""} Free to quote with a link.</>}
+        sub={
+          <>
+            {/* The report's two figures for the reader's country (AI answers, 2026-12-23; lib/answer-lines.ts). */}
+            <AnswerLine say={(code) => reportLine(products, code, meta?.updatedAt)} />
+            The same bottles, matched by barcode, at real fragrance stores. Free to quote with a link.
+          </>
+        }
       />
       <section>
         <h2 className="text-xl font-semibold">How much stores differ, by region</h2>
