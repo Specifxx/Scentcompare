@@ -43,7 +43,7 @@ export function HolidayStrip({ today = new Date().toISOString().slice(0, 10) }: 
   return (
     <BfModeBar
       on={on} phase={bfPhase(now)} now={now} href="/black-friday" title="Fragrance deals" line="today's cheapest stores, same barcode"
-      evergreen={{ title: "Fragrance deals", line: "today's cheapest stores, same barcode", href: "/deals", hrefs: { afterChristmas: "/boxing-day", newYear: "/january-sales" }, ad: ebayAd }}
+      evergreen={{ title: "Fragrance deals", line: "today's cheapest stores, same barcode", href: "/deals", hrefs: { boxingDay: "/boxing-day", afterChristmas: "/boxing-day", newYear: "/january-sales" }, ad: ebayAd }}
     >
       {strip}
     </BfModeBar>

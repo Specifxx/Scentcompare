@@ -17,7 +17,7 @@
 export const CHRISTMAS_FESTIVE_LAYER = true;
 
 export const CHRISTMAS_FROM = 1101; // mmdd, inclusive
-export const CHRISTMAS_TO = 1226;
+export const CHRISTMAS_TO = 1223; // owner, 2026-12-23: Boxing Day sales take over from Christmas Eve
 
 /** Whether a local calendar date falls in the holiday window (any year). */
 export function isChristmas(d: Date): boolean {
