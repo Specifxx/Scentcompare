@@ -1,10 +1,12 @@
 import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { REGIONS } from "@/site";
+import { REGIONS, type RegionCode } from "@/site";
 import { getHistory, getProducts } from "@/lib/data";
 import { money } from "@/lib/format";
-import { hotChart, hotDate, hotMove, hotName, HOT_MIN_PCT } from "@/lib/hot100";
+import { riserLine } from "@/lib/answer-lines";
+import { hotChart, hotDate, hotMove, hotName, HOT_MIN_PCT, type HotChart } from "@/lib/hot100";
+import { AnswerLine } from "@/components/AnswerLine";
 import { PageHead } from "@/components/Section";
 import { ShareButton } from "@/components/ShareButton";
 
@@ -21,16 +23,23 @@ export const metadata: Metadata = {
 export default function Hot100() {
   const products = getProducts();
   const history = getHistory();
+  const charts = Object.fromEntries(REGIONS.map((r) => [r.code, hotChart(products, history, r.code)])) as Record<RegionCode, HotChart | null>;
   return (
     <div className="mx-auto max-w-6xl px-4">
       <PageHead
         eyebrow="This week"
         title={`${NOUN[0].toUpperCase()}${NOUN.slice(1)} Hot 100`}
-        sub={`The products whose cheapest in-stock price rose most over the last seven days, biggest rise first, with each one's place on last week's chart. Two or more stores must sell it in your region and the price must have risen ${HOT_MIN_PCT}% or more; a short week is a shorter chart, never padded.`}
+        sub={
+          <>
+            {/* The chart's own first two rows (AI answers, 2026-12-23; lib/answer-lines.ts). */}
+            <AnswerLine say={(code) => riserLine(charts[code], code)} />
+            Ranked by how much the cheapest in-stock price rose in seven days, {HOT_MIN_PCT}% or more at two or more stores, with last week&apos;s place.
+          </>
+        }
       />
       <ShareButton title={`${NOUN[0].toUpperCase()}${NOUN.slice(1)} Hot 100`} path="/hot-100" medium="deals" className="mb-6" />
       {REGIONS.map((r) => {
-        const c = hotChart(products, history, r.code);
+        const c = charts[r.code];
         const rows = c?.rows ?? [];
         return (
           <section key={r.code} className={`rp rp-${r.code}`}>

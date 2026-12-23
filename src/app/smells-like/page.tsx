@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CATEGORIES } from "@/site";
-import { smellsLikePages } from "@/lib/data";
+import { CATEGORIES, type RegionCode } from "@/site";
+import { getMeta, smellsLikePages } from "@/lib/data";
+import { smellsLikeLine } from "@/lib/answer-lines";
+import { rankProducts } from "@/lib/home-demand";
+import { AnswerLine } from "@/components/AnswerLine";
 import { PageHead } from "@/components/Section";
 import { Crumbs } from "@/lib/seo";
 
@@ -13,6 +16,16 @@ export const metadata: Metadata = {
 
 export default function SmellsLikeIndex() {
   const pages = smellsLikePages();
+  const byRep = new Map(pages.map((x) => [x.ref.rep, x]));
+  // One worked example: the most wanted perfume whose closest match has a price to name today (AI answers, 2026-12-23; lib/answer-lines.ts).
+  const example = (code: RegionCode) => {
+    for (const f of rankProducts([...byRep.keys()], code)) {
+      const x = byRep.get(f)!;
+      const line = smellsLikeLine(x.ref, x.alts, code, getMeta()?.updatedAt, 1);
+      if (line) return line;
+    }
+    return null;
+  };
   return (
     <div className="mx-auto max-w-6xl px-4">
       <Crumbs items={[{ name: "Smells like", path: "/smells-like" }]} />
@@ -21,7 +34,8 @@ export default function SmellsLikeIndex() {
         title="Love a perfume? Find the same notes for less"
         sub={
           <p>
-            Pick a bestseller and see real fragrances from other houses whose store-listed notes overlap most, each cheaper per ml. Never dupes or clones. Or start from a single{" "}
+            <AnswerLine say={example} />
+            Pick a bestseller for real perfumes from other houses whose notes overlap most, each cheaper per ml, never dupes or clones. Or start from a single{" "}
             <Link prefetch={false} href="/notes" className="font-medium text-ink underline underline-offset-4">
               scent note
             </Link>

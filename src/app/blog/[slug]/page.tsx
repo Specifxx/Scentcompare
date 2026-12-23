@@ -10,6 +10,9 @@ import { LIVE_POSTS, POST_BY_SLUG, type Post, type Section } from "@/content/blo
 import { bestIn, dealsIn, getBrands, getMeta, getProducts, orderableIn, popularIn, productsOfCat, storeName } from "@/lib/data";
 import { money, niceDate, pct } from "@/lib/format";
 import { storeUrl } from "@/lib/affiliate";
+import { pricesLine } from "@/lib/answer-lines";
+import { rankProducts } from "@/lib/home-demand";
+import { AnswerLine } from "@/components/AnswerLine";
 import { PageHead } from "@/components/Section";
 import { PriceList } from "@/components/PriceList";
 import { CatIcon } from "@/components/Art";
@@ -40,13 +43,21 @@ export default function PostPage({ params }: { params: { slug: string } }) {
   const asOf = meta ? niceDate(meta.updatedAt) : null;
   const Body = BODIES[p.slug];
   const sections = p.sections;
+  // A post named "…-priced" opens with two of its own tables' prices (AI answers, 2026-12-23; lib/answer-lines.ts).
+  const leads = Object.fromEntries(REGIONS.map((r) => [r.code, p.slug.endsWith("-priced") ? pricedLead(p, r.code, meta?.updatedAt) : null])) as Record<RegionCode, string | null>;
   return (
     <article className="mx-auto max-w-4xl px-4">
       <Crumbs items={[{ name: "Blog", path: "/blog" }, { name: p.title, path: `/blog/${p.slug}` }]} />
       <PageHead
         eyebrow={`Blog · Published ${niceDate(p.date)}${p.updated && p.updated > p.date ? ` · Updated ${niceDate(p.updated)}` : ""}`}
         title={p.title}
-        sub={<p>{p.description}</p>}
+        sub={
+          <p>
+            <AnswerLine say={(code) => leads[code]} />
+            {/* The description stands in where a country has no price to open with (.rn-XX hides it in the others). */}
+            <span className={REGIONS.filter((r) => leads[r.code]).map((r) => `rn-${r.code}`).join(" ")}>{p.description}</span>
+          </p>
+        }
         art={<CatIcon cat={p.art} size={150} />}
       />
       {/* Real product photos (owner, 2026-12-18; lib/blog-photos.ts): the post's picture, never a drawing. */}
@@ -302,6 +313,15 @@ function picked(sec: Section): Product[] {
   if (!sec.picks) return [];
   const re = new RegExp(sec.picks.match, "i");
   return (sec.picks.cat ? productsOfCat(sec.picks.cat) : getProducts()).filter((f) => re.test(f.name));
+}
+
+/** Two prices from the first of a post's tables that has any to name in a country, the most wanted bottles first. */
+function pricedLead(p: Post, region: RegionCode, checkedAt: string | undefined): string | null {
+  for (const sec of p.sections ?? []) {
+    const line = pricesLine(rankProducts(popularIn(region, sec.picks?.limit ?? 10, picked(sec)), region), region, checkedAt);
+    if (line) return line;
+  }
+  return null;
 }
 
 function Advice({ sections }: { post: Post; sections: Section[] }) {

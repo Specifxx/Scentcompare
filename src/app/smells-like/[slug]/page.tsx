@@ -3,7 +3,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { REGIONS, type RegionCode } from "@/site";
-import { altsIn, bestIn, hasNotePage, smellsLikeOf, smellsLikePages } from "@/lib/data";
+import { altsIn, bestIn, getMeta, hasNotePage, smellsLikeOf, smellsLikePages } from "@/lib/data";
+import { smellsLikeLine } from "@/lib/answer-lines";
+import { AnswerLine } from "@/components/AnswerLine";
 import { NOTE_BY_KEY } from "@/lib/notes";
 import { ProductTile } from "@/components/ProductTile";
 import { ProductImage } from "@/components/ProductImage";
@@ -64,7 +66,9 @@ export default function SmellsLikePage({ params }: { params: { slug: string } })
         title={`Love ${short}? The same notes for less`}
         sub={
           <p>
-            Fragrances from other houses whose note lists overlap most with {ref.name}, cheaper per ml in your region. These are real perfumes with their own barcodes, never dupes, clones or &ldquo;inspired by&rdquo; bottles. Sharing notes is not smelling the same: try a mini or a store tester when you can.
+            {/* The closest cheaper bottle and its price (AI answers, 2026-12-23; lib/answer-lines.ts). */}
+            <AnswerLine say={(code) => smellsLikeLine(ref, alts, code, getMeta()?.updatedAt)} />
+            Real perfumes from other houses, never dupes, clones or &ldquo;inspired by&rdquo; bottles. Sharing notes is not smelling the same: try a mini or a store tester when you can.
           </p>
         }
       />

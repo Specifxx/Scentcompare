@@ -4,6 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CATEGORIES } from "@/site";
 import { getBrand, getBrands, getMeta, storeCount } from "@/lib/data";
+import { brandLine } from "@/lib/answer-lines";
+import { rankProducts } from "@/lib/home-demand";
+import { AnswerLine } from "@/components/AnswerLine";
 import { TileGrid } from "@/components/ProductTile";
 import { PageHead } from "@/components/Section";
 import { InlineAds } from "@/components/InlineAds";
@@ -52,7 +55,13 @@ export default function BrandPage({ params }: { params: { slug: string } }) {
       <PageHead
         eyebrow="Brand"
         title={`${b.name} prices`}
-        sub={`${list.length} ${b.name} fragrances compared across real fragrance stores, matched by barcode, bottle by bottle. Most widely stocked first; prices show for your region.`}
+        sub={
+          <>
+            {/* What the house costs today and its most wanted bottle (AI answers, 2026-12-23; lib/answer-lines.ts). */}
+            <AnswerLine say={(code) => brandLine(b, rankProducts(list, code), code, getMeta()?.updatedAt)} />
+            {list.length} compared by barcode, the most widely stocked first.
+          </>
+        }
       />
       <Browse brand={b.slug}>
       {cats.map((c) => {

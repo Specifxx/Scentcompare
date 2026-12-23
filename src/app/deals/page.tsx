@@ -2,9 +2,11 @@ import Link from "next/link";
 import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import { CORE_SALES, salesInSeason } from "@/lib/sale-seasons";
-import { REGIONS } from "@/site";
-import { dealsIn } from "@/lib/data";
+import { REGIONS, type RegionCode } from "@/site";
+import { dealsIn, getMeta } from "@/lib/data";
+import { dealsLine } from "@/lib/answer-lines";
 import { hotFirst } from "@/lib/hype";
+import { AnswerLine } from "@/components/AnswerLine";
 import { TileGrid } from "@/components/ProductTile";
 import { PageHead } from "@/components/Section";
 import { ShareButton } from "@/components/ShareButton";
@@ -15,13 +17,22 @@ export const metadata: Metadata = {
   alternates: { canonical: "/deals" },
 };
 
+// What is hot now first (owner, 2026-12-07), then the biggest gap: a saving on a fragrance people are buying this week.
+const dealsShown = (region: RegionCode) => hotFirst(dealsIn(region, 60), (d) => d.f).map((d) => d.f);
+
 export default function Deals() {
   return (
     <div className="mx-auto max-w-6xl px-4">
       <PageHead
         eyebrow="Save"
         title="Fragrance deals today"
-        sub="In-stock products where the cheapest store is at least 10% under the dearest one in your region, this week's best-sellers first, then the biggest gap. Same barcode, same size, different price."
+        sub={
+          <>
+            {/* The first two deals a second store's price backs up (AI answers, 2026-12-23; lib/answer-lines.ts). */}
+            <AnswerLine say={(code) => dealsLine(dealsShown(code), code, getMeta()?.updatedAt)} />
+            All in stock and at least 10% under the dearest store in your region: same barcode, same size.
+          </>
+        }
       />
       <div className="mb-6 flex flex-wrap items-center gap-3">
         <ShareButton title="Fragrance deals today" path="/deals" medium="deals" />
@@ -38,8 +49,7 @@ export default function Deals() {
         <Link href="/price-report" prefetch={false} className="font-semibold text-accent underline-offset-2 hover:underline">Price report</Link>
       </p>
       {REGIONS.map((r) => {
-        // What is hot now first (owner, 2026-12-07), then the biggest gap: a saving on a fragrance people are buying this week.
-        const deals = hotFirst(dealsIn(r.code, 60), (d) => d.f).map((d) => d.f);
+        const deals = dealsShown(r.code);
         return (
           <div key={r.code} className={`rp rp-${r.code}`}>
             {deals.length ? <TileGrid products={deals} region={r.code} /> : <p className="card p-6 text-center text-soft">No deals {r.phrase} today. Check back after tomorrow&apos;s price check.</p>}

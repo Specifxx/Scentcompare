@@ -2,8 +2,10 @@ import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CATEGORIES, REGIONS } from "@/site";
-import { catCounts } from "@/lib/data";
+import { catCounts, getMeta } from "@/lib/data";
+import { pricesLine } from "@/lib/answer-lines";
 import { popularNow, topRated } from "@/lib/ratings";
+import { AnswerLine } from "@/components/AnswerLine";
 import { TileGrid } from "@/components/ProductTile";
 import { PageHead, Section } from "@/components/Section";
 
@@ -21,7 +23,13 @@ export default function Popular() {
       <PageHead
         eyebrow="Popular"
         title="Popular perfume"
-        sub="The products the most fragrance shops keep in stock, lifted by what ScentCompare shoppers rate them. Prices show for your region; change it at the top."
+        sub={
+          <>
+            {/* The list's first two bottles with a price to name (AI answers, 2026-12-23; lib/answer-lines.ts). */}
+            <AnswerLine say={(code) => pricesLine(popularNow(code, 24), code, getMeta()?.updatedAt)} />
+            Ranked by how many fragrance shops keep each one in stock, lifted by shoppers&apos; ratings.
+          </>
+        }
       />
       {REGIONS.map((r) => {
         const list = popularNow(r.code, 24);

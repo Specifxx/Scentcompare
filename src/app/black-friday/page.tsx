@@ -2,8 +2,12 @@ import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { POST_BY_SLUG } from "@/content/blog";
-import { REGIONS } from "@/site";
-import { dealsIn } from "@/lib/data";
+import { REGIONS, type RegionCode } from "@/site";
+import { dealsIn, getMeta } from "@/lib/data";
+import { dealsLine } from "@/lib/answer-lines";
+import { rankProducts } from "@/lib/home-demand";
+import type { Product } from "@/lib/types";
+import { AnswerLine } from "@/components/AnswerLine";
 import { TileGrid } from "@/components/ProductTile";
 import { PageHead } from "@/components/Section";
 import { PriceToBeat } from "@/components/PriceToBeat";
@@ -27,6 +31,7 @@ export default function BlackFriday() {
   const y = year();
   const bf = blackFriday(y);
   const before = new Date().toISOString().slice(0, 10) < bf;
+  const deals = Object.fromEntries(REGIONS.map((r) => [r.code, dealsIn(r.code, 60).map((d) => d.f)])) as Record<RegionCode, Product[]>;
   return (
     <div className="mx-auto max-w-6xl px-4">
       <PageHead
@@ -34,20 +39,21 @@ export default function BlackFriday() {
         title={`Fragrance Black Friday deals ${y}`}
         sub={
           <>
-            Black Friday is {longDate(bf)} and Cyber Monday is {longDate(cyberMonday(y))} {y}.{before ? " Many stores start their sales earlier." : ""} These are
-            today&apos;s in-stock products where the cheapest store is at least 10% under the dearest in your region: same barcode, same size. The page updates every
-            day through the sales. We only see what a store asks when we read its prices, so check the store&apos;s page before you buy.
+            {/* The most wanted deals first, then when the day is (AI answers, 2026-12-23): what the list is stands under the products. */}
+            <AnswerLine say={(code) => dealsLine(rankProducts(deals[code], code), code, getMeta()?.updatedAt)} />
+            Black Friday is {longDate(bf)} and Cyber Monday is {longDate(cyberMonday(y))} {y}.{before ? " Many stores start their sales earlier." : ""}
           </>
         }
       />
-      {REGIONS.map((r) => {
-        const deals = dealsIn(r.code, 60).map((d) => d.f);
-        return (
-          <div key={r.code} className={`rp rp-${r.code}`}>
-            {deals.length ? <TileGrid products={deals} region={r.code} /> : <p className="card p-6 text-center text-soft">No product is 10% under the dearest store {r.phrase} today.</p>}
-          </div>
-        );
-      })}
+      {REGIONS.map((r) => (
+        <div key={r.code} className={`rp rp-${r.code}`}>
+          {deals[r.code].length ? <TileGrid products={deals[r.code]} region={r.code} /> : <p className="card p-6 text-center text-soft">No product is 10% under the dearest store {r.phrase} today.</p>}
+        </div>
+      ))}
+      <p className="mt-8 max-w-[62ch] text-sm leading-relaxed text-soft">
+        These are today&apos;s in-stock products where the cheapest store is at least 10% under the dearest in your region: same barcode, same size. The page updates
+        every day through the sales. We only see what a store asks when we read its prices, so check the store&apos;s page before you buy.
+      </p>
       <p className="mt-8 text-sm text-soft">
         <Link prefetch={false} href="/cyber-monday" className="underline">Cyber Monday deals</Link> ·{" "}
         <Link prefetch={false} href="/deals" className="underline">fragrance deals today</Link> · <Link prefetch={false} href="/popular" className="underline">Popular products</Link> ·{" "}
