@@ -290,6 +290,7 @@ export const STORES: Store[] = [
   { id: "fragrancenevaeh", name: "Fragrance Nevaeh", region: "US", base: "https://fragrance-nevaeh.com", platform: "shopify" },
   { id: "aurafragrance", name: "Aura Fragrance", region: "US", base: "https://www.aurafragrance.com", platform: "shopify" },
   { id: "freshbeautycoau", name: "Fresh Beauty Co", region: "AU", base: "https://freshbeautyco.com.au", platform: "shopify", mixed: true },
+  { id: "cfdirect", name: "Cosmetics Fragrance Direct", region: "AU", base: "https://cfdirect.com.au", platform: "shopify", mixed: true },
   { id: "fragrancecomeu", name: "Fragrance.com", region: "EU", base: "https://eu.fragrance.com", platform: "shopify", mixed: true },
   { id: "haarspullen", name: "Haarspullen", region: "EU", base: "https://haarspullen.nl", platform: "shopify", mixed: true },
   { id: "profumidinicchia", name: "Profumi di Nicchia", region: "EU", base: "https://profumidinicchia.com", platform: "shopify" },

@@ -2783,3 +2783,10 @@ day, so there was nothing to quote.
   (their small print stands under the products). The twelve brand tiles say what a bottle typically costs instead of "products compared".
 - No title, heading, description or link changed. Every page is still a static file with no script for this. `tests/answer-lines.test.ts`.
 - **Undo:** take `<AnswerLine say=…>` off a page. A small change only: investment in this site is frozen.
+
+## 2026-12-24: Cosmetics Fragrance Direct (Australia) added
+
+The owner of cfdirect.com.au asked to be listed and whether we can match by barcode. A family-run Shopify store in Brisbane, Australian dollars, with an
+ABN, address, phone and email on its terms page and products going back to 2019. `robots.txt` allows its product feed. Most SKUs are the barcode on
+the box, and many descriptions repeat it. It also sells make-up and skin care, so it is `mixed`: only fragrance products get a barcode lookup.
+Undo: delete its line in `src/content/stores.ts`.
