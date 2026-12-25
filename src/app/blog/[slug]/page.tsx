@@ -15,7 +15,6 @@ import { rankProducts } from "@/lib/home-demand";
 import { AnswerLine } from "@/components/AnswerLine";
 import { PageHead } from "@/components/Section";
 import { PriceList } from "@/components/PriceList";
-import { CatIcon } from "@/components/Art";
 import { postPhotos } from "@/lib/blog-photos";
 import type { Product } from "@/lib/types";
 import { Crumbs } from "@/lib/seo";
@@ -58,10 +57,10 @@ export default function PostPage({ params }: { params: { slug: string } }) {
             <span className={REGIONS.filter((r) => leads[r.code]).map((r) => `rn-${r.code}`).join(" ")}>{p.description}</span>
           </p>
         }
-        art={<CatIcon cat={p.art} size={150} />}
+        plain
       />
       {/* Real product photos (owner, 2026-12-18; lib/blog-photos.ts): the post's picture, never a drawing. */}
-      <div className="mb-8 flex aspect-[1200/630] w-full items-center justify-center gap-3 rounded-2xl border border-line bg-white p-4">
+      <div className="guide-photo mb-8 flex aspect-[1200/630] w-full items-center justify-center gap-3 rounded-2xl border border-line bg-white p-4">
         {postPhotos(p).map((ph, i) => (
           // eslint-disable-next-line @next/next/no-img-element
           <img key={ph.src} src={ph.src} alt={ph.alt} loading={i ? "lazy" : "eager"} decoding="async" className="h-full min-w-0 flex-1 object-contain" />

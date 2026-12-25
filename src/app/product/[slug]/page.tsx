@@ -191,9 +191,9 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
         )}
       </nav>
 
-      <section className="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <section className="pp-top grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div>
-          <div className="card relative mx-auto max-w-[200px] overflow-hidden bg-white sm:max-w-sm md:max-w-none">
+          <div className="card pp-photo relative mx-auto max-w-[200px] overflow-hidden bg-white sm:max-w-sm md:max-w-none">
             <ProductImage src={f.img} alt={f.name} label={f.brand || "fragrance"} eager className="relative aspect-square w-full object-contain p-5 sm:p-8" />
           </div>
           <p className="mt-2 text-center text-xs text-soft">Photo from a store listing.</p>
@@ -281,7 +281,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
             const b = priced && totalBest ? { ...priced, offer: totalBest } : priced;
             const s = spreadIn(f, r.code);
             return (
-              <div key={r.code} className={`rp rp-${r.code} mt-5`}>
+              <div key={r.code} className={`rp rp-${r.code} pp-clear mt-5`}>
                 {b ? (
                   <div className="card p-5">
                     <p className="text-sm text-soft">Lowest store price {r.phrase}</p>

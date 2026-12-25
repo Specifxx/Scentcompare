@@ -21,7 +21,7 @@ export function Section({ title, href, more, sub, children }: { title: string; h
 }
 
 /** A page's head. With `fan` (three of a list's own bottles, lib/list-fan.ts) their photos stand beside it on wide windows. */
-export function PageHead({ title, sub, eyebrow, art, fan }: { title: string; sub?: ReactNode; eyebrow?: string; art?: ReactNode; fan?: { img: string; name: string }[] }) {
+export function PageHead({ title, sub, eyebrow, art, fan, plain }: { plain?: boolean; title: string; sub?: ReactNode; eyebrow?: string; art?: ReactNode; fan?: { img: string; name: string }[] }) {
   if (fan)
     return (
       <header className="list-head">
@@ -41,7 +41,7 @@ export function PageHead({ title, sub, eyebrow, art, fan }: { title: string; sub
       </header>
     );
   return (
-    <header className="wash relative mb-7 mt-4 overflow-hidden rounded-3xl border border-line px-5 py-6 sm:mb-8 sm:mt-6 sm:px-8 sm:py-9">
+    <header className={plain ? "mb-7 mt-4 sm:mt-6" : "wash relative mb-7 mt-4 overflow-hidden rounded-3xl border border-line px-5 py-6 sm:mb-8 sm:mt-6 sm:px-8 sm:py-9"}>
       <div className="relative z-10 max-w-2xl">
         {eyebrow && <p className="eyebrow mb-2 text-accent-deep">{eyebrow}</p>}
         <h1 className="h-display text-[1.85rem] leading-[1.12] sm:text-4xl">{title}</h1>
