@@ -47,8 +47,7 @@ test("the home share card is drawn at build from the hero's picks, never per req
   assert.match(card, /AbortSignal\.timeout/);
   assert.match(card, /return null;\s*\}\s*\}/, "a photo that cannot be read is null, never a throw");
   // The hero itself: in the server HTML, for every region, no heading added.
-  const hero = fs.readFileSync("src/components/HeroPicks.tsx", "utf8");
+  const hero = fs.readFileSync("src/components/home/Hero.tsx", "utf8");
   assert.doesNotMatch(hero, /"use client"|<h[1-6]/);
-  assert.match(hero, /rp rp-\$\{r\.code\}/);
-  assert.match(fs.readFileSync("src/app/page.tsx", "utf8"), /<HeroPicks/);
+  assert.match(fs.readFileSync("src/app/page.tsx", "utf8"), /rp rp-\$\{r\.code\}[\s\S]{0,60}<HeroHand products=\{\[\.\.\.heroPicks/);
 });
