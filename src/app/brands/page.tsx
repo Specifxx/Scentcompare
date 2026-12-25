@@ -5,6 +5,8 @@ import { brandsLine, levelIn } from "@/lib/answer-lines";
 import { money } from "@/lib/format";
 import { AnswerLine } from "@/components/AnswerLine";
 import { PageHead } from "@/components/Section";
+import { fanOf } from "@/lib/list-fan";
+import { ListCard } from "@/components/list/ListCard";
 
 export const metadata: Metadata = {
   title: "Perfume brands: compare prices by brand",
@@ -23,7 +25,7 @@ export default function Brands() {
   return (
     <div className="mx-auto max-w-6xl px-4">
       <PageHead
-        eyebrow="Brands"
+        fan={fanOf(brands.slice(0, 6).flatMap((b) => b.products.filter((f) => f.img).slice(0, 1)))}
         title="Perfume brands"
         sub={
           <>
@@ -33,15 +35,20 @@ export default function Brands() {
           </>
         }
       />
-      <section className="mb-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+      <section className="line-up mb-12">
         {brands.slice(0, 12).map((b) => (
-          <Link key={b.slug} prefetch={false} href={`/brands/${b.slug}`} className="card tile-hover p-4">
-            <p className="font-display text-lg font-medium">{b.name}</p>
-            <p className="mt-0.5 text-sm text-soft">
-              {b.products.length} products
-              <AnswerLine say={(code) => { const l = levelIn(b.products, code); return l && `, typically ${money(l.half, code)}`; }} />
-            </p>
-          </Link>
+          <ListCard
+            key={b.slug}
+            href={`/brands/${b.slug}`}
+            name={b.name}
+            products={b.products}
+            sub={
+              <>
+                {b.products.length} products
+                <AnswerLine say={(code) => { const l = levelIn(b.products, code); return l && `, typically ${money(l.half, code)}`; }} />
+              </>
+            }
+          />
         ))}
       </section>
       <div className="columns-2 gap-8 sm:columns-3 lg:columns-4">

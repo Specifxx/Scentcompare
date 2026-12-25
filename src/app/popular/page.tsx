@@ -8,6 +8,8 @@ import { popularNow, topRated } from "@/lib/ratings";
 import { AnswerLine } from "@/components/AnswerLine";
 import { TileGrid } from "@/components/ProductTile";
 import { PageHead, Section } from "@/components/Section";
+import { fanOf } from "@/lib/list-fan";
+import { CatPills } from "@/components/list/CatPills";
 
 export const metadata: Metadata = {
   title: "Popular perfume: the most-loved fragrance, compared",
@@ -21,7 +23,7 @@ export default function Popular() {
   return (
     <div className="mx-auto max-w-6xl px-4">
       <PageHead
-        eyebrow="Popular"
+        fan={fanOf(popularNow("US", 24))}
         title="Popular perfume"
         sub={
           <>
@@ -31,6 +33,7 @@ export default function Popular() {
           </>
         }
       />
+      <CatPills />
       {REGIONS.map((r) => {
         const list = popularNow(r.code, 24);
         return (

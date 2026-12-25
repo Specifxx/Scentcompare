@@ -4,29 +4,31 @@
 // visit see; once the shopper touches a control, the list is redrawn here
 // from the static /search-index.json (lib/browse.ts). No request reaches a
 // function, and nothing is written to the URL of a static page.
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { CATEGORIES } from "@/site";
 import { FACETS } from "@/content/facets";
 import { applyFilters, facetValues, imageUrl, loadImages, loadIndex, NO_FILTERS, SORTS, type Filters, type IndexRow, type SortKey } from "@/lib/browse";
 import { money } from "@/lib/format";
 import { useRegion } from "./RegionPicker";
 import { Stars } from "./reviews/Stars";
+import { WallView } from "./list/WallView";
 
 const STEP = 48;
+/** Price caps offered as buttons, minor units of the visitor's own currency. */
+const CAPS = [5000, 10000, 15000];
 
 /** `cat`: a category key; `brand`: a brand page slug (both fix the scope). */
-export function Browse({ cat = "", brand = "", search = false, children }: { cat?: string; brand?: string; search?: boolean; children?: ReactNode }) {
+export function Browse({ cat = "", brand = "", search = false, total, children }: { cat?: string; brand?: string; search?: boolean; total?: number; children?: ReactNode }) {
   const region = useRegion();
   const [rows, setRows] = useState<IndexRow[] | null>(null);
   const [imgs, setImgs] = useState<string[] | null>(null);
   const [f, setF] = useState<Filters>({ ...NO_FILTERS, cat });
   const [touched, setTouched] = useState(search);
   const [shown, setShown] = useState(STEP);
-  // BUG-04: on a phone the filters filled the whole first screen and no result was visible. They sit behind a "Filters" button
-  // there; on a wider screen they stay out, as before.
-  const [showFilters, setShowFilters] = useState(false);
+  // The filters stay out of the first screen (BUG-04): the price caps and "In stock" are in the bar, the rest in a sheet.
+  const sheet = useRef<HTMLDialogElement>(null);
   const activeFilters =
-    (f.cat ? 1 : 0) + (f.brand ? 1 : 0) + Object.values(f.facets).filter(Boolean).length + (f.minStars > 0 ? 1 : 0) + (f.inStock ? 1 : 0) + (f.maxPrice > 0 ? 1 : 0);
+    (f.cat && f.cat !== cat ? 1 : 0) + (f.brand && f.brand !== brand ? 1 : 0) + Object.values(f.facets).filter(Boolean).length + (f.minStars > 0 ? 1 : 0) + (f.inStock ? 1 : 0) + (f.maxPrice > 0 ? 1 : 0);
 
   const need = () => {
     if (!rows) loadIndex().then((r) => {
@@ -74,99 +76,141 @@ export function Browse({ cat = "", brand = "", search = false, children }: { cat
   const pos = useMemo(() => new Map(rows?.map((r, i) => [r[0], i]) ?? []), [rows]);
   const rated = useMemo(() => scope.some((r) => r[8] > 0), [scope]);
 
-  // One control height (40px, a full tap target) and one shape; on a phone the controls sit in an even two-column grid.
-  const sel = "h-10 w-full min-w-0 rounded-full border border-line bg-card px-3.5 text-sm text-ink transition-colors hover:border-soft focus:border-accent focus:outline-none disabled:opacity-60 sm:w-auto";
   const clear = () => {
     setF({ ...NO_FILTERS, cat });
     setTouched(search);
   };
   return (
     <div>
-      <div className="mb-5 grid grid-cols-2 items-center gap-2 sm:flex sm:flex-wrap" role="group" aria-label="Filter and sort">
-        <input
-          value={f.q}
-          onChange={(e) => set({ q: e.target.value })}
-          onFocus={need}
-          placeholder={search ? "Search fragrance…" : "Filter by name…"}
-          aria-label="Filter by name"
-          className={`${sel} col-span-2 h-11 px-4 text-[15px] sm:flex-1 sm:basis-48`}
-          autoFocus={search}
-        />
-        <select value={f.sort} onChange={(e) => set({ sort: e.target.value as SortKey })} aria-label="Sort" className={sel}>
-          {SORTS.map((s) => (
-            <option key={s.key} value={s.key}>{s.label}</option>
-          ))}
-        </select>
-        <button
-          type="button"
-          onClick={() => setShowFilters((v) => !v)}
-          aria-expanded={showFilters}
-          className="inline-flex h-10 items-center justify-center rounded-full border border-line bg-card px-4 text-sm font-semibold text-ink hover:border-soft sm:hidden"
-        >
-          Filters{activeFilters ? ` (${activeFilters})` : ""}
-        </button>
-        <div className={showFilters ? "contents" : "hidden sm:contents"}>
-        {!cat && (
-          <select value={f.cat} onChange={(e) => set({ cat: e.target.value })} onFocus={need} aria-label="Product type" className={sel}>
-            <option value="">Every type</option>
-            {CATEGORIES.map((c) => (
-              <option key={c.key} value={c.key}>{c.name}</option>
-            ))}
-          </select>
-        )}
-        {!brand && (
-          <select value={f.brand} onChange={(e) => set({ brand: e.target.value })} onFocus={need} aria-label="Brand" className={`${sel} sm:max-w-[12rem]`}>
-            <option value="">Every brand</option>
-            {brands.map(([b, n]) => (
-              <option key={b} value={b}>{b} ({n})</option>
-            ))}
-          </select>
-        )}
-        {facetOptions.map(({ facet, list }) => (
-          <select key={facet.key} value={f.facets[facet.key] ?? ""} onChange={(e) => set({ facets: { ...f.facets, [facet.key]: e.target.value } })} onFocus={need} aria-label={facet.label} className={`${sel} sm:max-w-[12rem]`}>
-            <option value="">{facet.any}</option>
-            {list.map(([v, n]) => (
-              <option key={v} value={v}>{n ? `${v} (${n})` : v}</option>
-            ))}
-          </select>
-        ))}
-        <select value={f.minStars} onChange={(e) => set({ minStars: Number(e.target.value) })} aria-label="Rating" className={sel} disabled={!!rows && !rated}>
-          <option value={0}>Any rating</option>
-          <option value={4}>4★ and up</option>
-          <option value={3}>3★ and up</option>
-        </select>
-        <label className={`${sel} flex cursor-pointer items-center gap-2 whitespace-nowrap`}>
-          <input type="checkbox" checked={f.inStock} onChange={(e) => set({ inStock: e.target.checked })} className="accent-[rgb(var(--accent))]" />
-          In stock near me
+      <div className="deck-bar" role="group" aria-label="Filter and sort">
+        <label className="deck-search">
+          <svg aria-hidden viewBox="0 0 24 24"><path d="M11 4.500a6.500 6.500 0 1 1 0 13 6.500 6.500 0 0 1 0-13zM16 16l4 4" /></svg>
+          <input
+            type="search"
+            value={f.q}
+            onChange={(e) => set({ q: e.target.value })}
+            onFocus={need}
+            placeholder={search ? "Search fragrance…" : "Find in this list"}
+            aria-label="Filter by name"
+            autoComplete="off"
+            autoFocus={search}
+          />
         </label>
-        </div>
-        {touched && (
-          <button type="button" onClick={clear} className="h-10 rounded-full px-3 text-left text-sm font-semibold text-accent-deep hover:underline sm:text-center">
-            Clear
+        <div className="deck-steps">
+          <button type="button" aria-haspopup="dialog" onClick={() => { need(); sheet.current?.showModal(); }} className="deck-all">
+            <svg aria-hidden viewBox="0 0 24 24"><path d="M4 8h9m5 0h2M4 16h3m5 0h8M13 8a2.500 2.500 0 1 0 5 0 2.500 2.500 0 0 0-5 0zM7 16a2.500 2.500 0 1 0 5 0 2.500 2.500 0 0 0-5 0z" /></svg>
+            Filters{activeFilters ? ` (${activeFilters})` : ""}
           </button>
-        )}
+          <button type="button" aria-pressed={f.inStock} onClick={() => set({ inStock: !f.inStock })} className="deck-price">
+            In stock near me
+          </button>
+          {CAPS.map((c) => (
+            <button key={c} type="button" aria-pressed={f.maxPrice === c} onClick={() => set({ maxPrice: f.maxPrice === c ? 0 : c })} className="deck-price">
+              Under {money(c, region).replace(/\.00$/, "")}
+            </button>
+          ))}
+        </div>
+      </div>
+      <dialog ref={sheet} className="deck-sheet" aria-label="Filters" onClick={(e) => e.target === e.currentTarget && sheet.current?.close()}>
+        <div className="deck-panel">
+          <div className="deck-top">
+            <p>Filters</p>
+            <button type="button" onClick={clear}>Clear all</button>
+          </div>
+          {!cat && (
+            <label>
+              Section
+              <select value={f.cat} onChange={(e) => set({ cat: e.target.value })} aria-label="Product type">
+                <option value="">Every type</option>
+                {CATEGORIES.map((c) => (
+                  <option key={c.key} value={c.key}>{c.name}</option>
+                ))}
+              </select>
+            </label>
+          )}
+          {!brand && (
+            <label>
+              Brand
+              <select value={f.brand} onChange={(e) => set({ brand: e.target.value })} aria-label="Brand">
+                <option value="">Every brand</option>
+                {brands.map(([b, n]) => (
+                  <option key={b} value={b}>{b} ({n})</option>
+                ))}
+              </select>
+            </label>
+          )}
+          {facetOptions.map(({ facet, list }) => (
+            <fieldset key={facet.key}>
+              <legend>{facet.label}</legend>
+              <div>
+                {list.map(([v, n]) => {
+                  const on = f.facets[facet.key] === v;
+                  return (
+                    <button key={v} type="button" aria-pressed={on} onClick={() => set({ facets: { ...f.facets, [facet.key]: on ? "" : v } })} className="deck-price">
+                      {v} {n ? <small>{n}</small> : null}
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
+          ))}
+          <fieldset disabled={!!rows && !rated}>
+            <legend>Rating</legend>
+            <div>
+              {[4, 3].map((n) => (
+                <button key={n} type="button" aria-pressed={f.minStars === n} onClick={() => set({ minStars: f.minStars === n ? 0 : n })} className="deck-price">
+                  {n}★ and up
+                </button>
+              ))}
+            </div>
+          </fieldset>
+          <div className="deck-done">
+            <button type="button" onClick={() => sheet.current?.close()} className="btn-pop btn-buy">
+              {touched && rows ? `Show ${result.length.toLocaleString("en-US")} product${result.length === 1 ? "" : "s"}` : "Show the products"}
+            </button>
+          </div>
+        </div>
+      </dialog>
+      <div className="deck-status">
+        <p aria-live="polite">
+          {touched && rows ? (
+            <>
+              <b>{result.length.toLocaleString("en-US")}</b> product{result.length === 1 ? "" : "s"}
+              {f.q.trim() ? ` matching “${f.q.trim()}”` : ""}
+            </>
+          ) : total && !touched ? (
+            <>
+              <b>{total.toLocaleString("en-US")}</b> products
+            </>
+          ) : null}
+          {(activeFilters > 0 || (f.q && !search)) && <button type="button" onClick={clear}>Clear</button>}
+        </p>
+        <div>
+          <select value={f.sort} onChange={(e) => set({ sort: e.target.value as SortKey })} aria-label="Sort" className="deck-sort">
+            {SORTS.map((s) => (
+              <option key={s.key} value={s.key}>{s.label}</option>
+            ))}
+          </select>
+          <WallView />
+        </div>
       </div>
 
       {/* The search page holds its results' room from the first paint, so the footer does not jump when they arrive. */}
-      <div className={search ? "min-h-[70vh]" : undefined}>
+      <div className={`deck-list${search ? " min-h-[70vh]" : ""}`}>
       {!touched ? (
         children
       ) : !rows ? (
-        <p className="card p-6 text-center text-soft">Loading products…</p>
+        <p className="deck-none">Loading products…</p>
       ) : (
         <>
-          <p className="mb-3 text-sm text-soft" aria-live="polite">
-            {result.length.toLocaleString("en-US")} product{result.length === 1 ? "" : "s"}
-            {f.q.trim() ? ` matching “${f.q.trim()}”` : ""}
-          </p>
           {result.length ? (
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5">
+            <div className="pt-wall">
               {result.slice(0, shown).map((r) => (
                 <RowTile key={r[0]} r={r} img={imageUrl(imgs?.[pos.get(r[0]) ?? -1], 400)} />
               ))}
             </div>
           ) : (
-            <div className="card px-5 py-8 text-center">
+            <div className="deck-none">
               <p className="font-semibold text-ink">{f.q.trim() ? `Nothing matches “${f.q.trim()}” here.` : "Nothing matches these filters."}</p>
               <p className="mx-auto mt-1.5 max-w-md text-sm leading-relaxed text-soft">Check the spelling, try a brand or a product type, or start again with fewer filters.</p>
               <div className="mt-5 flex flex-wrap justify-center gap-2">
@@ -181,8 +225,8 @@ export function Browse({ cat = "", brand = "", search = false, children }: { cat
             </div>
           )}
           {result.length > shown && (
-            <div className="mt-8 text-center">
-              <button type="button" onClick={() => setShown((s) => s + STEP)} className="rounded-full border border-line bg-card px-6 py-2 text-sm font-semibold hover:border-soft">
+            <div className="deck-more">
+              <button type="button" onClick={() => setShown((s) => s + STEP)}>
                 Show more ({(result.length - shown).toLocaleString("en-US")} left)
               </button>
             </div>
@@ -200,25 +244,25 @@ function RowTile({ r, img }: { r: IndexRow; img: string | null }) {
   const p = r[4][region];
   const short = r[5] && r[1].startsWith(r[5]) ? r[1].slice(r[5].length).trim() : r[1];
   return (
-    <a href={`/product/${r[0]}`} data-qv={r[0]} data-qv-name={r[1]} data-qv-brand={r[5] || undefined} data-qv-img={img || undefined} className="card tile-hover group flex flex-col overflow-hidden">
-      <div className="relative aspect-square plate">
+    <a href={`/product/${r[0]}`} data-qv={r[0]} data-qv-name={r[1]} data-qv-brand={r[5] || undefined} data-qv-img={img || undefined} data-k={r[2]} className="pt">
+      <div className="pt-i">
         {img ? (
-          <img src={img} alt={r[1]} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="h-full w-full object-contain p-4 text-transparent transition-transform duration-300 group-hover:scale-[1.03]" />
+          <img src={img} alt={r[1]} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="pt-im" />
         ) : (
-          <div className="grid h-full place-items-center text-xs font-medium text-soft">{r[5] || "fragrance"}</div>
+          <div className="pt-ph">{r[5] || "fragrance"}</div>
         )}
       </div>
-      <div className="flex flex-1 flex-col gap-1 border-t border-line p-3">
-        {r[5] && <p className="eyebrow truncate">{r[5]}</p>}
-        <h3 className="line-clamp-2 text-[13.5px] font-medium leading-snug text-ink">{short}</h3>
+      <div className="pt-b">
+        {r[5] && <p className="pt-h">{r[5]}</p>}
+        <h3 className="pt-n">{short}</h3>
         {r[8] > 0 && (
-          <p className="flex items-center gap-1 text-xs text-soft">
+          <p className="pt-st">
             <Stars value={r[7] / 10} size={12} /> {r[8]}
           </p>
         )}
-        <p className="mt-auto pt-1 text-sm">
-          {p != null ? <span className="text-[15px] font-semibold tabular-nums text-accent-deep">{money(p, region)}</span> : <span className="text-xs text-soft">Not in stock in your region</span>}
-        </p>
+        <div className="pt-r">
+          {p != null ? <p><b>{money(p, region)}</b></p> : <p className="pt-x">Not in stock in your region</p>}
+        </div>
       </div>
     </a>
   );

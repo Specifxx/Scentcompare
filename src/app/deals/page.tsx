@@ -10,6 +10,8 @@ import { AnswerLine } from "@/components/AnswerLine";
 import { TileGrid } from "@/components/ProductTile";
 import { PageHead } from "@/components/Section";
 import { ShareButton } from "@/components/ShareButton";
+import { fanOf } from "@/lib/list-fan";
+import { CatPills } from "@/components/list/CatPills";
 
 export const metadata: Metadata = {
   title: "Fragrance deals today",
@@ -24,7 +26,7 @@ export default function Deals() {
   return (
     <div className="mx-auto max-w-6xl px-4">
       <PageHead
-        eyebrow="Save"
+        fan={fanOf(dealsShown("US"))}
         title="Fragrance deals today"
         sub={
           <>
@@ -48,6 +50,7 @@ export default function Deals() {
         <Link href="/is-this-a-good-price" prefetch={false} className="font-semibold text-accent underline-offset-2 hover:underline">Is this a good price?</Link>
         <Link href="/price-report" prefetch={false} className="font-semibold text-accent underline-offset-2 hover:underline">Price report</Link>
       </p>
+      <CatPills />
       {REGIONS.map((r) => {
         const deals = dealsShown(r.code);
         return (

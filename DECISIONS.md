@@ -2831,3 +2831,14 @@ nothing fades in or hides, no script, and all of it is off for reduced motion.
 ## The sign-in page: a Google button that is there from the start (2026-12-25)
 
 Owner: "continue with Google always takes a couple milliseconds longer to load … it needs to be the same size". Google's script draws its button inside an iframe, late and at most 400px wide. So our own "Continue with Google" link, the same size as Discord's, is in the page from the start and works by itself (the redirect sign-in); once Google's in-page button has loaded it is laid over the link at the same size (`GoogleLayer.tsx`), and nothing moves. `tests/signin-page.test.ts`.
+
+## 2026-12-25: The product lists get the home page's look (owner)
+
+Bill: "now we've got to focus on our other pages, like our database page … I think it can be designed so it's much nicer. Same as for like
+all the other sites." The section lists, brands, notes, smells-like, deals, popular and new pages: a head with three of the list's own
+bottles fanned beside it; sections as pills with their drawing; one bar with the search, "In stock near me" and three price caps, everything
+else in a Filters sheet (brand, concentration, size, rating); a tile is the store's photo on a lit plate tinted by section, then words, with
+no box around it; the same tiles as a price list (`html[data-wall]`, `WallView.tsx`, remembered as `scent_wall`); the top houses and every
+perfume to match shown by a bottle; scent notes on a wash of their family's colour. Restyled, not rebuilt: words, titles, h1, JSON-LD, URLs,
+links and matching are unchanged, the pages are still fully static, and `Browse` still filters `/search-index.json` in the browser. The
+look is the `wall:start … wall:end` block of `globals.css`; the motion moves things and never hides them, and is off for reduced motion.

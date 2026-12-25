@@ -26,6 +26,7 @@ export function tileRow(f: Product, codes: RegionCode[]): TileRow {
       // [price in minor units, stores, save %]; price -1 sold out here, -2 not sold here yet.
       return [b ? b.offer.p : f.offers[code]?.length ? -1 : -2, b ? b.stores : 0, s != null && s >= 0.1 ? Math.round(s * 100) : 0];
     }),
+    f.cat,
   ];
 }
 
@@ -39,7 +40,7 @@ export function ProductTile({ f, region }: { f: Product; region?: RegionCode }) 
 export function TileGrid({ products, region, rail }: { products: Product[]; region?: RegionCode; rail?: boolean }) {
   const codes = region ? [region] : REGIONS.map((r) => r.code);
   return (
-    <div data-reveal="stagger" className={`grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5${rail ? " phone-rail scroller" : ""}`}>
+    <div data-reveal="stagger" className={`pt-wall${rail ? " phone-rail scroller" : ""}`}>
       <Tiles rows={products.map((f) => tileRow(f, codes))} codes={codes} one={!!region} />
     </div>
   );

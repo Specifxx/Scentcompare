@@ -26,7 +26,7 @@ test("the quick row names only places the side panel and phone menu list, sectio
 test("a section page links its biggest brands, each a real brand page", () => {
   const hub = read("src/components/CatHub.tsx");
   assert.match(hub, /brandPages\(\)/);
-  assert.match(hub, /href=\{`\/brands\/\$\{slug\}`\}/);
+  assert.match(hub, /href: `\/brands\/\$\{slug\}`/);
 });
 
 test("every niche facet is pure on a name, and a filter by it keeps only the rows that say it", () => {

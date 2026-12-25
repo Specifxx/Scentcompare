@@ -20,7 +20,26 @@ export function Section({ title, href, more, sub, children }: { title: string; h
   );
 }
 
-export function PageHead({ title, sub, eyebrow, art }: { title: string; sub?: ReactNode; eyebrow?: string; art?: ReactNode }) {
+/** A page's head. With `fan` (three of a list's own bottles, lib/list-fan.ts) their photos stand beside it on wide windows. */
+export function PageHead({ title, sub, eyebrow, art, fan }: { title: string; sub?: ReactNode; eyebrow?: string; art?: ReactNode; fan?: { img: string; name: string }[] }) {
+  if (fan)
+    return (
+      <header className="list-head">
+        <div className="list-words">
+          <h1 className="h-display">{title}</h1>
+          {sub && <div className="mt-2 text-soft">{sub}</div>}
+        </div>
+        {fan.length === 3 && (
+          <div className="list-fan" aria-hidden="true">
+            {fan.map((f) => (
+              <div key={f.img}>
+                <img src={f.img} alt={f.name} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="text-transparent" />
+              </div>
+            ))}
+          </div>
+        )}
+      </header>
+    );
   return (
     <header className="wash relative mb-7 mt-4 overflow-hidden rounded-3xl border border-line px-5 py-6 sm:mb-8 sm:mt-6 sm:px-8 sm:py-9">
       <div className="relative z-10 max-w-2xl">
