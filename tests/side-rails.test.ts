@@ -69,7 +69,7 @@ test("block: browser only, one per page, native tokens, no rail left behind", ()
   const product = read("src/app/product/[slug]/page.tsx");
   assert.ok(product.indexOf("<PriceTable") < product.indexOf("<InlineAds"), "below the price table");
   const home = read("src/app/page.tsx");
-  assert.ok(home.indexOf("<HeroPicks") < home.indexOf("<InlineAds"), "not in the hero");
+  assert.ok(home.indexOf("</Hero>") < home.indexOf("<InlineAds"), "not in the hero");
 });
 
 test("the phone dock: phones only, never on the first screen, beside another unit, the buy bar or a dialog; never Amazon", () => {

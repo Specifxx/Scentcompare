@@ -7,13 +7,13 @@ import { ago } from "@/lib/format";
 import { LiveAgo } from "@/components/LiveAgo";
 import { CHRISTMAS_FESTIVE_LAYER } from "@/lib/season";
 import { SearchBox } from "@/components/SearchBox";
-import { CreatorsCornerBadge } from "@/components/creators/CreatorsCornerBadge";
+import { Hero, HeroHand, WaysIn } from "@/components/home/Hero";
 import { RegionChips } from "@/components/RegionPicker";
 import { TileGrid } from "@/components/ProductTile";
 import { Section } from "@/components/Section";
 import { ACTIVE_REGIONS } from "@/lib/regions";
 import { CAT_TINT, CatIcon } from "@/components/Art";
-import { HeroPicks } from "@/components/HeroPicks";
+import { heroPicks } from "@/lib/hero-picks";
 import { AnswerLine } from "@/components/AnswerLine";
 import { CategoryGrid } from "@/components/explore/CategoryGrid";
 import { RecentlyViewed } from "@/components/explore/RecentlyViewed";
@@ -81,58 +81,51 @@ export default function Home() {
   const giftHref = POST_BY_SLUG["fragrance-gift-sets-priced"] ? "/blog/fragrance-gift-sets-priced" : "/sets";
   return (
     <>
-      <section className="sc-hero wash relative overflow-hidden border-b border-line">
-        {/* The motion layer (owner, 2026-11-06): a slowly drifting wash. Decoration only; globals.css "motion" block. */}
-        <span className="mo-bg mo-aurora" aria-hidden="true" />
-        <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-6 px-4 pb-6 pt-5 md:grid-cols-[1.15fr_1fr] md:pb-10 md:pt-10">
-          <div className="min-w-0">
-            {/* The creators hub, above the fold (owner, 2026-11-03): top-right corner of the hero from sm, a pill above the holiday line on a phone. */}
-            {/* Phone hero, 2026-11-19 (owner: too much going on on a phone; ported from KaeYoung): the headline, one line
-                and the gift link. The header above it already has the search, the sections and the region, so the creators
-                pill, region chips, second search, counts and the two hero products show from md up only. Same HTML at every
-                width. */}
-            <div className="hidden md:block"><CreatorsCornerBadge /></div>
-            <p className="sc-holiday home-gift mb-3 sm:mb-4">
-              {CHRISTMAS_FESTIVE_LAYER ? (
-                <Link prefetch={false} href={giftHref} className="sc-holiday-pill sc-gift-banner">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1" /><path d="M5 12v8h14v-8M12 8v12M12 8c-2.5 0-4-1-4-2.5S9 3 10.5 4 12 8 12 8zm0 0c2.5 0 4-1 4-2.5S15 3 13.5 4 12 8 12 8z" /></svg>
-                  <span className="sc-gb-text"><b>Christmas gift guide</b><span className="hidden sm:inline"> · fragrance gift sets, cheapest store first</span></span>
-                  <span className="sc-gb-go" aria-hidden="true">→</span>
-                </Link>
-              ) : (
-                <Link prefetch={false} href={giftHref} className="sc-holiday-pill">
-                  <b>The Holiday Edit</b>
-                  <span className="hidden sm:inline">· fragrance gift sets, cheapest store first →</span>
-                </Link>
-              )}
-            </p>
-            <p className="mo-enter eyebrow mb-4 text-accent-deep">Perfume and cologne price comparison</p>
-            <h1 className="mo-enter h-display max-w-3xl [--mo-d:1] text-[2.4rem] leading-[1.05] sm:text-6xl">
-              Smell expensive. <span className="mo-shine italic text-accent">Pay less.</span>
-            </h1>
-            <p className="home-sub mo-enter mt-3 max-w-xl text-base leading-relaxed text-soft [--mo-d:2] sm:mt-5 sm:text-lg">
-              {/* The most wanted bottle's price today, then what the site does (AI answers, 2026-12-22; lib/answer-lines.ts). */}
-              <AnswerLine say={(code) => wantedLine(wanted[code], code, meta?.updatedAt)} />
-              {SITE.name} checks {stores ? `${stores} fragrance stores` : "real fragrance stores"} every day: women&apos;s, men&apos;s and unisex, matched by the barcode on the box.
-            </p>
-            <RegionChips className="mo-enter mt-6 hidden [--mo-d:2] md:flex" />
-            <div className="mo-enter mt-4 hidden max-w-xl [--mo-d:3] md:block">
-              <SearchBox big />
-            </div>
-            <div className="mo-enter mt-6 hidden flex-wrap items-center gap-2 text-sm text-soft [--mo-d:4] md:flex">
-              <span className="rounded-full bg-card/80 px-3 py-1 ring-1 ring-line"><b className="font-semibold text-ink">{total.toLocaleString("en-US")}</b> products</span>
-              <span className="rounded-full bg-card/80 px-3 py-1 ring-1 ring-line"><b className="font-semibold text-ink">{stores}</b> stores</span>
-              <span className="rounded-full bg-card/80 px-3 py-1 ring-1 ring-line"><b className="font-semibold text-ink">{ACTIVE_REGIONS.length}</b> countries</span>
-              {meta && <span className="rounded-full bg-card/80 px-3 py-1 ring-1 ring-line">Checked <LiveAgo iso={meta.updatedAt} initial={ago(meta.updatedAt)} /></span>}
-            </div>
+      {/* One full screen (owner, 2026-12-25; components/home/Hero.tsx): the same headline, answer, region chips and search, with the
+          visitor's region's most wanted bottles in a hand under them (every region's is in the HTML, CSS shows one). A phone's header has
+          the search and the region, so those and the counts show from sm up (2026-11-19). */}
+      <Hero
+        hand={REGIONS.map((r) => (
+          <div key={r.code} className={`rp rp-${r.code}`}>
+            <HeroHand products={[...heroPicks(r.code).map((x) => x.f), ...wanted[r.code]]} region={r.code} />
           </div>
-          {/* Two popular products with price and stores, right of the copy from md, under the search on a phone
-              (owner, 2026-11-05): the site's job shown, not described. The hero art it replaces stays in Art.tsx. */}
-          <div className="mo-enter relative mx-auto hidden w-full max-w-md md:block md:max-w-none [--mo-d:3]">
-            <HeroPicks />
-          </div>
+        ))}
+        ways={<WaysIn />}
+      >
+        <p className="sc-holiday home-gift">
+          {CHRISTMAS_FESTIVE_LAYER ? (
+            <Link prefetch={false} href={giftHref} className="sc-holiday-pill sc-gift-banner">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1" /><path d="M5 12v8h14v-8M12 8v12M12 8c-2.5 0-4-1-4-2.5S9 3 10.5 4 12 8 12 8zm0 0c2.5 0 4-1 4-2.5S15 3 13.5 4 12 8 12 8z" /></svg>
+              <span className="sc-gb-text"><b>Christmas gift guide</b><span className="hidden sm:inline"> · fragrance gift sets, cheapest store first</span></span>
+              <span className="sc-gb-go" aria-hidden="true">→</span>
+            </Link>
+          ) : (
+            <Link prefetch={false} href={giftHref} className="sc-holiday-pill">
+              <b>The Holiday Edit</b>
+              <span className="hidden sm:inline">· fragrance gift sets, cheapest store first →</span>
+            </Link>
+          )}
+        </p>
+        <p className="hero-pill">Perfume and cologne price comparison</p>
+        <h1 className="hero-h1 h-display">
+          Smell expensive. <span className="show-ink italic">Pay less.</span>
+        </h1>
+        <p className="hero-sub home-sub">
+          {/* The most wanted bottle's price today, then what the site does (AI answers, 2026-12-22; lib/answer-lines.ts). */}
+          <AnswerLine say={(code) => wantedLine(wanted[code], code, meta?.updatedAt)} />
+          {SITE.name} checks {stores ? `${stores} fragrance stores` : "real fragrance stores"} every day: women&apos;s, men&apos;s and unisex, matched by the barcode on the box.
+        </p>
+        <div className="hero-search hidden sm:block">
+          <SearchBox big />
         </div>
-      </section>
+        <div className="hidden sm:block"><RegionChips className="hero-markets" /></div>
+        <div className="hero-meta max-sm:!hidden">
+          <span><b className="text-ink">{total.toLocaleString("en-US")}</b> products</span>
+          <span><b className="text-ink">{stores}</b> stores</span>
+          <span><b className="text-ink">{ACTIVE_REGIONS.length}</b> countries</span>
+          {meta && <span>Checked <LiveAgo iso={meta.updatedAt} initial={ago(meta.updatedAt)} /></span>}
+        </div>
+      </Hero>
 
       <div className="mx-auto max-w-6xl px-4 home-flow">
         {/* Popular first (owner, 2026-12-01, KaeYoung's request, ported): right under the hero, above the section tiles. */}

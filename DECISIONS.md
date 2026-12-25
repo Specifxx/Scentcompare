@@ -2805,3 +2805,15 @@ should be quite a lot more expensive", "silver should start at our lowest price 
   `data/gold/gold-<MARKET>.json`; `lib/gold-source.ts` is where this site's products and stores come from. Seeded from the daily data files in git since 5 November. The site is released once a week, so a member's browser reads the day's file from `main` through `/api/gold/<market>` (`next.config.js`) and the list is never a week old; the pages themselves are static.
   The ops check "Premium tool files" is red when they are over four days old.
 - **The header and the phone menu** carry the Premium drop-down with every tool. The cheapest price and every price row stay free.
+
+## 2026-12-25: One full-screen hero, scroll motion and a lit stage
+
+Owner, 25 Dec: the hero should be "just one massive screen, and it filled up the entire screen", with "more scroll animations" and
+graphics instead of one flat colour. The home page's hero (`components/home/Hero.tsx`) now fills the first screen: the same headline,
+answer line, search and regions, then five wanted bottles of the visitor's region over still water, fanned in 3D and opening as you
+scroll, and six ways in. `HeroPicks.tsx` (two cards beside the words) is gone; `lib/hero-picks.ts` still leads the hand and draws the
+share card. The gift pill, the ad block, shelves, headings and URLs are unchanged. The creators pill left the hero; /creators keeps its
+menu link.
+
+All of the look is one block at the end of `globals.css` (`show:start` to `show:end`). Motion is CSS scroll timelines only: transforms,
+nothing fades in or hides, no script, and all of it is off for reduced motion.
