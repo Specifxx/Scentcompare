@@ -33,6 +33,13 @@ async function get(p: string) {
   return r;
 }
 
+/** The Gold and Diamond tools' files (lib/gold-file.ts, 2026-12-25): people pay for them, so files that stopped being written are red. */
+export function judgeGold(us: { through: string; rows: unknown[] } | null, now = Date.now()): Omit<Result, "name"> {
+  if (!us) return { status: "fail", detail: "No US file: the Premium tool files step of import.yml is failing." };
+  const days = (now - Date.parse(us.through)) / 86_400_000;
+  return { status: days > 4 ? "fail" : days > 2.5 ? "warn" : "ok", detail: `${us.rows.length} US rows, ${us.through}.` };
+}
+
 export function judgeFreshness(updatedAt: string, now = Date.now()): Omit<Result, "name"> {
   const h = (now - Date.parse(updatedAt)) / 3_600_000;
   if (h < 30) return { status: "ok", detail: `${h.toFixed(1)}h old` };
@@ -305,6 +312,10 @@ async function main() {
     check("Partner feeds", () => {
       const f = path.join(DATA, "partners.json");
       return judgePartnerFeeds(fs.existsSync(f) ? (JSON.parse(fs.readFileSync(f, "utf8")) as PartnerPricesFile) : null);
+    }),
+    check("Premium tool files", () => {
+      const f = path.join(process.cwd(), "data/gold/gold-US.json");
+      return judgeGold(fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : null);
     }),
     check("Amazon ASINs", () => judgeAmazon(Object.fromEntries((["US", "UK", "CA", "EU", "AU"] as RegionCode[]).map((r) => [r, readAsinStatus(r)])))),
     check("eBay listings", () => {

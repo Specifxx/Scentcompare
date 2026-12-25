@@ -7,7 +7,8 @@ import { MobileMenu } from "./MobileMenu";
 import { HeaderMenus } from "./HeaderMenus";
 import type { HeaderMenu, NavGroup } from "@/lib/nav";
 import { CartHeaderLink } from "@/components/cart/CartHeaderLink";
-import { AccountHeaderLink, PremiumHeaderLink } from "@/components/premium/AccountHeaderLink";
+import { PremiumMenu } from "@/components/plans/PremiumMenu";
+import { AccountHeaderLink } from "@/components/premium/AccountHeaderLink";
 
 export function Header({ groups, menus }: { groups: NavGroup[]; menus: HeaderMenu[] }) {
   return (
@@ -26,8 +27,8 @@ export function Header({ groups, menus }: { groups: NavGroup[]; menus: HeaderMen
           <span className="hidden sm:contents">
             <ThemeToggle />
           </span>
-          {/* Sign in and Premium (owner, 2026-11-19: accounts on every site, visible on phones too). Premium (owner, 2026-12-15: more visible): the gold star from sm, with its word from xl; under sm and at lg the row has no room (measured), so it stays in the menu there. */}
-          <PremiumHeaderLink className="hidden sm:inline-flex lg:hidden xl:inline-flex" word="hidden xl:inline" />
+          {/* Sign in and Premium (owner, 2026-11-19: accounts on every site, visible on phones too). Premium (owner, 2026-12-25: a drop-down with every feature): in the header from xl, in the menu below it. */}
+          <PremiumMenu className="hidden xl:block" />
           <AccountHeaderLink />
           {/* The cart list (components/cart, owner 2026-11-06), with its count: here from md, beside the search on phones. */}
         <CartHeaderLink className="hidden md:inline-flex" />

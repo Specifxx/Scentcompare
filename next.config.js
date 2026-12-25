@@ -24,6 +24,9 @@ module.exports = {
   // site). Vercel proxies these three paths to the service; the browser's address bar never leaves this site. Only these paths.
   async rewrites() {
     return [
+      // The Gold tools' daily files (lib/gold-file.ts): this public repo's own main branch, so a member's list is new every day although
+      // the site is released once a week. The path stays this site's own.
+      { source: "/api/gold/:market(US|UK|CA|AU|NZ|EU)", destination: "https://raw.githubusercontent.com/Specifxx/Scentcompare/main/data/gold/gold-:market.json" },
       { source: "/account-service/alerts/:path(confirm|manage|unsubscribe)", destination: "https://riftcompare.com/api/sister-alerts/:path" },
       { source: "/account-service/oauth/:provider(google|discord)", destination: "https://riftcompare.com/api/sister-premium/oauth/:provider" },
       { source: "/account-service/oauth/:provider(google|discord)/callback", destination: "https://riftcompare.com/api/auth/oauth/:provider/callback" },

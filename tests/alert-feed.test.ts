@@ -23,7 +23,7 @@ test("the feed's price is the lowest IN-STOCK store price per region, in that re
 
 test("the feed route is a static file, and the page never names RiftCompare or links the other side", () => {
   assert.match(fs.readFileSync("src/app/alert-feed.json/route.ts", "utf8"), /export const dynamic = "force-static"/);
-  for (const f of ["src/components/premium/WatchPrice.tsx", "src/components/premium/SignIn.tsx", "src/components/premium/PremiumPanel.tsx", "src/components/premium/WatchesView.tsx", "src/app/premium/page.tsx", "src/app/privacy/page.tsx"]) {
+  for (const f of ["src/components/premium/WatchPrice.tsx", "src/components/premium/SignIn.tsx", "src/components/plans/MemberPlans.tsx", "src/components/plans/PlanPage.tsx", "src/components/plans/plan-adapter.ts", "src/lib/plan-config.ts", "src/components/premium/WatchesView.tsx", "src/app/premium/page.tsx", "src/app/privacy/page.tsx"]) {
     const s = fs.readFileSync(f, "utf8").replace(/^\s*\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, "");
     assert.doesNotMatch(s, /RiftCompare|DexCompare|MTG Compare|TCG Prices|card sites/, f);
   }

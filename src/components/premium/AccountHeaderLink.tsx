@@ -1,7 +1,6 @@
 "use client";
 
 import { usePremium } from "./usePremium";
-import { trackPremium } from "@/lib/premium-member";
 
 // The header's account entry (owner, 2026-11-19: "a login or sign up button, very visible for new … or non-logged in users": signed
 // out, it is a filled button in the site's own colour with "Sign in" from 340px wide) (2026-11-18; owner 2026-11-19: "the login/signup button should be visible for all sites", phones too):
@@ -21,27 +20,6 @@ export function AccountHeaderLink({ className = "" }: { className?: string }) {
       <svg aria-hidden viewBox="0 0 20 20" className="h-4 w-4 fill-none stroke-current" strokeWidth="1.7"><circle cx="10" cy="7" r="3.2" /><path d="M3.8 17c.8-3.1 3.2-4.8 6.2-4.8s5.4 1.7 6.2 4.8" strokeLinecap="round" /></svg>
       {signedIn ? <span className="hidden xl:inline">Account</span> : <span className="hidden whitespace-nowrap min-[340px]:inline">Sign in</span>}
       {v.status === "member" && <span aria-hidden className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-amber-400 ring-2 ring-card" />}
-    </a>
-  );
-}
-
-/** "Premium" in the header for everyone who is not a member yet (owner, 2026-11-19: "premium should also be visible"; 2026-12-15: "make
- * the premium button more visible … like Rift Compare and Dex Compare"): the gold pill at EVERY width. Where the row is tight (`word`
- * hides the label) it is the gold star alone, still a 36px target with its own name. Plain link, no pop-up. */
-export function PremiumHeaderLink({ className = "", word = "" }: { className?: string; word?: string }) {
-  const v = usePremium();
-  if (v.status === "member") return null;
-  return (
-    <a
-      href="/premium"
-      aria-label="Premium"
-      title="See Premium"
-      data-premium-link
-      onClick={() => trackPremium("header_premium_click", {})}
-      className={`inline-flex h-9 min-w-9 shrink-0 items-center justify-center gap-1 rounded-full bg-gradient-to-r from-[#fcd34d] to-[#f59e0b] px-2.5 text-sm font-bold text-[#3b2400] shadow-sm transition-opacity hover:opacity-90 sm:px-3.5 ${className}`}
-    >
-      <span aria-hidden>★</span>
-      <span className={word}>Premium</span>
     </a>
   );
 }
