@@ -2827,3 +2827,7 @@ nothing fades in or hides, no script, and all of it is off for reduced motion.
   day its lowest price last moved, a brand its newest product's, guides and "smells like" pages none.
 - **The 107 note pages are out of Google** (a googlebot tag; every other engine may keep them): lists of the same bottles that had brought no
   visitor in 90 days. Products, brands and "smells like" pages stay.
+
+## The sign-in page: a Google button that is there from the start (2026-12-25)
+
+Owner: "continue with Google always takes a couple milliseconds longer to load … it needs to be the same size". Google's script draws its button inside an iframe, late and at most 400px wide. So our own "Continue with Google" link, the same size as Discord's, is in the page from the start and works by itself (the redirect sign-in); once Google's in-page button has loaded it is laid over the link at the same size (`GoogleLayer.tsx`), and nothing moves. `tests/signin-page.test.ts`.
