@@ -10,6 +10,7 @@ import { isActive, type NavGroup } from "@/lib/nav";
 import { ACTIVE_REGIONS } from "@/lib/regions";
 import { setRegion, useRegion } from "./RegionPicker";
 import { Flag } from "./Flag";
+import { PremiumMenuList } from "./plans/PremiumMenu";
 import { MenuAccount } from "./premium/MenuAccount";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -77,6 +78,7 @@ export function MobileMenu({ groups }: { groups: NavGroup[] }) {
               </div>
               <div className="mb-3 -mt-1">
                 <MenuAccount onNavigate={() => setOpen(false)} />
+                <PremiumMenuList onNavigate={() => setOpen(false)} />
               </div>
               <Link
                 href="/"
