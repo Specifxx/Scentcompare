@@ -1,10 +1,12 @@
 import { codeStoreIndexable, codeStorePages } from "./codes-page";
 import { CATEGORIES, SITE } from "@/site";
-import { getBrands, getMeta, getProducts, notePages, smellsLikePages } from "@/lib/data";
+import { getBrands, getHistory, getMeta, getProducts, smellsLikePages } from "@/lib/data";
 import { sitemapProducts } from "@/lib/index-tiers";
 import { GUIDES } from "@/lib/guides";
 import { LIVE_POSTS } from "@/content/blog";
 import { withoutOffSeasonSales } from "@/lib/sale-seasons";
+import { offeredToGoogle } from "@/lib/sitemap-rules";
+import { dayToDate } from "@/lib/history";
 
 // A lean core (SEO audit 2026-11-07, src/lib/index-tiers.ts sitemapProducts): hubs, guides, the
 // SITEMAP_PRODUCTS most widely stocked products and the brands that carry one of them. Every other
@@ -27,10 +29,19 @@ const updated = () => getMeta()?.updatedAt ?? new Date().toISOString();
 // Pages whose words do not change with the day's prices carry no lastmod: dating them "today" on every release is the
 // re-dating to look fresh that Google's guidance calls search-engine-first (search-engine-first audit, 2026-11-19).
 const PROSE_PAGES = new Set(["/about", "/disclosure", "/how-we-pick-stores", "/list-your-store", "/creators", "/widgets", "/contact", "/terms", "/privacy"]);
+// A product is dated the day its lowest price last moved, a brand by its newest product; guides, posts, note and "smells like" pages
+// carry no date (2026-12-25: every address said "today", which teaches Google to ignore the date).
 const u = (p: string, priority: number): SitemapUrl => ({ url: `${SITE.url}${p}`, ...(PROSE_PAGES.has(p) ? {} : { lastModified: updated() }), priority });
+const dated = (p: string, priority: number, day?: string): SitemapUrl => ({ url: `${SITE.url}${p}`, ...(day ? { lastModified: day } : {}), priority });
+function lastMoved(eans: string[]): string | undefined {
+  const history = getHistory();
+  const days = eans.flatMap((e) => Object.values(history[e] ?? {}).map((s) => s?.at(-1)?.[0] ?? 0));
+  const last = Math.max(0, ...days);
+  return last ? dayToDate(last) : undefined;
+}
 
 const coreProducts = () => sitemapProducts(getProducts());
-const productUrls = () => coreProducts().map((f) => u(`/product/${f.slug}`, 0.7));
+const productUrls = () => coreProducts().map((f) => dated(`/product/${f.slug}`, 0.7, lastMoved([f.ean])));
 
 export function sitemapParts(): string[] {
   const n = Math.ceil(productUrls().length / PRODUCTS_PER_FILE); // none before the first import
@@ -62,6 +73,7 @@ export function sitemapIndexXml(): string {
 }
 
 function pageUrls(): SitemapUrl[] {
+  const today = new Date().toISOString().slice(0, 10);
   return [
     u("/", 1),
     ...CATEGORIES.map((c) => u(`/${c.key}`, 0.9)),
@@ -70,21 +82,21 @@ function pageUrls(): SitemapUrl[] {
     u("/deals", 0.8),
     u("/black-friday", 0.8),
     u("/cyber-monday", 0.8),
-    ...withoutOffSeasonSales(["/boxing-day", "/january-sales"], new Date().toISOString().slice(0, 10)).map((p) => u(p, 0.7)),
+    ...withoutOffSeasonSales(["/boxing-day", "/january-sales"], today).map((p) => u(p, 0.7)),
     u("/basket", 0.5),
     u("/new", 0.7),
     u("/brands", 0.8),
-    ...((core) => getBrands().filter((b) => b.products.some((f) => core.has(f.slug))))(new Set(coreProducts().map((f) => f.slug))).map((b) => u(`/brands/${b.slug}`, 0.8)),
+    ...((core) => getBrands().filter((b) => b.products.some((f) => core.has(f.slug))))(new Set(coreProducts().map((f) => f.slug))).map((b) => dated(`/brands/${b.slug}`, 0.8, lastMoved(b.products.map((f) => f.ean)))),
     u("/notes", 0.7),
-    ...notePages().map((x) => u(`/notes/${x.note.key}`, 0.7)),
+    // The note pages are not offered: 107 lists of the same bottles, and Google had sent none of them a visitor in 90 days (2026-12-25).
     // "Smells like, costs less" (lib/smells-like.ts): only references with 3+ alternatives have a page. The lean core
     // lists the SITEMAP_SMELLS_LIKE best-known; the rest stay indexable and linked from /smells-like and product pages.
     u("/smells-like", 0.7),
-    ...smellsLikePages().slice(0, SITEMAP_SMELLS_LIKE).map((x) => u(`/smells-like/${x.ref.slug}`, 0.7)),
+    ...smellsLikePages().slice(0, SITEMAP_SMELLS_LIKE).map((x) => dated(`/smells-like/${x.ref.slug}`, 0.7)),
     u("/guides", 0.7),
-    ...GUIDES.map((g) => u(`/guides/${g.slug}`, 0.8)),
+    ...GUIDES.map((g) => dated(`/guides/${g.slug}`, 0.8)),
     u("/blog", 0.6),
-    ...LIVE_POSTS.map((p) => u(`/blog/${p.slug}`, 0.7)),
+    ...LIVE_POSTS.map((p) => dated(`/blog/${p.slug}`, 0.7)),
     u("/stores", 0.6),
     u("/codes", 0.7),
     ...codeStorePages().filter(codeStoreIndexable).map((p) => u(`/codes/${p.s.slug}`, 0.7)),
@@ -96,5 +108,5 @@ function pageUrls(): SitemapUrl[] {
     u("/contact", 0.2),
     u("/how-we-pick-stores", 0.3),
     u("/list-your-store", 0.3),
-  ];
+  ].filter((x) => offeredToGoogle(new URL(x.url).pathname, today));
 }
