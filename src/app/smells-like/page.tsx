@@ -7,6 +7,8 @@ import { rankProducts } from "@/lib/home-demand";
 import { AnswerLine } from "@/components/AnswerLine";
 import { PageHead } from "@/components/Section";
 import { Crumbs } from "@/lib/seo";
+import { fanOf } from "@/lib/list-fan";
+import { ListCard } from "@/components/list/ListCard";
 
 export const metadata: Metadata = {
   title: "Smells like, costs less: real perfumes with the same notes for less",
@@ -30,7 +32,7 @@ export default function SmellsLikeIndex() {
     <div className="mx-auto max-w-6xl px-4">
       <Crumbs items={[{ name: "Smells like", path: "/smells-like" }]} />
       <PageHead
-        eyebrow="Smells like, costs less"
+        fan={fanOf(pages.map((x) => x.ref.rep))}
         title="Love a perfume? Find the same notes for less"
         sub={
           <p>
@@ -46,17 +48,13 @@ export default function SmellsLikeIndex() {
       {CATEGORIES.filter((c) => pages.some((x) => x.ref.rep.cat === c.key)).map((c) => (
         <section key={c.key} className="mb-8">
           <h2 className="h-display mb-3 text-xl">{c.name}</h2>
-          <ul className="flex flex-wrap gap-2">
+          <div className="line-up">
             {pages
               .filter((x) => x.ref.rep.cat === c.key)
               .map((x) => (
-                <li key={x.ref.slug}>
-                  <Link prefetch={false} href={`/smells-like/${x.ref.slug}`} className="chip border border-line bg-card py-1.5 text-sm text-ink hover:border-soft">
-                    {x.ref.name} <span className="text-soft">{x.alts.length}</span>
-                  </Link>
-                </li>
+                <ListCard key={x.ref.slug} href={`/smells-like/${x.ref.slug}`} name={x.ref.name} sub={`${x.alts.length} cheaper match${x.alts.length === 1 ? "" : "es"}`} products={[x.ref.rep]} />
               ))}
-          </ul>
+          </div>
         </section>
       ))}
     </div>

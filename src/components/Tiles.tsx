@@ -8,18 +8,18 @@ import { REGION_BY_CODE, type RegionCode } from "@/site";
 import { money } from "@/lib/format";
 import { Stars } from "./reviews/Stars";
 
-/** [slug, name, brand, img, rating×10, ratings, per region [minor price | -1 sold out | -2 not sold, stores, save %]] */
-export type TileRow = [string, string, string, string, number, number, [number, number, number][]];
+/** [slug, name, brand, img, rating×10, ratings, per region [minor price | -1 sold out | -2 not sold, stores, save %], section] */
+export type TileRow = [string, string, string, string, number, number, [number, number, number][], string];
 
 export function Tiles({ rows, codes, one }: { rows: TileRow[]; codes: RegionCode[]; one: boolean }) {
   // `one`: a list already split by region shows its prices without the region switch.
   const cls = (code: RegionCode, extra = "") => (one ? extra || undefined : `rp rp-${code}${extra ? ` ${extra}` : ""}`);
   return (
     <>
-      {rows.map(([slug, name, brand, img, stars, n, prices]) => {
+      {rows.map(([slug, name, brand, img, stars, n, prices, cat]) => {
         const short = brand && name.startsWith(brand) ? name.slice(brand.length).trim() : name;
         return (
-          <Link key={slug} prefetch={false} href={`/product/${slug}`} data-qv="" className="card tile-hover pt">
+          <Link key={slug} prefetch={false} href={`/product/${slug}`} data-qv="" data-k={cat} className="pt">
             <div className="pt-i">
               {img ? (
                 <img src={img} alt={name} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="pt-im" />
@@ -37,7 +37,7 @@ export function Tiles({ rows, codes, one }: { rows: TileRow[]; codes: RegionCode
               )}
             </div>
             <div className="pt-b">
-              {brand && <p className="eyebrow truncate">{brand}</p>}
+              {brand && <p className="pt-h">{brand}</p>}
               <h3 className="pt-n">{short}</h3>
               {n > 0 && (
                 <p className="pt-st">

@@ -6,10 +6,11 @@ import { wantedLine } from "@/lib/answer-lines";
 import { AnswerLine } from "./AnswerLine";
 import { TileGrid } from "./ProductTile";
 import { PageHead, Pager } from "./Section";
-import { CatIcon } from "./Art";
+import { CatPills, LinkRow } from "./list/CatPills";
 import { Browse } from "./Browse";
 import { InlineAds } from "./InlineAds";
 import { Crumbs } from "@/lib/seo";
+import { fanOf } from "@/lib/list-fan";
 import { HUB_PER_PAGE } from "@/lib/sitemap";
 
 export const PER_PAGE = HUB_PER_PAGE;
@@ -46,8 +47,7 @@ export function CatHub({ cat, page }: { cat: CatKey; page: number }) {
     <div className="mx-auto max-w-6xl px-4">
       <Crumbs items={[{ name: c.plural.replace(/^./, (x) => x.toUpperCase()), path: href(1) }]} />
       <PageHead
-        eyebrow="Shop by step"
-        art={<CatIcon cat={cat} size={150} />}
+        fan={fanOf(all.slice(0, 24))}
         title={`${c.plural.replace(/^./, (x) => x.toUpperCase())} prices${page > 1 ? `, page ${page}` : ""}`}
         sub={
           <p>
@@ -67,26 +67,16 @@ export function CatHub({ cat, page }: { cat: CatKey; page: number }) {
           </p>
         }
       />
+      <CatPills on={cat} />
       {brands.length > 1 && (
-        <nav aria-label={`${c.name} by brand`} className="mb-5">
-          <p className="eyebrow mb-2">Shop {c.name.toLowerCase()} by brand</p>
-          <ul className="flex flex-wrap gap-2">
-            {brands.map(([slug, name, n]) => (
-              <li key={slug}>
-                <Link prefetch={false} href={`/brands/${slug}`} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3 py-1 text-sm hover:border-soft">
-                  {name} <span className="text-xs text-soft">{n}</span>
-                </Link>
-              </li>
-            ))}
-            <li>
-              <Link prefetch={false} href="/brands" className="inline-flex items-center rounded-full px-3 py-1 text-sm font-semibold text-accent-deep">
-                All brands →
-              </Link>
-            </li>
-          </ul>
-        </nav>
+        <LinkRow
+          title={`${c.name} by brand`}
+          label="By brand"
+          items={brands.map(([slug, name, n]) => ({ href: `/brands/${slug}`, name, n }))}
+          all={{ href: "/brands", label: "All brands" }}
+        />
       )}
-      <Browse cat={cat}>
+      <Browse cat={cat} total={all.length}>
         {list.length ? <TileGrid products={list} /> : <p className="card p-6 text-center text-soft">Nothing in stock anywhere yet.</p>}
         <Pager pages={pages} page={page} href={href} />
       </Browse>

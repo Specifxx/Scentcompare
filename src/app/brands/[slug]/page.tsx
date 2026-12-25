@@ -13,6 +13,7 @@ import { InlineAds } from "@/components/InlineAds";
 import { Browse } from "@/components/Browse";
 import { JsonLd, breadcrumbLd } from "@/lib/seo";
 import { brandSentences } from "@/lib/brand-facts";
+import { fanOf } from "@/lib/list-fan";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -53,7 +54,7 @@ export default function BrandPage({ params }: { params: { slug: string } }) {
         <span className="text-ink">{b.name}</span>
       </nav>
       <PageHead
-        eyebrow="Brand"
+        fan={fanOf(list)}
         title={`${b.name} prices`}
         sub={
           <>
@@ -63,7 +64,7 @@ export default function BrandPage({ params }: { params: { slug: string } }) {
           </>
         }
       />
-      <Browse brand={b.slug}>
+      <Browse brand={b.slug} total={list.length}>
       {cats.map((c) => {
         const inCat = list.filter((f) => f.cat === c.key);
         return (

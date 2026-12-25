@@ -94,10 +94,12 @@ test("BUG-03: the search input is 16px, so a phone never zooms in and clips the 
   assert.doesNotMatch(box, /: "text-sm"/);
 });
 
-test("BUG-04: the filters sit behind a Filters button on phones", () => {
+test("BUG-04: the filters sit behind a Filters button", () => {
   const browse = readFileSync(new URL("../src/components/Browse.tsx", import.meta.url), "utf8");
   assert.match(browse, /Filters\{activeFilters/);
-  assert.match(browse, /hidden sm:contents/);
+  // The brand, size and rating choices are in a sheet that the button opens, never on the first screen.
+  assert.match(browse, /<dialog ref=\{sheet\} className="deck-sheet" aria-label="Filters"/);
+  assert.match(browse, /sheet\.current\?\.showModal\(\)/);
 });
 
 test("BUG-05/08: the table wires totals and last-checked times into every row", () => {
