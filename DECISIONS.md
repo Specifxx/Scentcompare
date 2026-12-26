@@ -2904,3 +2904,15 @@ Owner: "the premium button on mobile is still a bit glitchy". Tapped on every si
 1.7 oz". `tidyName` now drops the house's old name (`OLD_HOUSE_NAMES`), the unaccented spelling, a "by <house>" in the middle and
 "- <house>" before a bracket. Names that belong to the perfume stay (Mon Guerlain, My Burberry, Irresistible Givenchy), and a house is only
 ever cut as a whole word. Names change with the next import; slugs never do (`data/state/slugs.json`). Real titles in `tests/title.test.ts`.
+
+## 2026-12-26 · The phone header is one row, and Premium is one steady button
+
+Owner: "Premium is still super glitchy on mobile phones and also I don't want two rows for the header. Fix pls".
+
+- One row on a phone: the search is a button that lays its box over the row (`PhoneSearch`, also what the bottom bar's Search opens),
+  the section strip shows on tablets only (the menu and the home page have the same links), and the hero shows its search.
+- What glitched: the button was a `<button>` until the account answered, then a wider link in its place, so it moved under the finger
+  and a tap in between was lost; and its panel was fixed inside a blurred header, which is the box such a child is placed in.
+- `PremiumMenu` is now ONE link for everyone, the same width before and after the account answers (this browser remembers the last
+  plan). For a visitor a tap opens the list; a member goes to the dashboard. A tap before the scripts arrive still leads there. The
+  list hangs from `<body>` and on a phone is a sheet under the header with its own scroll. `tests/premium-menu-phone.test.ts`.

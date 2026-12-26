@@ -1,4 +1,5 @@
 "use client";
+// Tablets only since 2026-12-26 (owner: "I don't want two rows for the header"): a phone has the same links in its menu and on the home page.
 // The quick-jump row below the header, below lg (where the side panel is not drawn): the shop's sections, its second way in
 // (lib/nav.ts quickLinks) and Brands, one thumb-swipe from the top of every page, so nobody opens the menu just to reach the
 // section they came for (Bill, 2026-11-09). Plain links in the server's HTML; the current section is marked in the browser.
@@ -9,7 +10,7 @@ import { isActive, type NavItem } from "@/lib/nav";
 export function CategoryStrip({ links }: { links: NavItem[] }) {
   const pathname = usePathname() || "/";
   return (
-    <nav aria-label="Sections" className="border-b border-line bg-card/70 lg:hidden">
+    <nav aria-label="Sections" className="border-b border-line bg-card/70 max-md:hidden lg:hidden">
       <ul className="flex gap-1.5 overflow-x-auto whitespace-nowrap px-4 py-2 [scrollbar-width:none]">
         {links.map((l) => {
           const on = isActive(pathname, l.href);

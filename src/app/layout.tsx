@@ -97,7 +97,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <Header groups={groups} menus={headerMenus(groups, menuFacts())} />
-        {/* Below lg: the sections one swipe away (the side panel carries them from lg). */}
+        {/* Tablets: the sections one swipe away (the side panel carries them from lg). */}
         <CategoryStrip links={quickLinks(groups)} />
         <HolidayStrip />
         <div className="flex">
