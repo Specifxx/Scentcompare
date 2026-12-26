@@ -1,0 +1,103 @@
+{
+ "v": 1,
+ "site": "scentcompare.app",
+ "at": "2026-12-26T10:40:20.035Z",
+ "overall": "warn",
+ "checks": [
+  {
+   "name": "Live site",
+   "status": "ok",
+   "detail": "HTTP 200"
+  },
+  {
+   "name": "Search index",
+   "status": "ok",
+   "detail": "710 products live"
+  },
+  {
+   "name": "Old URLs redirect",
+   "status": "ok",
+   "detail": "7 of 7 old URLs redirect, none is a 404"
+  },
+  {
+   "name": "Daily price import",
+   "status": "ok",
+   "detail": "18.4h old"
+  },
+  {
+   "name": "Store imports",
+   "status": "warn",
+   "detail": "rafaelos: https://rafaelos.com/products.json?limit=250&page=1&country=US: HTTP 401 ; vanitystock: https://shop.vanitystock.com/products.json?limit=250&page=1&country=DE: HTTP 403 <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/ht; perfumebox: https://perfumebox.com/products.json?limit=250&page=1&country=US: HTTP 403 <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; ch; perfumem: https://perfumem.com/products.json?limit=250&page=1&country=US: HTTP 402 {\"errors\":\"Unavailable Shop\"}; fragrancecomeu: https://eu.fragrance.com/products.json?limit=250&page=1&country=DE: HTTP 401 "
+  },
+  {
+   "name": "Catalogue",
+   "status": "ok",
+   "detail": "710 products"
+  },
+  {
+   "name": "Data size",
+   "status": "ok",
+   "detail": "1.8 MB"
+  },
+  {
+   "name": "Smells like notes",
+   "status": "ok",
+   "detail": "676 products (95%) have notes"
+  },
+  {
+   "name": "Ratings and reviews",
+   "status": "ok",
+   "detail": "0 products rated"
+  },
+  {
+   "name": "Delivery quotes",
+   "status": "ok",
+   "detail": "187 of 216 stores quoted"
+  },
+  {
+   "name": "Discount codes",
+   "status": "ok",
+   "detail": "38 live codes and deals, 18.0h old"
+  },
+  {
+   "name": "Hype lists",
+   "status": "ok",
+   "detail": "89 stores' best-seller lists in use, 23 live seeds"
+  },
+  {
+   "name": "Store deals",
+   "status": "ok",
+   "detail": "123 of 216 stores checked; 1 run multi-buys or gifts on 2 products"
+  },
+  {
+   "name": "Page readers",
+   "status": "warn",
+   "detail": "druni: not read since 2026-12-21; maisondesfragrances: not read since 2026-11-10"
+  },
+  {
+   "name": "InRewards links",
+   "status": "ok",
+   "detail": "8363 links, 11 made last run, 0 waiting"
+  },
+  {
+   "name": "Partner feeds",
+   "status": "ok",
+   "detail": "stylevana 0/44415, beautystore 112/5777 prices kept"
+  },
+  {
+   "name": "Premium tool files",
+   "status": "ok",
+   "detail": "450 US rows, 2026-12-25."
+  },
+  {
+   "name": "Amazon ASINs",
+   "status": "ok",
+   "detail": "US 483 ASINs (0 waiting); UK 474 ASINs (0 waiting); CA 446 ASINs (0 waiting); EU waiting for Amazon API access; AU 489 ASINs (0 waiting)"
+  },
+  {
+   "name": "eBay listings",
+   "status": "ok",
+   "detail": "2808/4800 calls on 2026-12-25"
+  }
+ ]
+}
