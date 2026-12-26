@@ -86,6 +86,16 @@ test("names: store noise out, house first, once", () => {
   assert.equal(tidyName("Dior - Sauvage Eau de Parfum 100ml", "Dior"), "Dior Sauvage Eau de Parfum 100ml");
   assert.equal(tidyName("Sauvage Eau de Parfum 100ml by Dior", "Dior"), "Dior Sauvage Eau de Parfum 100ml");
   assert.equal(tidyName("VERSACE EROS EAU DE TOILETTE 100ML", "Versace"), "Versace Eros Eau de Toilette 100ml");
+  // The house twice (26 Dec 2026): real store titles.
+  assert.equal(tidyName("Paco Rabanne 1 Million Eau de Toilette 200ml", "Rabanne"), "Rabanne 1 Million Eau de Toilette 200ml");
+  assert.equal(tidyName("Estee Lauder Beautiful Eau de Parfum 75ml", "Estée Lauder"), "Estée Lauder Beautiful Eau de Parfum 75ml");
+  assert.equal(tidyName("Hermes Terre d'Hermes Eau de Toilette Spray 100ml", "Hermès"), "Hermès Terre d'Hermes Eau de Toilette Spray 100ml");
+  assert.equal(tidyName("Happy by Clinique, 1.7 oz Perfume Spray for Women 50ml", "Clinique"), "Clinique Happy, 1.7 oz Perfume Spray for Women 50ml");
+  assert.equal(tidyName("Hugo by Hugo Boss, 2.4 oz Deodorant Stick for Men 75ml", "Hugo Boss"), "Hugo Boss Hugo, 2.4 oz Deodorant Stick for Men 75ml");
+  assert.equal(tidyName("Halfeti Eau de Parfum - Penhaligon's (100 ml)", "Penhaligon's"), "Penhaligon's Halfeti Eau de Parfum (100 ml)");
+  // The house's name inside a perfume's own name stays.
+  for (const [n, b] of [["Mon Guerlain Eau de Parfum (100ml)", "Guerlain"], ["My Burberry Eau de Parfum 90ml", "Burberry"], ["Irresistible Givenchy Eau De Parfum Spray 50ml", "Givenchy"], ["Hugo Man Eau de Toilette 125ml", "Hugo Boss"], ["L'Eau d'Issey pour Homme 75ml", "Issey Miyake"]]) assert.equal(tidyName(n, b), `${b} ${n}`);
+  assert.equal(tidyName("Coachella Nights EDP 50ml", "Coach"), "Coach Coachella Nights EDP 50ml");
   assert.equal(pickName(["Dior Sauvage EDP", "Dior Sauvage Eau de Parfum 100ml", "Dior Sauvage Eau de Parfum 100ml"]), "Dior Sauvage Eau de Parfum 100ml");
 });
 
