@@ -1,3 +1,4 @@
+import { KEEP_PAGE_SCRIPT } from "@/lib/keep-page";
 import { CHRISTMAS_FESTIVE_LAYER, SEASON_BOOT_SCRIPT } from "@/lib/season";
 import localFont from "next/font/local";
 import { MOTION_BOOT, MOTION_SCRIPT } from "@/lib/motion";
@@ -74,6 +75,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html data-festive={CHRISTMAS_FESTIVE_LAYER ? "" : undefined} className={`${inter.variable} ${fraunces.variable}`} lang="en" data-theme="night" suppressHydrationWarning>
       <head>
+        {/* A script file that fails to load never blanks the page (lib/keep-page.ts): first, so it hears every failure. */}
+        <script dangerouslySetInnerHTML={{ __html: KEEP_PAGE_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: BOOT }} />
         {/* The holiday look (1 November to Boxing Day): data-season on <html> from the visitor's own date. lib/season.ts. */}
         <script dangerouslySetInnerHTML={{ __html: SEASON_BOOT_SCRIPT }} />
