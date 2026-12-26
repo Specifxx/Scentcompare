@@ -2867,3 +2867,10 @@ that we got the homepage right."
 - **Guides.** The product photos stand as white cards on a soft gradient, under the title.
 - **Unchanged:** addresses, titles, headings, structured data, price tables, paid rows and their order, ads.
 - Styles are one block, `stage:start ... stage:end`, near the end of `globals.css`.
+
+## 2026-12-26: Pasteur Pharmacy (United States) added
+
+The owner of pasteurpharmacy.com asked to be listed. A New York pharmacy on Shopify, US dollars, with its company name, street address and phone on
+its terms pages and products online since August 2025. `robots.txt` allows its product feed. Most SKUs are the barcode on the box; the few that are
+its own numbers fail the check digit and are left out. It sells far more than fragrance, so it is `mixed`: only fragrance products get a barcode lookup.
+Undo: delete its line in `src/content/stores.ts`.
