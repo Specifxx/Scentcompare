@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-25T16:39:03.634Z",
+ "updatedAt": "2026-12-26T16:06:01.330Z",
  "stores": {
   "hottperfume": {
    "live": [
@@ -201,17 +201,6 @@
      "seen": "2026-11-26"
     },
     {
-     "id": "aw-3329141",
-     "code": "52CYBER",
-     "title": "$5 off Orders $50 and Up",
-     "start": "2021-11-13T05:00:00.000Z",
-     "end": "2026-12-31T05:00:00.000Z",
-     "regions": [
-      "US"
-     ],
-     "seen": "2026-11-26"
-    },
-    {
      "id": "aw-3329097",
      "code": "S7",
      "title": "$7 Off Orders $60 and Up",
@@ -261,7 +250,20 @@
      "seen": "2026-11-26"
     }
    ],
-   "ended": []
+   "ended": [
+    {
+     "id": "aw-3329141",
+     "code": "52CYBER",
+     "title": "$5 off Orders $50 and Up",
+     "start": "2021-11-13T05:00:00.000Z",
+     "end": "2026-12-31T05:00:00.000Z",
+     "regions": [
+      "US"
+     ],
+     "seen": "2026-11-26",
+     "ended": "2026-12-26"
+    }
+   ]
   },
   "fragrance-click": {
    "live": [
