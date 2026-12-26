@@ -21,7 +21,6 @@ import { topPhotos } from "@/lib/explore";
 import { POST_BY_SLUG } from "@/content/blog";
 import { GUIDES } from "@/lib/guides";
 import { JsonLd, faqLd, siteLd } from "@/lib/seo";
-import { SiteReviews } from "@/components/site-reviews/SiteReviews";
 import { homeShelves } from "@/lib/home-shelves";
 import { wantedLine } from "@/lib/answer-lines";
 import { popularNow } from "@/lib/ratings";
@@ -236,9 +235,6 @@ export default function Home() {
             ))}
           </ul>
         </section>
-
-        {/* The site's own star score and approved reviews (owner, 2026-11-03), loaded in the browser; nothing until there is a rating. */}
-        <SiteReviews className="mt-16" />
 
         <section className="mt-12 max-w-3xl md:mt-16">
           <h2 data-reveal className="h-display mb-4 text-2xl sm:text-3xl">Questions</h2>
