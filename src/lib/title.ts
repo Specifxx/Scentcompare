@@ -184,6 +184,14 @@ export function cleanName(title: string): string {
 
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
+/** The house's older or longer name, still on many boxes: "Paco Rabanne 1 Million" is Rabanne's (26 Dec 2026). */
+const OLD_HOUSE_NAMES: Record<string, string> = { Rabanne: "Paco Rabanne" };
+/** A house as a pattern: any punctuation between its words, and an accented letter with or without its accent ("Estee Lauder"). */
+const housePattern = (brand: string) =>
+  (brand.match(/[\p{L}\p{N}]+|[^\p{L}\p{N}]+/gu) ?? [])
+    .map((w) => (/[\p{L}\p{N}]/u.test(w) ? [...w].map((c) => { const plain = c.normalize("NFD").replace(/\p{M}/gu, ""); return plain === c ? c : `[${c}${plain}]`; }).join("") : "[^\\p{L}\\p{N}]*"))
+    .join("");
+
 /**
  * One name shape for every store: the house first, then the product, with the
  * store's own brand prefix removed ("Dior - Sauvage Eau de Parfum 100ml" and
@@ -192,9 +200,12 @@ const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 export function tidyName(title: string, brand: string): string {
   let t = cleanName(title);
   if (brand) {
-    const b = brand.replace(/[^a-z0-9]+/gi, "[^a-z0-9]*");
-    t = t.replace(new RegExp(`^\\s*${b}\\s*[-–:|]?\\s*`, "i"), "").replace(new RegExp(`\\s*(?:[-–|]|\\bby)\\s*${b}\\s*$`, "i"), "");
-    t = t.replace(new RegExp(`^\\[?${esc(brand)}\\]?\\s*`, "i"), "");
+    const old = OLD_HOUSE_NAMES[brand];
+    const b = `(?:${[...(old ? [old] : []), brand].map(housePattern).join("|")})`;
+    t = t.replace(new RegExp(`^\\s*${b}(?![\\p{L}\\p{N}])\\s*[-–:|]?\\s*`, "iu"), "").replace(new RegExp(`\\s*(?:[-–|]|\\bby)\\s*${b}\\s*$`, "iu"), "");
+    // "Happy by Clinique, 1.7 oz", "Halfeti Eau de Parfum - Penhaligon's (100 ml)": the house said again before the size.
+    t = t.replace(new RegExp(`\\s*\\bby\\s+${b}(?![\\p{L}\\p{N}])`, "iu"), "").replace(new RegExp(`\\s*[-–|]\\s*${b}(?=\\s*\\()`, "iu"), "");
+    t = t.replace(new RegExp(`^\\[?${esc(brand)}\\]?(?![\\p{L}\\p{N}])\\s*`, "iu"), "");
   }
   t = t.replace(/^[\s\-–:|,]+|[\s\-–:|,]+$/g, "").trim();
   return brand ? `${brand} ${t}`.trim() : t;

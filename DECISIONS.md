@@ -2897,3 +2897,10 @@ Owner: "the premium button on mobile is still a bit glitchy". Tapped on every si
 - **On a phone the menu is a sheet from the header to the foot of the screen.** Its own list scrolls, never the page under it, and "See Premium plans" stays in reach above any bottom bar.
 - **A star button opens the same menu;** it does not jump to the plan page. The button never sits on another control or disappears on a common phone size.
 - Check it by tapping and scrolling at 360, 393 and 430px, not from a photo. `tests/premium-menu-phone.test.ts` pins the parts a test can read.
+
+## 2026-12-26: A product's name says its house once
+
+49 of today's names said it twice: "Rabanne Paco Rabanne 1 Million", "Estée Lauder Estee Lauder Beautiful", "Clinique Happy by Clinique,
+1.7 oz". `tidyName` now drops the house's old name (`OLD_HOUSE_NAMES`), the unaccented spelling, a "by <house>" in the middle and
+"- <house>" before a bracket. Names that belong to the perfume stay (Mon Guerlain, My Burberry, Irresistible Givenchy), and a house is only
+ever cut as a whole word. Names change with the next import; slugs never do (`data/state/slugs.json`). Real titles in `tests/title.test.ts`.
