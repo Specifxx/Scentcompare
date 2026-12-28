@@ -66,10 +66,13 @@ test("the festive layer (owner, 2026-11-12): tasteful accents behind one switch,
   const css = readFileSync("src/app/globals.css", "utf8");
   const layer = css.slice(css.indexOf("/* The festive layer (owner, 2026-11-12"), css.indexOf("The beta forum")).replace(/\/\*[\s\S]*?\*\//g, "");
   assert.ok(layer.length > 200 && layer.startsWith("\n:root"));
-  // A 3px two-tone hairline, from the attribute alone, and the two colours as tokens on the pill, banner and strip.
-  assert.match(layer, /html\[data-festive\] body::before \{[^}]*height: 3px;[^}]*linear-gradient\(90deg, rgb\(var\(--xmas-red\)\) 0 50%, rgb\(var\(--xmas-green\)\) 50% 100%\)/);
-  assert.match(layer, /html\[data-festive\] \.sc-holiday-pill \{/);
-  assert.match(layer, /html\[data-festive\] \[data-holiday-strip\] \{/);
+  // layout.tsx writes data-festive into every page all year, so each rule must ask for the season too (2026-12-28: the red
+  // and green line stayed on after Christmas).
+  assert.doesNotMatch(css, /html\[data-festive\]/);
+  // A 3px two-tone hairline, and the two colours as tokens on the pill, banner and strip.
+  assert.match(layer, /html\[data-season="christmas"\]\[data-festive\] body::before \{[^}]*height: 3px;[^}]*linear-gradient\(90deg, rgb\(var\(--xmas-red\)\) 0 50%, rgb\(var\(--xmas-green\)\) 50% 100%\)/);
+  assert.match(layer, /html\[data-season="christmas"\]\[data-festive\] \.sc-holiday-pill \{/);
+  assert.match(layer, /html\[data-season="christmas"\]\[data-festive\] \[data-holiday-strip\] \{/);
   assert.match(layer, /\[data-theme="night"\] \{\s*--xmas-red/);
   // Still gone: motion, flakes, canvas, candy stripes, palette swaps.
   assert.doesNotMatch(layer, /@keyframes|animation|transition|snow|flake|canvas|candy|repeating-|url\(|--accent:|--bg:|--card:/i);

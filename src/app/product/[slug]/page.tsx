@@ -201,7 +201,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
 
         <div>
           {/* The brand and Share on one line, so the price card reaches the first phone screen. */}
-          <div className="flex min-h-9 items-center justify-between gap-3">
+          <div className="flex min-h-9 flex-wrap items-center justify-between gap-x-3 gap-y-2">
           {f.brand ?
             (hasBrandPage ? (
               <Link prefetch={false} href={`/brands/${f.b}`} className="eyebrow hover:text-ink">

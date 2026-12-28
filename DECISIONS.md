@@ -2979,3 +2979,10 @@ and then you have all the price history, and then you have the price row". Quick
 - A product with no stored listing shows one slim tagged "Search eBay" row and claims no price.
 - The static `/q/<slug>` file now also carries each region's tagged eBay search and its price history (the product page's own data). No
   eBay call, no Amazon in the block, no change to any page's server HTML. Same placement, `quickview_tile`.
+
+## The Christmas line is off (2026-12-28)
+
+Bill, 27 Dec: "the sites should now go back to default theme". A live check on 28 Dec still found the 3px red and green line at the
+top of every page: `layout.tsx` writes `data-festive` into the page all year, and the festive rules asked only for that. They now ask
+for `data-season="christmas"` as well, so the visitor's own calendar ends them. On phones the product page's Share button also covered
+the photo's corner; it now drops to its own line when the two do not fit.
