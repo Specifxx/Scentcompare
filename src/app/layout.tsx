@@ -21,7 +21,6 @@ import { Footer } from "@/components/Footer";
 import { IconSprite } from "@/components/IconSprite";
 import { QuickView } from "@/components/QuickView";
 import { RailDock } from "@/components/InlineAds";
-import { PhoneTopAd } from "@/components/PhoneTopAd";
 import { SideRails } from "@/components/SideRails";
 import { DealsPopup } from "@/components/DealsPopup";
 import { SiteTakeover } from "@/components/SiteTakeover";
@@ -34,6 +33,7 @@ import { niceDate } from "@/lib/format";
 import { BottomNav } from "@/components/BottomNav";
 import { BOTTOM_NAV } from "@/lib/bottom-nav";
 import { AdSeenTracker } from "@/components/AdSeenTracker";
+import { SuggestedForYou, TopAds } from "@/components/MoreAds";
 
 
 // Fonts (2026-11-18, "Speed up sites on mobile"): the latin files of the same variable fonts, bundled through next/font
@@ -102,8 +102,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <HolidayStrip />
         <div className="flex">
           <main id="main" className="min-w-0 flex-1 pb-6">
-            {/* Phones: one eBay row at the top, in the first screen (owner, 2026-12-10; components/PhoneTopAd.tsx). */}
-            <PhoneTopAd />
+            {/* The slim eBay row under the header and the "Suggested for you" panel (owner, 2026-12-28; components/MoreAds.tsx). */}
+            <TopAds />
             {children}
           </main>
         </div>
@@ -119,6 +119,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteTakeover />
         {/* Phones: the eBay tiles in the phone dock, after a scroll, never on a product page. */}
         <RailDock />
+        <SuggestedForYou />
         <Analytics />
         <AdSeenTracker />
         <ShareArrival />

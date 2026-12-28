@@ -83,7 +83,12 @@ products: never a match, a price order, the cheapest or the alert feed. `tests/h
 - Affiliate tags are added at build (`src/lib/affiliate.ts`): `sc-<region>-<placement>-<ean>` in EPN `customid`,
   Amazon `ascsubtag` and the retailers' `{sub}`; stores get `utm_source=scentcompare.app`. A row with an Amazon API price links Amazon's own
   vended URL exactly as returned, no ascsubtag added (`amazonPricedUrl`; 2026-11-29): only vended links count toward the API limit.
-- **No banner ads** (owner, 2026-10-30, inherited): no eBay strips, no AdSense, no nav ad boxes, no side rails (owner,
+- **Louder ads since 2026-12-28 (owner: "For our non-TCG websites, I think we need to go hard on the ads"):** `TopShelf` (one eBay row under the header, every
+  page, phone and computer) and `SuggestPanel` ("Suggested for you", a tab at the side that opens itself on pages 2, 5, 9 and 14, and on a computer's first
+  page after a screen of scrolling), wired in `src/components/MoreAds.tsx`, rules in `src/lib/suggest-panel.ts` (the same file on the six non-card sites:
+  change all six). The panel never opens itself on a phone's first page (Google marks that down), has no timer, backdrop or lock, gives way to buy buttons
+  and typing, is eBay only and never for Premium members. This wins over any older "no pop-ups" or "no strip at the top" line here. `tests/more-ads.test.ts`.
+- **Before that: no banner ads** (owner, 2026-10-30, inherited): no eBay strips, no AdSense, no nav ad boxes, no side rails (owner,
   2026-11-13: off, and replaced). **One exception, which the owner asked for explicitly on 2026-11-13: ONE native in-content
   block per page** (`InlineAds.tsx`, `lib/side-rails.ts`, static `/rails/<region>`; ported from KaeYoung): a full-column-width
   section in the site's own card, hairline and text tokens with a small "Ad" label, an eBay row first and an Amazon row second,
@@ -92,7 +97,7 @@ products: never a match, a price order, the cheapest or the alert feed. `tests/h
   floating, no side space, no pop-up. Browser only, height reserved in CSS (CLS 0); Amazon tiles are tagged links with NO
   price; every link rel sponsored under the tags `inline-ebay` / `inline-amazon`. On phones (below 768px) the eBay tiles also go
   to the phone dock (`AdDock.tsx`: after a scroll, never on a product page, ✕ for the visit; never Amazon, an overlay). Never
-  re-add rails or a second block. **Phones (owner, 2026-12-10: ads near the top, without scrolling):** below 768px ONE compact eBay-only row sits at the top of every page under the header (`PhoneTopAd.tsx`, `PHONE_TOP_ON`, tag `top-ebay`), never Amazon, never fixed. Otherwise paid links live
+  re-add rails or a second block. **Phones (owner, 2026-12-10: ads near the top, without scrolling):** replaced on 2026-12-28 by `TopShelf` (tag `top-ebay`, every screen), never Amazon, never fixed. Otherwise paid links live
   only in a product's price table, drawn exactly like a store row (2026-12-05: no coloured or larger pinned rows, only the Best price tag and a small Ad tag) and labelled. **Only eBay and Amazon sit at the top (owner, 2026-12-08: the partner rows flooded the top, up to seven rows before the first store price):** a partner with its own feed price ranks among the stores like a store whose delivery is unknown (by item price, after the stores with a known delivered total), never above the cheapest store, and the partners that are only a search link are ONE compact "Also search" line under the prices (`PriceRows.tsx`, `tests/mobile-fixes.test.ts`); every link keeps its tag and click event. KaeYoung and ScentCompare only; the other sites keep every paid row on top. The rows: eBay, Amazon
   (hard-coded tags: US `riftcompare-20`, AU `scentcompare-22`, UK `compareempi03-21`, CA `compareempire-20`, EU
   `compareempire-21`), and the retailers in `PARTNERS` (FragranceX, FragranceNet, Perfumania, Sephora, Notino, Scent
@@ -118,7 +123,7 @@ products: never a match, a price order, the cheapest or the alert feed. `tests/h
   Production): each country's own (a credential works only for its own account's tags; AU is the fallback). Amazon
   refuses a store until its account has 10 qualifying sales in 30 days; the ops check "Amazon ASINs" shows that.
   `tests/amazon-api.test.ts` pins it.
-- No pop-ups, no interstitials, no sign-up or accounts.
+- No pop-up but the "Suggested for you" panel (above), no interstitials.
 
 ## Design
 

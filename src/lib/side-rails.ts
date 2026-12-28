@@ -23,6 +23,8 @@ import type { Product } from "./types";
 export const MAX_TILES = 10;
 /** A row with fewer live tiles than this is not drawn. */
 export const MIN_TILES = 2;
+/** The eBay list feeds four places (the top shelf, the panel, the rows, the side cards), so it is longer than one row. */
+export const EBAY_POOL = 24;
 
 export interface RailTile {
   id: string;
@@ -60,14 +62,14 @@ export function railsFor(region: RegionCode): Rails {
     const pick = ebay[f.ean]?.[ebayRegion];
     if (!pick?.img || pick.p == null) continue;
     ebayTiles.push({ id: f.ean, name: f.name, img: pick.img, price: money(pick.p, ebayRegion), href: ebayAffiliateUrl(pick.u, subId(region, "inline-ebay", f.ean)) });
-    if (ebayTiles.length >= MAX_TILES) break;
+    if (ebayTiles.length >= EBAY_POOL) break;
   }
   // Too few live listings (a region the eBay pass has not reached yet, or no keyset yet): the rest of the rail is tagged
   // eBay searches for the region's most-stocked products, by exact name with the store's photo and no price, like Amazon's.
-  if (ebayTiles.length < MAX_TILES && ebayShopHost(region)) {
+  if (ebayTiles.length < EBAY_POOL && ebayShopHost(region)) {
     const have = new Set(ebayTiles.map((t) => t.id));
     for (const f of popular) {
-      if (ebayTiles.length >= MAX_TILES) break;
+      if (ebayTiles.length >= EBAY_POOL) break;
       if (have.has(f.ean) || !f.img) continue;
       const href = ebaySearchUrl(searchQuery(f), region, subId(region, "inline-ebay", f.ean));
       if (href) ebayTiles.push({ id: f.ean, name: f.name, img: f.img, price: null, href });
