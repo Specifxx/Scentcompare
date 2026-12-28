@@ -38,5 +38,5 @@ test("the quick view data carries the smells-like line and the panel draws it", 
   assert.match(r, /notesOf\(f\)/);
   assert.match(r, /smellsLikeText\(headlineNotes\(/);
   const q = readFileSync(new URL("../src/components/QuickView.tsx", import.meta.url), "utf8");
-  assert.match(q, /data\.smells/);
+  assert.match(q, /got\.smells/);
 });

@@ -119,6 +119,9 @@ products: never a match, a price order, the cheapest or the alert feed. `tests/h
   refuses a store until its account has 10 qualifying sales in 30 days; the ops check "Amazon ASINs" shows that.
   `tests/amazon-api.test.ts` pins it.
 - No pop-ups, no interstitials, no sign-up or accounts.
+- **The quick view's order (owner, 2026-12-28: the listings "should be at the very, very top"):** photo, name and cheapest price on the left;
+  on the right eBay (`EbayBlock`: the stored listing, else a slim tagged search), the small price history, then the price rows, then Share.
+  `tests/quickview-order.test.ts`.
 
 ## Design
 
