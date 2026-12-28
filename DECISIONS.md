@@ -2933,3 +2933,16 @@ The owner, 27 Dec: "boxing day is now over so the sites should now go back to de
 - **Look:** the Boxing Day and Boxing Week dressing ends on 26 Dec (it was set to run on to 31 Dec, then a January sales bar). The offer bar at the top is gone.
   The `/boxing-day` and January sales pages keep their addresses and plain text links: Reddit posts point at them.
 - **Ads:** unchanged here; the in-page fix of the same day was for the card sites' TCGplayer block.
+
+## 2026-12-28 · Premium, quieter (owner)
+
+"i feel like premium has too much now and looks way too flashy. I want it more subtle and the same vibe as mtgstocks". Newer than, and in
+place of, the gradients, medals and graphics of 25 Dec. The same change on every site.
+
+- **Header:** plain "Premium" text with a small arrow. The menu is one column of about ten names, a line, then "See Premium plans". The other
+  tools are one press away, on the plan page, the dashboard and along the top of every tool.
+- **Plan page:** a headline, two lines, the billing switch and four flat cards. Only Gold has a solid button. The full comparison is folded under
+  the cards, and the questions are down to four. The art, the photo fan, the ribbon, the medals and "What's inside" are gone.
+- **Home page:** one tool, two real rows and two faded ones, one button. No tabs.
+- **Dashboard:** a plain heading, and the tools as a list of names.
+- Plans, prices, what each plan includes, checkout, and every address are unchanged. `tests/premium-quiet.test.ts` keeps the look.
