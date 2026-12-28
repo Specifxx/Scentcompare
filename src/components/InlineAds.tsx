@@ -62,16 +62,19 @@ interface RowProps {
   more: string | null;
 }
 
+/** The top shelf already shows the first eBay tiles on this page: the row goes on from there when the list is long enough. */
+const ROW_MAX = 10;
 function ebayRow(r: Rails): RowProps | null {
-  return r.ebay.tiles.length >= MIN_TILES ? { brand: "ebay", heading: "On eBay", label: r.ebay.label, tiles: r.ebay.tiles, more: r.ebay.more } : null;
+  const from = r.ebay.tiles.length >= ROW_MAX + 8 ? 8 : 0;
+  return r.ebay.tiles.length >= MIN_TILES ? { brand: "ebay", heading: "On eBay", label: r.ebay.label, tiles: r.ebay.tiles.slice(from, from + ROW_MAX), more: r.ebay.more } : null;
 }
 function amazonRow(r: Rails): RowProps | null {
   return r.amazon && r.amazon.tiles.length >= MIN_TILES ? { brand: "amazon", heading: "On Amazon", label: r.amazon.label, tiles: r.amazon.tiles, more: null } : null;
 }
 
 /** The block. `page` says where it sits (home, product, list…) for the click report; one per page. */
-/** OFF since 2026-12-03 (owner: "remove any of the other ads that aren't getting clicks"): under the bar of 2 clicks per 100 viewers or A$20 a week outside a sale. DECISIONS.md, 2026-12-03. */
-export const INLINE_ADS_ON = (false) && ADS_ON; // traffic gate (owner, 19 Dec 2026)
+/** ON again since 2026-12-28 (owner: "For our non-TCG websites ... go much, much harder on all of the ads"); it was off from 3 to 28 Dec. */
+export const INLINE_ADS_ON = true && ADS_ON; // traffic gate (owner, 19 Dec 2026)
 
 export function InlineAds(props: { page: string; className?: string }) {
   if (!INLINE_ADS_ON) return null;

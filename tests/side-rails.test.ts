@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { DOCK_ARM, dockShows, type DockState } from "../src/components/AdDock";
 import { dockHref, DOCK_MIN_WIDTH } from "../src/components/InlineAds";
-import { MAX_TILES, railsFor } from "../src/lib/side-rails";
+import { EBAY_POOL, MAX_TILES, railsFor } from "../src/lib/side-rails";
 import { REGIONS } from "../src/site";
 
 const read = (p: string) => fs.readFileSync(p, "utf8");
@@ -12,7 +12,7 @@ const read = (p: string) => fs.readFileSync(p, "utf8");
 test("block: eBay tiles are live listings, tagged inline-ebay; Amazon tiles are tagged links with no price", () => {
   for (const r of REGIONS) {
     const rails = railsFor(r.code);
-    assert.ok(rails.ebay.tiles.length <= MAX_TILES);
+    assert.ok(rails.ebay.tiles.length <= EBAY_POOL);
     for (const t of rails.ebay.tiles) {
       assert.ok(t.img && (t.price || /\/sch\/i\.html\?_nkw=/.test(t.href)), `${r.code}: an eBay tile is a live listing with its delivered price, or an exact-name search`);
       assert.match(t.href, /campid=5339155912/);
@@ -93,17 +93,8 @@ test("the phone dock: phones only, never on the first screen, beside another uni
   assert.match(read("src/app/product/[slug]/page.tsx"), /<BuyBarReveal /, "never on a product page");
 });
 
-test("phones see one eBay row at the top, in the first screen (owner, 2026-12-10)", async () => {
-  const { PHONE_TOP_ON, PHONE_TOP_H, topHref } = await import("../src/components/PhoneTopAd");
-  assert.equal(PHONE_TOP_ON, false, "the top banner ad is gone for good (owner, 2026-12-21)");
-  assert.equal(PHONE_TOP_H, 116);
-  assert.equal(topHref("https://www.ebay.com/itm/1?customid=sc-us-inline-ebay-3348901&x=1"), "https://www.ebay.com/itm/1?customid=sc-us-top-ebay-3348901&x=1");
-  const s = read("src/components/PhoneTopAd.tsx").replace(/^\/\/.*$/gm, "");
-  assert.match(s, /md:hidden/, "phones only");
-  assert.match(s, /style=\{\{ height: PHONE_TOP_H \}\}/, "height reserved (CLS 0)");
-  assert.match(s, /rails\.ebay\.tiles/);
-  assert.doesNotMatch(s, /amazon|\bfixed\b|sticky/i, "eBay only, never floating");
-  assert.match(s, />\s*Ad\s*</);
+test("one eBay row at the top, in the first screen, on phones and computers (owner, 2026-12-28; it replaced PhoneTopAd)", () => {
   const layout = read("src/app/layout.tsx");
-  assert.ok(layout.indexOf("<PhoneTopAd />") > -1 && layout.indexOf("<PhoneTopAd />") < layout.indexOf("{children}"), "above the page");
+  assert.ok(layout.indexOf("<TopAds />") > -1 && layout.indexOf("<TopAds />") < layout.indexOf("{children}"), "above the page");
+  assert.match(read("src/components/MoreAds.tsx"), /retag\(t\.href, "inline-ebay", tag\)/, "its own tag in eBay's report");
 });
