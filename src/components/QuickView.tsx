@@ -10,6 +10,7 @@ import Link from "next/link";
 import { REGIONS, type RegionCode } from "@/site";
 import { PriceRows, type RowsData } from "./PriceRows";
 import { ProductImage } from "./ProductImage";
+import { PriceHistory } from "./Sparkline";
 import { ShareButton } from "./ShareButton";
 import { OutLink } from "./OutLink";
 import { money } from "@/lib/format";
@@ -35,6 +36,10 @@ interface Data {
   rows: Record<RegionCode, RowsData | null>;
   alternatives?: Partial<Record<RegionCode, { slug: string; name: string; cents: number }>>;
   tiles?: Partial<Record<RegionCode, EbayTile | null>>;
+  /** the tagged eBay search per region */
+  search?: Partial<Record<RegionCode, string | null>>;
+  /** the lowest orderable price per region, [day number, price], for the small chart */
+  history?: { today: number; series: Partial<Record<RegionCode, [number, number][]>> };
   /** the share message per region (lib/share-texts.ts) */
   share?: Partial<Record<string, string>>;
   /** "bergamot + jasmine + vanilla": the notes stores agree on (lib/notes.ts), when any list them */
@@ -139,45 +144,54 @@ export function QuickView() {
 
   if (!head) return null;
   const href = `/product/${head.slug}`;
+  const got = data && data !== "loading" ? data : null;
   const short = head.brand && head.name.startsWith(head.brand) ? head.name.slice(head.brand.length).trim() : head.name;
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label={head.name}>
       <button type="button" aria-label="Close" tabIndex={-1} className="qv-backdrop absolute inset-0 bg-ink/40 backdrop-blur-[2px]" onClick={close} />
-      <div className="qv-panel relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-3xl border border-line bg-card shadow-2xl sm:rounded-3xl">
-        {/* RiftCompare's open layout (copied 2026-12-06, owner): the big photo on the left, the name, the boxed eBay ad tile and the
-            price rows on the right. Phones keep the photo beside the title to leave room for prices. */}
-        <button ref={closeRef} type="button" onClick={close} aria-label="Close" className="absolute right-2 top-2 z-10 grid h-11 w-11 place-items-center rounded-full text-soft hover:bg-subtle hover:text-ink">
+      <div className="qv-panel relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-t-3xl border border-line bg-card shadow-2xl sm:rounded-3xl">
+        {/* The owner's sketch (2026-12-28): photo, name and cheapest price on the left; eBay, the price history, then the price rows on
+            the right. A phone stacks them in that order, with a small photo beside the name. */}
+        <button ref={closeRef} type="button" onClick={close} aria-label="Close" className="absolute right-2 top-2 z-10 grid h-11 w-11 place-items-center rounded-full bg-card/90 text-soft hover:bg-subtle hover:text-ink">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
             <path d="M6 6l12 12M18 6 6 18" />
           </svg>
         </button>
-        <div className="flex-1 overflow-y-auto p-4 sm:p-5 md:grid md:grid-cols-[13rem_1fr] md:gap-5">
-          <div className="float-left mr-3 md:float-none md:sticky md:top-0 md:mr-0 md:self-start">
-            <div className="mx-auto grid aspect-[3/4] w-[72px] place-items-center overflow-hidden rounded-2xl plate md:w-full">
+        <div className="min-h-0 flex-1 overflow-y-auto lg:grid lg:grid-cols-[280px_minmax(0,1fr)]">
+          <div className="flex items-start gap-4 border-b border-line p-4 pr-14 sm:p-5 sm:pr-14 lg:block lg:border-b-0 lg:border-r lg:pr-5">
+            <div className="grid aspect-[3/4] w-[72px] shrink-0 place-items-center overflow-hidden rounded-2xl plate lg:w-full">
               <ProductImage src={head.img} alt={head.name} label={head.brand || "fragrance"} eager className="h-full w-full object-contain p-2" />
             </div>
-          </div>
-          <div className="min-w-0">
-            <div className="flow-root min-h-[96px] pr-9">
+            <div className="min-w-0 flex-1 lg:mt-4">
               {head.brand && <p className="eyebrow truncate">{head.brand}</p>}
-              <h2 className="h-display mt-0.5 break-words text-lg leading-snug sm:text-xl">{short}</h2>
-              {data && data !== "loading" && data.size && <p className="mt-1 text-xs text-soft">{data.size}</p>}
-              {data && data !== "loading" && data.smells && (
+              <h2 className="h-display mt-0.5 break-words text-lg leading-snug lg:text-xl">{short}</h2>
+              {got
+                ? REGIONS.map((r) => (
+                    <div key={r.code} className={`rp rp-${r.code}`}>
+                      <CheapestLine rows={got.rows[r.code]} />
+                    </div>
+                  ))
+                : data === "loading" && <span className="qv-shimmer mt-1.5 block h-7 w-36 rounded" aria-hidden />}
+              {got?.size && <p className="mt-1 text-xs text-soft">{got.size}</p>}
+              {got?.smells && (
                 <p className="mt-1.5 text-[13px] leading-snug text-soft">
-                  <span className="font-medium text-ink">Smells like</span> {data.smells}
+                  <span className="font-medium text-ink">Smells like</span> {got.smells}
                 </p>
               )}
-              {data && data !== "loading" && <ShareButton title={short} path={`/product/${head.slug}`} texts={data.share} className="mt-2" />}
             </div>
-            {data && data !== "loading" && REGIONS.map((r) => {
-              const t = data.tiles?.[r.code];
-              return t ? (
-                <div key={r.code} className={`rp rp-${r.code} mt-4`} data-ad="">
-                  <EbayAdTile tile={t} region={r.code} ean={data.ean} />
-                </div>
-              ) : null;
-            })}
-            <h3 className="mb-3 mt-4 text-base font-semibold">Every store&apos;s price</h3>
+          </div>
+          <div className="min-w-0 p-4 sm:p-5">
+            {got && REGIONS.map((r) => (
+              <div key={r.code} className={`rp rp-${r.code}`}>
+                <EbayBlock tile={got.tiles?.[r.code]} search={got.search?.[r.code]} region={r.code} ean={got.ean} />
+                {(got.history?.series[r.code]?.length ?? 0) > 1 && (
+                  <div className="mb-5">
+                    <PriceHistory series={got.history!.series[r.code]} region={r.code} today={got.history!.today} compact />
+                  </div>
+                )}
+              </div>
+            ))}
+            {got && <h3 className="mb-3 text-base font-semibold">Every store&apos;s price</h3>}
             {data === "loading" ? (
               <Skeleton />
             ) : data ? (
@@ -202,8 +216,9 @@ export function QuickView() {
                 );
               })
             ) : (
-              <p className="rounded-xl border border-line p-4 text-sm text-soft">Prices did not load. The full page has every store&apos;s price.</p>
+              <p className="rounded-xl border border-line p-4 text-sm text-soft lg:mr-12">Prices did not load. The full page has every store&apos;s price.</p>
             )}
+            {got && <ShareButton title={short} path={`/product/${head.slug}`} texts={got.share} className="mt-4" />}
           </div>
         </div>
         <div className="border-t border-line p-4 sm:px-5">
@@ -216,33 +231,64 @@ export function QuickView() {
   );
 }
 
-/** The eBay ad tile: the listing's photo and delivered price in a box, labelled Ad (RiftCompare's open quick view). */
-function EbayAdTile({ tile, region, ean }: { tile: EbayTile; region: RegionCode; ean: string }) {
+/** The cheapest price beside the name: the row the table below marks as the cheapest, at the price that row leads with. */
+function CheapestLine({ rows }: { rows?: RowsData | null }) {
+  const best = rows && [...rows.pinned, ...rows.stores].find((r) => r.status !== "out" && (r.bestTag || r.highlight || r.plainBest));
+  const price = best && (best.total ?? best.price);
+  if (!price) return null;
   return (
-    <div>
-      <div className="mb-2 flex items-center gap-2">
-        <span className="text-sm font-extrabold tracking-tight" aria-label="eBay">
-          <span className="text-[#e53238]">e</span><span className="text-[#0064d2]">b</span><span className="text-[#f5af02]">a</span><span className="text-[#86b817]">y</span>
-        </span>
-        <span className="text-[11px] font-semibold uppercase tracking-wide text-soft">Ad · live listing on eBay</span>
+    <p className="mt-1 flex flex-wrap items-baseline gap-x-2">
+      <span className="text-xs text-soft">Cheapest price</span>
+      <span className="text-xl font-extrabold leading-7 tabular-nums text-ink">{price}</span>
+      <span className="text-sm font-semibold text-ink">{best.name}</span>
+    </p>
+  );
+}
+
+/** eBay, the first thing on the right (owner, 2026-12-28): the day's stored listing with its photo and delivered price, and the tagged
+ *  search. With no listing it is one slim search row and claims no price. Labelled Ad. */
+function EbayBlock({ tile, search, region, ean }: { tile?: EbayTile | null; search?: string | null; region: RegionCode; ean: string }) {
+  if (!tile && !search) return null;
+  const event = { source: "ebay", region, placement: "quickview_tile", ean };
+  return (
+    <section className="mb-5" data-ad="" aria-label="Ad: eBay">
+      <div className="flex min-h-9 items-center gap-2 lg:pr-12">
+        <h3 className="text-base font-bold">eBay</h3>
+        <span className="text-xs text-soft">{tile ? "Ad · live listing" : "Ad"}</span>
+        {tile && search && (
+          <OutLink href={search} paid event={event} className="ml-auto inline-flex min-h-9 items-center whitespace-nowrap text-sm font-semibold text-ink underline underline-offset-2">
+            Search eBay
+          </OutLink>
+        )}
       </div>
-      <OutLink href={tile.u} paid event={{ source: "ebay", region, placement: "quickview_tile", ean }} title={`${tile.t} · ${money(tile.p, region)}`} className="flex items-center gap-3 rounded-xl border border-line bg-card p-2.5 transition-colors hover:border-soft">
-        <span className="grid h-20 w-16 shrink-0 place-items-center overflow-hidden rounded-lg bg-subtle">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={tile.img} alt="" width={64} height={80} loading="lazy" decoding="async" className="h-full w-full object-contain p-1" />
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="line-clamp-2 block text-[13px] leading-snug text-soft">{tile.t}</span>
-          <span className="mt-1 block text-base font-extrabold tabular-nums text-ink">{money(tile.p, region)}</span>
-        </span>
-      </OutLink>
-    </div>
+      {!tile && search && (
+        <OutLink href={search} paid event={event} className="mt-1 flex items-center gap-3 rounded-xl border border-line bg-card py-2.5 pl-4 pr-2.5 transition-colors hover:border-soft">
+          <span className="min-w-0 flex-1 text-sm text-soft">New, Buy It Now listings</span>
+          <span className="inline-flex min-h-10 shrink-0 items-center rounded-lg border border-line px-4 text-sm font-bold text-ink">Search eBay</span>
+        </OutLink>
+      )}
+      {tile && (
+        <OutLink href={tile.u} paid event={event} className="mt-1 flex items-center gap-4 rounded-xl border border-line bg-card p-3 transition-colors hover:border-soft">
+          <span className="grid h-28 w-24 shrink-0 place-items-center overflow-hidden rounded-lg bg-white">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={tile.img} alt="" width={96} height={112} decoding="async" className="h-full w-full object-contain p-1" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="line-clamp-2 text-sm leading-snug text-soft">{tile.t}</span>
+            <span className="mt-1 block text-xl font-extrabold tabular-nums text-ink">{money(tile.p, region)}</span>
+            <span className="block text-xs text-soft">{tile.sh ? "incl. postage" : "free postage"}</span>
+          </span>
+        </OutLink>
+      )}
+    </section>
   );
 }
 
 function Skeleton() {
   return (
     <div className="space-y-2" aria-label="Loading prices" aria-busy="true">
+      <div className="qv-shimmer mb-5 h-[104px] rounded-lg lg:mr-12" />
+      <div className="qv-shimmer mb-5 h-36 rounded-lg" />
       {[0, 1, 2, 3, 4].map((i) => (
         <div key={i} className="flex items-center gap-3 rounded-xl border border-line px-4 py-4">
           <div className="flex-1 space-y-1.5">

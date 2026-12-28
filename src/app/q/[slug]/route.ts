@@ -4,12 +4,13 @@
 // product page draws: eBay first, Amazon second, then the stores by price.
 import { REGIONS } from "@/site";
 import { availableVariant } from "@/lib/shop-suggestions";
-import { variantsOf, bestIn, getEbay, getProduct, getProducts, notesOf, regionsOf } from "@/lib/data";
+import { variantsOf, bestIn, getEbay, getHistory, getProduct, getProducts, notesOf, regionsOf } from "@/lib/data";
 import { headlineNotes, smellsLikeText } from "@/lib/notes";
 import { priceRows } from "@/components/PriceTable";
 import { prebuiltProducts } from "@/lib/index-tiers";
 import { shareTexts } from "@/lib/share-texts";
-import { ebayAffiliateUrl, subId } from "@/lib/affiliate";
+import { dayNumber } from "@/lib/history";
+import { ebayAffiliateUrl, ebaySearchUrl, searchQuery, subId } from "@/lib/affiliate";
 
 export const dynamic = "force-static";
 // Like the product page: the top products at build, any other on its first
@@ -31,6 +32,10 @@ export function GET(_req: Request, { params }: { params: { slug: string } }) {
     const pick = ebay[r.code];
     return [r.code, sold.has(r.code) && pick?.img ? { u: ebayAffiliateUrl(pick.u, subId(r.code, "quickview_tile", f.ean)), p: pick.p, sh: pick.sh ?? 0, t: pick.t, img: pick.img } : null];
   }));
+  // The top of the quick view (owner, 2026-12-28): each region's tagged eBay search, and its price history for the small chart.
+  const search = Object.fromEntries(REGIONS.map((r) => [r.code, ebaySearchUrl(searchQuery(f), r.code, subId(r.code, "quickview_tile", f.ean))]));
+  const past = getHistory()[f.ean] ?? {};
+  const history = { today: dayNumber(new Date().toISOString().slice(0, 10)), series: Object.fromEntries(REGIONS.flatMap((r) => (r.code in past ? [[r.code, past[r.code]]] : []))) };
   // The share messages per region (lib/share-texts.ts), written here at build like the rest.
   // "Smells like" in one line, from the same agreed notes as the product page's panel; absent when no store lists notes.
   const n = notesOf(f);
@@ -40,5 +45,5 @@ export function GET(_req: Request, { params }: { params: { slug: string } }) {
     const alt = availableVariant(f, variants, item => bestIn(item, code)?.offer.p);
     return alt ? [[code, alt]] : [];
   }));
-  return Response.json({ slug: f.slug, alternatives, size: f.size, ean: f.ean, rows, tiles, share: shareTexts(f), ...(smells ? { smells } : {}) });
+  return Response.json({ slug: f.slug, alternatives, size: f.size, ean: f.ean, rows, tiles, search, history, share: shareTexts(f), ...(smells ? { smells } : {}) });
 }
