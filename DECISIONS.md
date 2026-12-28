@@ -2934,6 +2934,9 @@ The owner, 27 Dec: "boxing day is now over so the sites should now go back to de
   The `/boxing-day` and January sales pages keep their addresses and plain text links: Reddit posts point at them.
 - **Ads:** unchanged here; the in-page fix of the same day was for the card sites' TCGplayer block.
 
+- **The section row wraps too:** on tablets and computers it showed 4 or 5 of 7 sections with no hint of the rest (seen on the live site after
+  the release). It is hidden on a phone, where the header carries the sections.
+
 ## 2026-12-28 · Premium, quieter (owner)
 
 "i feel like premium has too much now and looks way too flashy. I want it more subtle and the same vibe as mtgstocks". Newer than, and in
