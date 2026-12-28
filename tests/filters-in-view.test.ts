@@ -10,3 +10,9 @@ test("a list's rows of links end in a More button", () => {
   const more = readFileSync("src/components/MoreRow.tsx", "utf8");
   assert.match(more, /aria-expanded=/);
 });
+
+test("the row of sections over a list wraps instead of running off the side", () => {
+  const css = readFileSync("src/app/globals.css", "utf8");
+  assert.match(css, /^\.deck-row \{[^}]*flex-wrap: wrap/m);
+  assert.doesNotMatch(css, /^\.deck-row \{[^}]*overflow-x/m);
+});

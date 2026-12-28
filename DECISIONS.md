@@ -2907,6 +2907,9 @@ A row that does not fit now ends in a "More" button that opens all of it, wrappe
 Nothing moves on load, every link stays in the HTML, headings and addresses are unchanged. Not chosen: wrapping every row from the start,
 which pushed the products down up to 400px. A new row of pills goes inside `MoreRow` (`tests/filters-in-view.test.ts`).
 
+The section row wraps too: on tablets and computers it showed 4 or 5 of 7 sections with no hint of the rest (seen on the live site after
+the release). It is hidden on a phone, where the header carries the sections.
+
 ## 2026-12-26: A product's name says its house once
 
 49 of today's names said it twice: "Rabanne Paco Rabanne 1 Million", "Estée Lauder Estee Lauder Beautiful", "Clinique Happy by Clinique,
