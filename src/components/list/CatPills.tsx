@@ -1,3 +1,4 @@
+import { MoreRow } from "@/components/MoreRow";
 import Link from "next/link";
 import { CATEGORIES, type CatKey } from "@/site";
 import { catCounts } from "@/lib/data";
@@ -18,28 +19,30 @@ export function CatPills({ on }: { on?: CatKey }) {
   );
 }
 
-/** One quiet row of links (brands): it scrolls sideways instead of filling the first screen. */
+/** One quiet row of links (brands): one line of them, the rest behind "More". */
 export function LinkRow({ title, label, items, all }: { title: string; label: string; items: { href: string; name: string; n?: number }[]; all?: { href: string; label: string } }) {
   return (
     <nav aria-label={title} className="link-row">
       <p aria-hidden="true">{label}</p>
-      <ul>
-        {items.map((x) => (
-          <li key={x.href}>
-            <Link prefetch={false} href={x.href}>
-              {x.name}
-              {x.n ? <small> {x.n}</small> : null}
-            </Link>
-          </li>
-        ))}
-        {all && (
-          <li>
-            <Link prefetch={false} href={all.href}>
-              {all.label} →
-            </Link>
-          </li>
-        )}
-      </ul>
+      <MoreRow className="flex-1">
+        <ul>
+          {items.map((x) => (
+            <li key={x.href}>
+              <Link prefetch={false} href={x.href}>
+                {x.name}
+                {x.n ? <small> {x.n}</small> : null}
+              </Link>
+            </li>
+          ))}
+          {all && (
+            <li>
+              <Link prefetch={false} href={all.href}>
+                {all.label} →
+              </Link>
+            </li>
+          )}
+        </ul>
+      </MoreRow>
     </nav>
   );
 }
