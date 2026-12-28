@@ -2907,6 +2907,9 @@ A row that does not fit now ends in a "More" button that opens all of it, wrappe
 Nothing moves on load, every link stays in the HTML, headings and addresses are unchanged. Not chosen: wrapping every row from the start,
 which pushed the products down up to 400px. A new row of pills goes inside `MoreRow` (`tests/filters-in-view.test.ts`).
 
+The section row wraps too: on tablets and computers it showed 4 or 5 of 7 sections with no hint of the rest (seen on the live site after
+the release). It is hidden on a phone, where the header carries the sections.
+
 ## 2026-12-26: A product's name says its house once
 
 49 of today's names said it twice: "Rabanne Paco Rabanne 1 Million", "Estée Lauder Estee Lauder Beautiful", "Clinique Happy by Clinique,
@@ -2933,9 +2936,6 @@ The owner, 27 Dec: "boxing day is now over so the sites should now go back to de
 - **Look:** the Boxing Day and Boxing Week dressing ends on 26 Dec (it was set to run on to 31 Dec, then a January sales bar). The offer bar at the top is gone.
   The `/boxing-day` and January sales pages keep their addresses and plain text links: Reddit posts point at them.
 - **Ads:** unchanged here; the in-page fix of the same day was for the card sites' TCGplayer block.
-
-- **The section row wraps too:** on tablets and computers it showed 4 or 5 of 7 sections with no hint of the rest (seen on the live site after
-  the release). It is hidden on a phone, where the header carries the sections.
 
 ## 2026-12-28 · Premium, quieter (owner)
 
