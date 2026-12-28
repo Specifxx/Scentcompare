@@ -343,19 +343,19 @@ html[data-season="christmas"] .sc-holiday {
   --xmas-red: 226 100 124;
   --xmas-green: 96 176 138;
 }
-html[data-festive] body::before {
+html[data-season="christmas"][data-festive] body::before {
   content: "";
   display: block;
   height: 3px;
   background: linear-gradient(90deg, rgb(var(--xmas-red)) 0 50%, rgb(var(--xmas-green)) 50% 100%);
 }
-html[data-festive] .sc-holiday-pill {
+html[data-season="christmas"][data-festive] .sc-holiday-pill {
   border-left: 3px solid rgb(var(--xmas-red));
 }
-html[data-festive] .sc-holiday-pill b {
+html[data-season="christmas"][data-festive] .sc-holiday-pill b {
   color: rgb(var(--xmas-red));
 }
-html[data-festive] .sc-gift-banner {
+html[data-season="christmas"][data-festive] .sc-gift-banner {
   display: flex;
   align-items: center;
   gap: 0.65rem;
@@ -381,10 +381,10 @@ html[data-festive] .sc-gift-banner {
   font-weight: 600;
   color: rgb(var(--xmas-green));
 }
-html[data-festive] [data-holiday-strip] {
+html[data-season="christmas"][data-festive] [data-holiday-strip] {
   border-bottom-color: rgb(var(--xmas-green) / 0.45);
 }
-html[data-festive] [data-holiday-strip] b {
+html[data-season="christmas"][data-festive] [data-holiday-strip] b {
   color: rgb(var(--xmas-red));
 }
 
