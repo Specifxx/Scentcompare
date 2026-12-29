@@ -55,6 +55,8 @@ export interface Section {
   h?: string;
   /** paragraphs; [text](/path) becomes a link */
   p: string[];
+  /** a scroll-driven block of our own (src/lib/story.ts), drawn after the paragraphs; its figures are dated counts, never live prices */
+  html?: string;
   picks?: Picks;
 }
 

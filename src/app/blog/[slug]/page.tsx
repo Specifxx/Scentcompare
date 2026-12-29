@@ -336,6 +336,7 @@ function Advice({ sections }: { post: Post; sections: Section[] }) {
                 <Linked text={t} />
               </P>
             ))}
+            {sec.html && <div dangerouslySetInnerHTML={{ __html: sec.html }} />}
             {sec.picks && (
               <PerRegion
                 render={(r) => {

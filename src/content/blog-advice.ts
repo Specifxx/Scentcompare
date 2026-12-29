@@ -6,9 +6,98 @@
 // what a product's own name says it is, how widely it is stocked and what it
 // costs, never on invented reviews or figures we have not measured; written as
 // the ScentCompare team, for anyone who wears fragrance.
+import { storyBars, storyFigures, storyTimeline } from "../lib/story";
 import type { Post } from "./blog";
 
 export const ADVICE_POSTS: Post[] = [
+  {
+    slug: "is-january-a-good-time-to-buy-perfume",
+    title: "Is January a good time to buy perfume? We checked the prices",
+    short: "Is January a good time to buy?",
+    description: "In the US, two bottles in three cost the same on 28 December as at Black Friday, or less. In Australia it was about half. What to buy now, and what to leave.",
+    date: "2026-12-29",
+    art: "unisex",
+    sections: [
+      {
+        p: [
+          "Yes in the US and Canada, if the bottle you want is still at its Black Friday price, and most are. On 28 December 2026, 68% of the bottles we compared in the US cost the same as their Black Friday low, or less. In the UK it was 55% and in Australia 52%, so there you need to check the bottle first.",
+          "We compared each bottle's cheapest price from 27 to 30 November with its cheapest price on 28 December, in every country we cover. Only bottles that two or more stores sell in that country count.",
+        ],
+        html: storyBars("Bottles that cost no more on 28 December 2026 than at Black Friday", [
+          { label: "United States", value: 68.5, show: "68%", note: "433 of 632 bottles" },
+          { label: "New Zealand", value: 68.3, show: "68%", note: "140 of 205" },
+          { label: "Canada", value: 67, show: "67%", note: "347 of 518" },
+          { label: "Europe", value: 55.8, show: "56%", note: "332 of 595" },
+          { label: "United Kingdom", value: 55.3, show: "55%", note: "302 of 546" },
+          { label: "Australia", value: 51.7, show: "52%", note: "307 of 594" },
+        ], 100),
+      },
+      {
+        h: "How much more does a bottle cost now if you missed the sale?",
+        p: [
+          "When a price had gone back up, the typical rise was 14% in the US, 11% in the UK and 17% in Australia. That is worth waiting out if you aren't in a hurry. It isn't a reason to panic if you need the bottle this week.",
+          "Some went the other way. Of the 632 bottles in the US, 122 were cheaper on 28 December than they had been at any point over the Black Friday weekend.",
+        ],
+        html: storyFigures([
+          { show: "122", label: "US bottles cheaper than at Black Friday" },
+          { show: "311", label: "the same price, within 1%" },
+          { show: "199", label: "dearer, by 14% in the typical case" },
+        ]),
+      },
+      {
+        h: "Which bestsellers got cheaper, and which went back up?",
+        p: ["Four that fell and four that rose, all among the bottles most US stores stock. The pale bar is the Black Friday price. These are dated prices, so open the bottle's own page for today's."],
+        html: storyBars("Cheapest US store price on 28 December 2026, against Black Friday weekend", [
+          { label: '<a href="/product/creed-virgin-island-water-100ml">Creed Virgin Island Water, 100 ml</a>', value: 289, show: "$289.00", before: 348, beforeShow: "$348.00 at Black Friday" },
+          { label: '<a href="/product/creed-silver-mountain-water-100ml">Creed Silver Mountain Water, 100 ml</a>', value: 275, show: "$275.00", before: 324.95, beforeShow: "$324.95 at Black Friday" },
+          { label: '<a href="/product/maison-francis-kurkdjian-baccarat-rouge-540-edp-70ml">Baccarat Rouge 540 EDP, 70 ml</a>', value: 259.99, show: "$259.99", before: 269.99, beforeShow: "$269.99 at Black Friday" },
+          { label: '<a href="/product/mancera-cedrat-boise-120ml">Mancera Cedrat Boise, 120 ml</a>', value: 68.98, show: "$68.98", before: 77.98, beforeShow: "$77.98 at Black Friday" },
+          { label: '<a href="/product/creed-aventus-50ml">Creed Aventus, 50 ml</a>', value: 284, show: "$284.00", note: "up from $249.99" },
+          { label: '<a href="/product/tom-ford-black-orchid-eau-de-parfum-spray-100ml">Tom Ford Black Orchid, 100 ml</a>', value: 137, show: "$137.00", note: "up from $125.44" },
+          { label: '<a href="/product/jean-paul-gaultier-le-male-elixir-parfum-for-men-125ml">Le Male Elixir, 125 ml</a>', value: 107.99, show: "$107.99", note: "up from $94.98" },
+          { label: '<a href="/product/jean-paul-gaultier-le-beau-eau-de-toilette-spray-125ml">Le Beau EDT, 125 ml</a>', value: 83, show: "$83.00", note: "up from $68.98" },
+        ]),
+      },
+      {
+        h: "Is the 100 ml bottle worth it over the 50 ml?",
+        p: [
+          "Usually, and it can save you more than waiting for a sale. We found 47 scents that US stores sell in both sizes. The 100 ml typically costs 39% more than the 50 ml, for twice the perfume. In the UK it was 33% more across 42 scents, and in Australia 28% more across 40.",
+          "Tom Ford Oud Wood is a clear case: $149.99 for 50 ml and $184.98 for 100 ml in the US on 29 December, counting only sizes that two or more stores had. Buy the small one when you haven't worn the scent for a full day yet. Half a bottle you don't like is no saving.",
+        ],
+      },
+      {
+        h: "What do the bottles most stores stock cost today?",
+        p: ["These prices are live, and in your own country's currency. The product page shows each bottle's price history, which is how to tell a sale from its usual price."],
+        picks: { title: "Bestsellers {region}, cheapest first", match: ".", limit: 10 },
+      },
+      {
+        h: "When are the next big perfume days in 2027?",
+        p: ["These are the gift dates that come next. Our price history starts on 10 November 2026, so we can't yet show you whether shops cut prices for them. We will be recording every one."],
+        html: storyTimeline([
+          { when: "14 February", title: "Valentine's Day", text: "The next big gift date. Check delivery times before you count on a store you haven't used." },
+          { when: "7 March", title: "Mother's Day in the UK", text: "Two months ahead of most other countries." },
+          { when: "9 May", title: "Mother's Day in the US, Canada, Australia and New Zealand", text: "Look at 100 ml bottles of a scent she already wears." },
+          { when: "20 June", title: "Father's Day in the US, UK and Canada", text: "Australia and New Zealand hold theirs on 5 September." },
+          { when: "26 November", title: "Black Friday", text: "Our first chance to compare one year with the next.", soon: true },
+        ]),
+      },
+      {
+        h: "What we'd do",
+        p: [
+          "Look up the bottle you want and read its price chart. If today's price sits at its low, buy it now. In the US and Canada there was a two in three chance of that at the end of December.",
+          "If it has gone back up by 10% or more, leave it and compare the other size. If you're buying for the first time, get the smallest bottle or a [travel spray](/blog/travel-sprays-and-minis-priced) and keep the saving for the size you'll finish.",
+        ],
+      },
+      {
+        h: "Do perfume prices drop after Christmas?",
+        p: ["Some do. Between Black Friday and 28 December, 122 of 632 bottles in the US got cheaper and 199 got dearer. The rest didn't move. The total for all our bottles did not fall by even 1% between 14 and 28 December in any country we cover."],
+      },
+      {
+        h: "Should I wait for the next Black Friday?",
+        p: ["Not for a bottle you want now. Taken together, the 632 US bottles were 2.5% dearer on 28 December than over Black Friday weekend. The gap between two stores on the same day is often larger than that, and [today's biggest savings](/deals) lists the widest ones."],
+      },
+    ],
+  },
   {
     slug: "mens-colognes-every-store-stocks-priced",
     title: "The men's colognes every store stocks, priced at the cheapest one",
@@ -195,6 +284,7 @@ export const ADVICE_POSTS: Post[] = [
     short: "Black Friday perfume",
     description: "Fragrance is one of the most-discounted things on Black Friday, and also one of the most faked discounts. How to use a product's price history and every store's price to know what a bottle really costs, and what to buy first.",
     date: "2026-11-08",
+    updated: "2026-12-29",
     art: "sets",
     sections: [
       {
@@ -216,7 +306,7 @@ export const ADVICE_POSTS: Post[] = [
       },
       {
         h: "The one rule",
-        p: ["Prices are each store's own, in your own currency, never converted and never including delivery. [Today's biggest savings](/deals) lists the bottles with the widest gap between stores right now, which is where a sale actually is."],
+        p: ["Prices are each store's own, in your own currency, never converted and never including delivery. [Today's biggest savings](/deals) lists the bottles with the widest gap between stores right now, which is where a sale actually is. We checked how many of the 2026 prices lasted in [is January a good time to buy perfume](/blog/is-january-a-good-time-to-buy-perfume)."],
       },
     ],
   },

@@ -2986,3 +2986,13 @@ Bill, 27 Dec: "the sites should now go back to default theme". A live check on 2
 top of every page: `layout.tsx` writes `data-festive` into the page all year, and the festive rules asked only for that. They now ask
 for `data-season="christmas"` as well, so the visitor's own calendar ends them. On phones the product page's Share button also covered
 the photo's corner; it now drops to its own line when the two do not fit.
+
+## Is January a good time to buy perfume, and scroll-driven blocks in posts (2026-12-29)
+
+Bill, 29 Dec: new-year guides on every site, "make them really cool, dynamic, like have some scroll animations". The post answers one
+question from our own history: each bottle's cheapest price on 27 to 30 November against 28 December, bottles with 2+ stores in that
+country. Every such figure is dated in the text; the price table is live.
+
+- A section may carry `html`, a block from `src/lib/story.ts` (`src/app/story.css`): plain HTML and CSS scroll timelines, no script,
+  readable without motion, still for reduced motion.
+- The history starts on 10 November 2026, so no claim is made about any other season.

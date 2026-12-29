@@ -7,6 +7,7 @@ import { ADSENSE_CLIENT } from "@/lib/adsense";
 import { Analytics } from "@vercel/analytics/react";
 import { ShareArrival } from "@/components/ShareArrival";
 import "./globals.css";
+import "./story.css";
 import "@/components/plans/plans.css";
 import "@/components/plans/member.css";
 // The cart list's styles (components/cart): imported here, never from a component, so node tests can load them.
