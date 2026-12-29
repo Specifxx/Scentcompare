@@ -5,7 +5,7 @@
 // for 24 hours and shown with its time, so prices are fetched by each build and never committed; the
 // product page shows one only while under 24 hours old (lib/amazon-live.ts). Every product the homepage shows first
 // (lib/home-shelves.ts; owner, 2026-11-19), then the most stores, amazonBudget("build", region) calls a region (owner,
-// 2026-11-19: US 200 = 2,000 products, others 100; AMAZON_BUILD_CALLS can only lower it). Regions on separate Amazon
+// 2026-12-29: 50 = 500 products; AMAZON_BUILD_CALLS can only lower it). Regions on separate Amazon
 // accounts run side by side (byAccount), so the build waits about as long as the US alone (~4 minutes).
 // A price far from the region's store median (under 60% or over 160%) is dropped: a different pack size or
 // a marketplace seller's fantasy. Without credentials, or on any error, it writes nothing and never fails

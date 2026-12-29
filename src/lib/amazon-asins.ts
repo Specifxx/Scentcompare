@@ -52,10 +52,11 @@ export function searchWords(p: { brand: string; name: string; size: string | nul
  * Associates account (one per country, 8,640 a day and 1 a second for its first 30 days, then revenue-based), shared by
  * every site on that account. `search` is the daily import's searchItems calls, `build` the build's getItems calls
  * (ten ASINs each). AMAZON_SEARCH_BUDGET / AMAZON_BUILD_CALLS can only lower these.
+ * 2026-12-29 (owner): each site's share of the network's Amazon calls is its share of buy clicks, so no longer half of it.
  */
 export const AMAZON_BUDGET = {
-  search: { US: 2000, other: 600 },
-  build: { US: 200, other: 100 },
+  search: { US: 180, other: 20 },
+  build: { US: 50, other: 50 },
 } as const;
 
 export function amazonBudget(kind: keyof typeof AMAZON_BUDGET, code: RegionCode, env: Record<string, string | undefined> = process.env): number {
