@@ -130,7 +130,6 @@ export default function Home() {
       </Hero>
 
       <div className="mx-auto max-w-6xl px-4 home-flow">
-        <HomeStory wanted={wanted} className="mt-12" />
         {/* Popular first (owner, 2026-12-01, KaeYoung's request, ported): right under the hero, above the section tiles. */}
         {/* Hot right now leads (owner, 2026-12-07: only the hottest products matter): the shops' own best-sellers and what is
             going round, lib/hype-score.ts. Popular follows it. */}
@@ -207,6 +206,10 @@ export default function Home() {
             </ul>
           </Section>
         )}
+
+        {/* What the site does, shown while the page scrolls: after the ads, the prices and the guides, which stay the page's
+            main focus (owner, 2026-12-29). */}
+        <HomeStory wanted={wanted} className="mt-16" />
 
         {/* "How it works" and the guide list from md up (2026-11-19): on a phone the menu and footer reach the same
             pages without two more screens of text. */}
