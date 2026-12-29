@@ -158,11 +158,11 @@ test("the daily Amazon budget is the owner's share and env can only lower it (20
   const { amazonBudget, AMAZON_BUDGET, byAccount } = await import("../src/lib/amazon-asins");
   assert.equal(amazonBudget("search", "US", {}), AMAZON_BUDGET.search.US);
   assert.equal(amazonBudget("search", "UK", {}), AMAZON_BUDGET.search.other);
-  assert.equal(amazonBudget("build", "US", { AMAZON_BUILD_CALLS: "50" }), 50);
+  assert.equal(amazonBudget("build", "US", { AMAZON_BUILD_CALLS: "20" }), 20);
   assert.equal(amazonBudget("build", "US", { AMAZON_BUILD_CALLS: "99999" }), AMAZON_BUDGET.build.US, "never above the share");
   assert.equal(amazonBudget("search", "CA", { AMAZON_SEARCH_BUDGET: "0" }), 0);
   // A US day stays inside Amazon's 8,640 with room for the other sites on the account.
-  assert.ok(AMAZON_BUDGET.search.US + AMAZON_BUDGET.build.US <= 2500);
+  assert.ok(AMAZON_BUDGET.search.US + AMAZON_BUDGET.build.US <= 230);
   // Regions on one account run one after another; separate accounts overlap.
   const log: string[] = [];
   const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
