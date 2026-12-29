@@ -7,6 +7,8 @@ import { ago } from "@/lib/format";
 import { LiveAgo } from "@/components/LiveAgo";
 import { CHRISTMAS_FESTIVE_LAYER } from "@/lib/season";
 import { SearchBox } from "@/components/SearchBox";
+import { HomeStory, heroTries } from "@/components/home/HomeStory";
+import { SearchTries } from "@/components/home/SearchTries";
 import { Hero, HeroHand, WaysIn } from "@/components/home/Hero";
 import { RegionChips } from "@/components/RegionPicker";
 import { TileGrid } from "@/components/ProductTile";
@@ -116,6 +118,7 @@ export default function Home() {
         </p>
         <div className="hero-search">
           <SearchBox big />
+          <SearchTries words={heroTries(wanted.US)} />
         </div>
         <div className="hidden sm:block"><RegionChips className="hero-markets" /></div>
         <div className="hero-meta max-sm:!hidden">
@@ -127,6 +130,7 @@ export default function Home() {
       </Hero>
 
       <div className="mx-auto max-w-6xl px-4 home-flow">
+        <HomeStory wanted={wanted} className="mt-12" />
         {/* Popular first (owner, 2026-12-01, KaeYoung's request, ported): right under the hero, above the section tiles. */}
         {/* Hot right now leads (owner, 2026-12-07: only the hottest products matter): the shops' own best-sellers and what is
             going round, lib/hype-score.ts. Popular follows it. */}
