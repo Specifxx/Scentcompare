@@ -7,13 +7,13 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { culledTarget } from "@/lib/culled";
 import { CAT_BY_KEY, REGIONS, SITE, type RegionCode } from "@/site";
-import { productIndexed, smellsLikeForProduct, bestIn, bestTotalIn, familyKey, cheapestDelivered, deliveredTotalOf, getMeta, notesOf, brandPages, getEbay, getHistory, getProduct, getProducts, productTitle, productsOfBrand, productsOfCat, regionsOf, spreadIn, storeCount, storeName, variantLabel, variantLabels, variantsOf } from "@/lib/data";
+import { productIndexed, smellsLikeForProduct, bestIn, bestTotalIn, familyKey, deliveredTotalOf, getMeta, notesOf, brandPages, getEbay, getHistory, getProduct, getProducts, productTitle, productsOfBrand, productsOfCat, regionsOf, storeCount, storeName, variantLabel, variantLabels, variantsOf } from "@/lib/data";
 import { dayNumber, lowestOrderable } from "@/lib/history";
-import { lowBadge, lowBadgeText } from "@/lib/low-badge";
-import { decimal, money, niceDate, pct } from "@/lib/format";
+import { decimal, money, niceDate } from "@/lib/format";
 import { prebuiltProducts } from "@/lib/index-tiers";
 import { productLine } from "@/lib/answer-lines";
-import { buyLink } from "@/lib/affiliate";
+import { buyLink, ebayAffiliateUrl, ebaySearchUrl, searchQuery, subId } from "@/lib/affiliate";
+import { EbayBlock } from "@/components/QuickView";
 import { ProductImage } from "@/components/ProductImage";
 import { popularity } from "@/lib/ratings";
 import { allNotes } from "@/lib/notes";
@@ -26,9 +26,7 @@ import { weekOfHistory } from "@/lib/history-week";
 import { RegionTabs } from "@/components/RegionPicker";
 import { TileGrid } from "@/components/ProductTile";
 import { OutLink } from "@/components/OutLink";
-import { PaidAlt } from "@/components/PaidAlt";
 import { BuyBarReveal } from "@/components/BuyBarReveal";
-import { paidAlternativeFor } from "@/lib/paid-alternative";
 import { AddToBasket } from "@/components/Basket";
 import { ReportPrice } from "@/components/ReportForms";
 import type { Product } from "@/lib/types";
@@ -192,15 +190,15 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
         )}
       </nav>
 
-      <section className="pp-top grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <div>
-          <div className="card pp-photo relative mx-auto max-w-[200px] overflow-hidden bg-white sm:max-w-sm md:max-w-none">
-            <ProductImage src={f.img} alt={f.name} label={f.brand || "fragrance"} eager className="relative aspect-square w-full object-contain p-5 sm:p-8" />
-          </div>
-          <p className="mt-2 text-center text-xs text-soft">Photo from a store listing.</p>
-        </div>
-
-        <div>
+      {/* The quick view's order (owner, 2026-12-30). Left: photo and name, the alert, details. Right: eBay, the price history, then the
+          price rows. No best-price box. A phone reads one column in the order of the `order-N` numbers. */}
+      <section data-item-page className="flex flex-col gap-6 lg:grid lg:grid-cols-[20rem_minmax(0,1fr)] lg:items-start lg:gap-10">
+        <div className="contents lg:block lg:space-y-6">
+          <div data-item="head" className="order-1 min-w-0">
+            <div className="flow-root">
+              <div className="card pp-photo relative float-left mb-2 mr-4 w-28 overflow-hidden bg-white lg:float-none lg:mb-4 lg:mr-0 lg:w-full">
+                <ProductImage src={f.img} alt={f.name} label={f.brand || "fragrance"} eager className="relative aspect-square w-full object-contain p-2 lg:p-6" />
+              </div>
           {/* The brand and Share on one line, so the price card reaches the first phone screen. */}
           <div className="flex min-h-9 flex-wrap items-center justify-between gap-x-3 gap-y-2">
           {f.brand ?
@@ -215,7 +213,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
             )) : <span />}
             <ShareButton title={f.name} path={`/product/${f.slug}`} texts={shareTexts(f)} className="shrink-0 [&>[role=status]]:left-auto [&>[role=status]]:right-0" />
           </div>
-          <h1 className="h-display mt-1 text-[1.85rem] leading-[1.12] sm:text-[2.4rem]">{f.name}</h1>
+          <h1 className="h-display mt-1 text-[1.35rem] leading-[1.15] sm:text-[1.7rem]">{f.name}</h1>
           <div className="mt-3 flex flex-wrap gap-1.5 text-xs">
             <span className="chip bg-subtle text-ink">{cat.name}</span>
             {f.size && <span className="chip bg-subtle text-ink">{f.size}</span>}
@@ -249,6 +247,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
             </a>
           )}
 
+            </div>
           {variants.length > 0 && (
             <div className="mt-4">
               <p className="eyebrow mb-1.5">Other sizes and shades</p>
@@ -274,129 +273,31 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
             </div>
           )}
 
-          {REGIONS.map((r) => {
-            // The header names the same cheapest store the table puts first (mobile fixes, 2026-12-02, BUG-05): cheapest by
-            // delivered total, not by item price. The big number stays the store's item price; the total is on its row.
-            const priced = bestIn(f, r.code);
-            const totalBest = bestTotalIn(f, r.code);
-            const b = priced && totalBest ? { ...priced, offer: totalBest } : priced;
-            const s = spreadIn(f, r.code);
-            return (
-              <div key={r.code} className={`rp rp-${r.code} pp-clear mt-5`}>
-                {b ? (
-                  <div className="card p-5">
-                    <p className="text-sm text-soft">Lowest store price {r.phrase}</p>
-                    <p className="mt-0.5 text-4xl font-semibold tabular-nums tracking-tight text-ink">{money(b.offer.p, r.code)}</p>
-                    {(() => {
-                      // "Lowest price in N days" from our own recorded history (lib/low-badge.ts, 2026-12-11).
-                      const low = lowBadge(history[r.code], today, lowestOrderable(f.offers[r.code])?.p);
-                      return low ? (
-                        <p className="mt-1.5">
-                          <span className="inline-flex items-center rounded-md bg-save-pale px-2 py-0.5 text-xs font-semibold text-save">{lowBadgeText(low)}</span>
-                        </p>
-                      ) : null;
-                    })()}
-                    <p className="mt-1 text-sm text-soft">
-                      at <span className="font-medium text-ink">{storeName(b.offer.s)}</span> · {b.stores} store{b.stores === 1 ? "" : "s"} compared
-                      {s != null && s >= 0.05 ? (
-                        <>
-                          {" "}· <span className="font-semibold text-save">save up to {pct(s)}</span>
-                        </>
-                      ) : null}
+          </div>
+          <div data-item="actions" className="order-4">
+            {REGIONS.map((r) => {
+              const b = bestIn(f, r.code);
+              const elsewhere = regions.filter((x) => x !== r.code);
+              return (
+                <div key={r.code} className={`rp rp-${r.code}`}>
+                  {!b && (
+                    <p className="text-sm">
+                      {f.offers[r.code]?.length ? `Sold out at every store ${r.phrase} right now.` : `No store ${r.phrase} lists this product yet.`}
+                      {elsewhere.length > 0 && <> It is sold {elsewhere.map((x) => REGIONS.find((y) => y.code === x)!.phrase).join(", ")}: pick a region above.</>}
                     </p>
-                    <DeliveredLine f={f} region={r.code} />
-                    {(() => {
-                      const link = buyLink(b.offer);
-                      return (
-                        <>
-                          <OutLink
-                            href={link.href}
-                            event={{ source: b.offer.s, region: r.code, placement: "hero", ean: f.ean, to: link.to }}
-                            className="btn-pop btn-buy mt-4 px-7 py-2.5 text-[15px]"
-                          >
-                            Shop at {storeName(b.offer.s)} <span aria-hidden>→</span>
-                          </OutLink>
-                          {(() => {
-                            // The cheapest paid row within 20% when the cheapest store pays nothing (lib/paid-alternative.ts).
-                            const alt = paidAlternativeFor(f, r.code, ebay[r.code], "hero_alt");
-                            return alt ? (
-                              <PaidAlt
-                                className="mt-2"
-                                price={money(alt.c.p, r.code)}
-                                name={alt.c.name}
-                                note={alt.c.note}
-                                pctMore={alt.pctMore}
-                                href={alt.c.href}
-                                at={alt.c.at}
-                                event={{ source: alt.c.source, region: r.code, placement: "hero_alt", ean: f.ean }}
-                              />
-                            ) : null;
-                          })()}
-                        </>
-                      );
-                    })()}
-                    <div>
-                      <AddToBasket slug={f.slug} />
-                    </div>
-                    <WatchPrice productId={f.ean} region={r.code} priceCents={b.offer.p} />
-                  </div>
-                ) : (
-                  <div className="card p-5 text-sm">
-                    <p className="font-semibold">{f.offers[r.code]?.length ? `Sold out at every store ${r.phrase} right now.` : `No store ${r.phrase} lists this product yet.`}</p>
-                    {regions.filter((x) => x !== r.code).length > 0 && (
-                      <p className="mt-1 text-soft">
-                        It is sold {regions.filter((x) => x !== r.code).map((x) => REGIONS.find((y) => y.code === x)!.phrase).join(", ")}: pick a region above, or see the retailers below.
-                      </p>
-                    )}
-                    {f.offers[r.code]?.length ? <WatchPrice productId={f.ean} region={r.code} priceCents={null} /> : null}
-                  </div>
-                )}
-              </div>
-            );
-          })}
+                  )}
+                  {b || f.offers[r.code]?.length ? <WatchPrice productId={f.ean} region={r.code} priceCents={b?.offer.p ?? null} /> : null}
+                </div>
+              );
+            })}
+            <AddToBasket slug={f.slug} />
+          </div>
+          <div data-item="facts" className="order-6 min-w-0 space-y-6">
           {notes && (
-            <div className="mt-5">
+            <div>
               <SmellsLike name={f.name} notes={notes} cheaper={smellsLikeForProduct(f)} />
             </div>
           )}
-        </div>
-      </section>
-
-      <section className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-        <div data-price-table>
-          <h2 className="h-display mb-4 text-2xl">Every store&apos;s price</h2>
-          {REGIONS.map((r) => (
-            <div key={r.code} className={`rp rp-${r.code}`}>
-              <PriceTable f={f} region={r.code} ebay={ebay[r.code]} />
-            </div>
-          ))}
-          {/* The fine print, folded (still in the page's HTML): the table is the point, the method is one tap away. */}
-          <details className="fine mt-3 text-xs leading-relaxed text-soft">
-            <summary>How these prices are checked</summary>
-          <p className="mt-2">
-            Prices are what each store&apos;s own site showed at our last daily check{meta ? ` (${niceDate(meta.updatedAt)})` : ""}, and they can change at any time: the store&apos;s checkout is always the final price. The big price on each row is the total for one item with delivery, where we know the delivery cost; the item price sits under it, and rows are sorted by that total, cheapest first. Delivery
-            costs are each store&apos;s own quote for a small order to one city in your region, checked weekly; they can differ for your address. Every store listing here carries this product&apos;s barcode ({f.ean}), so it is the same product and
-            size, not a look-alike. Multi-buys and free gifts are what the store&apos;s own cart charged for 1, 2 and 3 of this product in the last two days.{" "}
-            <Link prefetch={false} href="/basket" className="font-medium text-accent-deep hover:underline">Buying several products? Compare a whole basket →</Link>
-          </p>
-          </details>
-          <ReportPrice
-            product={`${f.name} (${f.ean})`}
-            stores={REGIONS.flatMap((r) => (f.offers[r.code] ?? []).map((o) => ({ name: `${storeName(o.s)} (${r.code})`, price: money(o.p, r.code) })))}
-          />
-          <ProductFacts f={f} facts={facts} sizes={sizes} updatedAt={meta?.updatedAt} kind="fragrance stores" />
-        </div>
-
-        <aside className="space-y-6">
-          <SimilarList title={`Similar ${cat.name.toLowerCase()}`} products={similar} more={{ href: `/${cat.key}`, label: `All ${cat.name.toLowerCase()}` }} />
-          <div className="card p-5">
-            <h2 className="h-display mb-3 text-lg">Price history</h2>
-            {REGIONS.map((r) => (
-              <div key={r.code} className={`rp rp-${r.code}`}>
-                <PriceHistory history={weekOfHistory(history[r.code], today)} slug={f.slug} region={r.code} today={today} />
-              </div>
-            ))}
-          </div>
           <div className="card p-5 text-sm">
             <h2 className="h-display mb-3 text-lg">Product details</h2>
             <dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-1.5">
@@ -422,7 +323,61 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
               <dd>{niceDate(f.first)}</dd>
             </dl>
           </div>
-        </aside>
+          <SimilarList title={`Similar ${cat.name.toLowerCase()}`} products={similar} more={{ href: `/${cat.key}`, label: `All ${cat.name.toLowerCase()}` }} />
+          </div>
+        </div>
+
+        <div className="contents lg:block lg:min-w-0 lg:space-y-8">
+          <div data-item="ebay" className="order-2 empty:hidden">
+            {REGIONS.map((r) => {
+              const pick = ebay[r.code];
+              return (
+                <div key={r.code} className={`rp rp-${r.code}`}>
+                  <EbayBlock
+                    page
+                    region={r.code}
+                    ean={f.ean}
+                    tile={regions.includes(r.code) && pick?.img ? { u: ebayAffiliateUrl(pick.u, subId(r.code, "item_ebay", f.ean)), p: pick.p, sh: pick.sh ?? 0, t: pick.t, img: pick.img } : null}
+                    search={ebaySearchUrl(searchQuery(f), r.code, subId(r.code, "item_ebay", f.ean))}
+                  />
+                </div>
+              );
+            })}
+          </div>
+          <div data-item="history" className="order-3 empty:hidden">
+            {REGIONS.map((r) =>
+              (history[r.code]?.length ?? 0) > 1 ? (
+                <div key={r.code} className={`rp rp-${r.code}`}>
+                  <h2 className="h-display mb-3 text-lg">Price history</h2>
+                  <PriceHistory history={weekOfHistory(history[r.code], today)} slug={f.slug} region={r.code} today={today} />
+                </div>
+              ) : null,
+            )}
+          </div>
+          <div data-item="rows" data-price-table className="order-5 min-w-0">
+          <h2 className="h-display mb-4 text-2xl">Every store&apos;s price</h2>
+          {REGIONS.map((r) => (
+            <div key={r.code} className={`rp rp-${r.code}`}>
+              <PriceTable f={f} region={r.code} ebay={ebay[r.code]} />
+            </div>
+          ))}
+          {/* The fine print, folded (still in the page's HTML): the table is the point, the method is one tap away. */}
+          <details className="fine mt-3 text-xs leading-relaxed text-soft">
+            <summary>How these prices are checked</summary>
+          <p className="mt-2">
+            Prices are what each store&apos;s own site showed at our last daily check{meta ? ` (${niceDate(meta.updatedAt)})` : ""}, and they can change at any time: the store&apos;s checkout is always the final price. The big price on each row is the total for one item with delivery, where we know the delivery cost; the item price sits under it, and rows are sorted by that total, cheapest first. Delivery
+            costs are each store&apos;s own quote for a small order to one city in your region, checked weekly; they can differ for your address. Every store listing here carries this product&apos;s barcode ({f.ean}), so it is the same product and
+            size, not a look-alike. Multi-buys and free gifts are what the store&apos;s own cart charged for 1, 2 and 3 of this product in the last two days.{" "}
+            <Link prefetch={false} href="/basket" className="font-medium text-accent-deep hover:underline">Buying several products? Compare a whole basket →</Link>
+          </p>
+          </details>
+          <ReportPrice
+            product={`${f.name} (${f.ean})`}
+            stores={REGIONS.flatMap((r) => (f.offers[r.code] ?? []).map((o) => ({ name: `${storeName(o.s)} (${r.code})`, price: money(o.p, r.code) })))}
+          />
+          <ProductFacts f={f} facts={facts} sizes={sizes} updatedAt={meta?.updatedAt} kind="fragrance stores" />
+          </div>
+        </div>
       </section>
 
       {/* The one ad block, under the price table and the details, never beside a buy button or above a price. */}
@@ -464,18 +419,6 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
         );
       })}
     </div>
-  );
-}
-
-/** The hero's second line: when delivery changes which store is cheapest. */
-function DeliveredLine({ f, region }: { f: Product; region: RegionCode }) {
-  const d = cheapestDelivered(f, region);
-  if (!d) return null;
-  return (
-    <p className="mt-2 rounded-lg bg-subtle px-3 py-2 text-sm text-soft">
-      With delivery for one item, <span className="font-medium text-ink">{storeName(d.offer.s)}</span> works out cheapest: {money(d.offer.p, region)} + {d.delivery ? money(d.delivery, region) : "free"} delivery ={" "}
-      <span className="font-semibold text-ink">{money(d.total, region)}</span> (of the {d.known} stores whose delivery we know).
-    </p>
   );
 }
 
