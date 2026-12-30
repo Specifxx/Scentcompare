@@ -3071,3 +3071,9 @@ watches. It doesn't have any details there."
 
 The name, votes, stock line, price and button shared one line, so on a 390px screen "Amazon" broke into "Amaz / on" and its stock label ran
 to seven lines. Below 640px the name and stock line now take the full width and the price and button sit under them. Computers are unchanged.
+
+## 2026-12-30: Premium in the phone menu opens the page
+
+The live check after the Premium release found that on sites whose phone header has no Premium link, pressing "Premium" in the phone menu
+still only opened a list. The owner asked for the page ("if I click on it, it should take me to the page"), so the word is now a link to
+`/premium` and only the arrow beside it opens the list (`PremiumMenuList`, `tests/premium-menu-phone.test.ts`).
