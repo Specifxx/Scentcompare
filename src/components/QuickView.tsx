@@ -11,6 +11,7 @@ import { REGIONS, type RegionCode } from "@/site";
 import { PriceRows, type RowsData } from "./PriceRows";
 import { ProductImage } from "./ProductImage";
 import { PriceHistory } from "./Sparkline";
+import type { WeekOfHistory } from "@/lib/history-week";
 import { ShareButton } from "./ShareButton";
 import { OutLink } from "./OutLink";
 import { money } from "@/lib/format";
@@ -39,7 +40,7 @@ interface Data {
   /** the tagged eBay search per region */
   search?: Partial<Record<RegionCode, string | null>>;
   /** the lowest orderable price per region, [day number, price], for the small chart */
-  history?: { today: number; series: Partial<Record<RegionCode, [number, number][]>> };
+  history?: { today: number; series: Partial<Record<RegionCode, WeekOfHistory>> };
   /** the share message per region (lib/share-texts.ts) */
   share?: Partial<Record<string, string>>;
   /** "bergamot + jasmine + vanilla": the notes stores agree on (lib/notes.ts), when any list them */
@@ -184,9 +185,9 @@ export function QuickView() {
             {got && REGIONS.map((r) => (
               <div key={r.code} className={`rp rp-${r.code}`}>
                 <EbayBlock tile={got.tiles?.[r.code]} search={got.search?.[r.code]} region={r.code} ean={got.ean} />
-                {(got.history?.series[r.code]?.length ?? 0) > 1 && (
+                {(got.history?.series[r.code]?.recorded ?? 0) > 1 && (
                   <div className="mb-5">
-                    <PriceHistory series={got.history!.series[r.code]} region={r.code} today={got.history!.today} compact />
+                    <PriceHistory history={got.history!.series[r.code]} slug={head.slug} region={r.code} today={got.history!.today} compact />
                   </div>
                 )}
               </div>

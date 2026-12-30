@@ -170,6 +170,12 @@ the owner. When you add a scheduled job, an external API or anything with a limi
 - **No pop-unders, no `window.open` on load, no cross-host redirects, no interstitials, no ad-network pop scripts.** The only
   automatic navigation is a same-host market choice, and a click never opens anything but what it names.
 
+## Price history is a Premium feature (owner, 2026-12-30)
+
+Everyone sees 1D and 7D, 7D first; 30D, 3M and All are locked and a press opens a quiet Premium line in place, never by itself
+(`lib/history-access.ts`, `components/HistoryRanges.tsx`). Never send more than the free week in a page or the quick view's data. A paid
+range draws the shops' own prices only, never eBay's or Amazon's. `tests/history-access.test.ts`.
+
 ## Checks
 
 ```

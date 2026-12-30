@@ -22,6 +22,7 @@ import { TrackView } from "@/components/explore/TrackView";
 import { RecentlyViewed } from "@/components/explore/RecentlyViewed";
 import { PriceTable } from "@/components/PriceTable";
 import { PriceHistory } from "@/components/Sparkline";
+import { weekOfHistory } from "@/lib/history-week";
 import { RegionTabs } from "@/components/RegionPicker";
 import { TileGrid } from "@/components/ProductTile";
 import { OutLink } from "@/components/OutLink";
@@ -348,7 +349,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
               (history[r.code]?.length ?? 0) > 1 ? (
                 <div key={r.code} className={`rp rp-${r.code}`}>
                   <h2 className="h-display mb-3 text-lg">Price history</h2>
-                  <PriceHistory series={history[r.code]} region={r.code} today={today} />
+                  <PriceHistory history={weekOfHistory(history[r.code], today)} slug={f.slug} region={r.code} today={today} />
                 </div>
               ) : null,
             )}
