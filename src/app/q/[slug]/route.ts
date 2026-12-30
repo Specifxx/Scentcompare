@@ -10,6 +10,7 @@ import { priceRows } from "@/components/PriceTable";
 import { prebuiltProducts } from "@/lib/index-tiers";
 import { shareTexts } from "@/lib/share-texts";
 import { dayNumber } from "@/lib/history";
+import { weekOfHistory } from "@/lib/history-week";
 import { ebayAffiliateUrl, ebaySearchUrl, searchQuery, subId } from "@/lib/affiliate";
 
 export const dynamic = "force-static";
@@ -35,7 +36,9 @@ export function GET(_req: Request, { params }: { params: { slug: string } }) {
   // The top of the quick view (owner, 2026-12-28): each region's tagged eBay search, and its price history for the small chart.
   const search = Object.fromEntries(REGIONS.map((r) => [r.code, ebaySearchUrl(searchQuery(f), r.code, subId(r.code, "quickview_tile", f.ean))]));
   const past = getHistory()[f.ean] ?? {};
-  const history = { today: dayNumber(new Date().toISOString().slice(0, 10)), series: Object.fromEntries(REGIONS.flatMap((r) => (r.code in past ? [[r.code, past[r.code]]] : []))) };
+  // The last 7 days only, whoever asks: a member's browser reads /h/<slug> for the rest (lib/history-access.ts).
+  const today = dayNumber(new Date().toISOString().slice(0, 10));
+  const history = { today, series: Object.fromEntries(REGIONS.flatMap((r) => { const w = weekOfHistory(past[r.code], today); return w ? [[r.code, w]] : []; })) };
   // The share messages per region (lib/share-texts.ts), written here at build like the rest.
   // "Smells like" in one line, from the same agreed notes as the product page's panel; absent when no store lists notes.
   const n = notesOf(f);
