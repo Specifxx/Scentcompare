@@ -215,8 +215,8 @@ function Row({ name, sub, price, total, checkedAt, status, href, paid, highlight
         <span className={highlight ? "pr-p text-accent-deep" : "pr-p"}>
           {total && total !== price ? (
             <>
-              <span className="block text-right">{total}</span>
-              <span className="block text-right text-xs font-normal text-soft">item {price}</span>
+              <span className="block sm:text-right">{total}</span>
+              <span className="block sm:text-right text-xs font-normal text-soft">item {price}</span>
             </>
           ) : (
             <>

@@ -3066,3 +3066,8 @@ watches. It doesn't have any details there."
 - Locked controls lead straight to `/premium`. The signed-out alerts page says what alerts do, what is free and both ways in. One line about
   Premium follows a set alert (and the deals list, where there is one). No new pop-up.
 - The collection is free, so it is no longer sold as a Premium feature. `tests/premium-open.test.ts`.
+
+## 2026-12-30: On phones a price row takes two lines
+
+The name, votes, stock line, price and button shared one line, so on a 390px screen "Amazon" broke into "Amaz / on" and its stock label ran
+to seven lines. Below 640px the name and stock line now take the full width and the price and button sit under them. Computers are unchanged.

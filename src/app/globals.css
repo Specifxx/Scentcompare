@@ -133,11 +133,12 @@ html:not([data-region]) .rn-US { display: none; }
     @apply border-t border-line;
   }
   /* Price rows (components/PriceRows.tsx): short names for the same Tailwind values, drawn on every row of six regions. */
+  /* On a phone the price and button take a second line, so a store's name and its stock line keep the whole width. */
   .pr {
-    @apply flex items-center gap-3 rounded-xl border px-3.5 py-3;
+    @apply flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border px-3.5 py-3 sm:flex-nowrap;
   }
   .pr-m {
-    @apply min-w-0 flex-1;
+    @apply min-w-0 flex-1 basis-full sm:basis-0;
   }
   .pr-n {
     @apply flex flex-wrap items-center gap-x-2 gap-y-0.5 font-semibold;
@@ -157,7 +158,7 @@ html:not([data-region]) .rn-US { display: none; }
   }
   .pr-b {
     /* 44px tap target on phones (mobile fixes, 2026-12-02, BUG-07). */
-    @apply min-h-11 shrink-0 px-4 py-1.5;
+    @apply ml-auto min-h-11 shrink-0 px-4 py-1.5 sm:ml-0;
   }
   /* The light plate under every product photo (store photos are shot on white). A near-white fade in both themes:
      on the night theme the old white-to-subtle gradient ended in the page's dark grey and read as a smudge. */
