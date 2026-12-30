@@ -3,12 +3,9 @@
 // one region-dependent part (the sizes) is switched by the same CSS classes as the price table.
 import Link from "next/link";
 import { REGIONS, REGION_BY_CODE, type RegionCode } from "@/site";
-import { STORE_BY_ID } from "@/content/stores";
 import { money, pct } from "@/lib/format";
 import { summarySentences, unitOf, type RegionFacts, type SizeRow } from "@/lib/product-facts";
 import type { Product } from "@/lib/types";
-
-const storeName = (id: string) => STORE_BY_ID[id]?.name ?? id;
 
 export function ProductFacts({ f, facts, sizes, updatedAt, kind }: { f: Product; facts: RegionFacts[]; sizes: Partial<Record<RegionCode, SizeRow[]>>; updatedAt?: string; kind: string }) {
   const sentences = summarySentences(f, facts, updatedAt, kind);
@@ -38,7 +35,7 @@ export function ProductFacts({ f, facts, sizes, updatedAt, kind }: { f: Product;
                 <td>
                   {x.low ? (
                     <>
-                      <span className="font-semibold tabular-nums">{money(x.low.p, x.region)}</span> <span className="text-soft">at {storeName(x.low.s)}</span>
+                      <span className="font-semibold tabular-nums">{money(x.low.p, x.region)}</span>
                     </>
                   ) : (
                     <span className="text-soft">Sold out</span>
@@ -92,7 +89,7 @@ export function ProductFacts({ f, facts, sizes, updatedAt, kind }: { f: Product;
                           )}
                         </th>
                         <td>
-                          <span className="font-semibold tabular-nums">{money(row.low.p, r.code)}</span> <span className="text-soft">at {storeName(row.low.s)}</span>
+                          <span className="font-semibold tabular-nums">{money(row.low.p, r.code)}</span>
                         </td>
                         <td className="whitespace-nowrap tabular-nums">
                           {money(row.unit, r.code)}

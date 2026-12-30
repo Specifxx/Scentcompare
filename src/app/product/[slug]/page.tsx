@@ -12,7 +12,7 @@ import { dayNumber, lowestOrderable } from "@/lib/history";
 import { decimal, money, niceDate } from "@/lib/format";
 import { prebuiltProducts } from "@/lib/index-tiers";
 import { productLine } from "@/lib/answer-lines";
-import { buyLink, ebayAffiliateUrl, ebaySearchUrl, searchQuery, subId } from "@/lib/affiliate";
+import { ebayAffiliateUrl, ebaySearchUrl, searchQuery, subId } from "@/lib/affiliate";
 import { EbayBlock } from "@/components/QuickView";
 import { ProductImage } from "@/components/ProductImage";
 import { popularity } from "@/lib/ratings";
@@ -25,7 +25,6 @@ import { PriceHistory } from "@/components/Sparkline";
 import { weekOfHistory } from "@/lib/history-week";
 import { RegionTabs } from "@/components/RegionPicker";
 import { TileGrid } from "@/components/ProductTile";
-import { OutLink } from "@/components/OutLink";
 import { BuyBarReveal } from "@/components/BuyBarReveal";
 import { AddToBasket } from "@/components/Basket";
 import { ReportPrice } from "@/components/ReportForms";
@@ -354,7 +353,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
               ) : null,
             )}
           </div>
-          <div data-item="rows" data-price-table className="order-5 min-w-0">
+          <div id="prices" data-item="rows" data-price-table className="order-5 min-w-0 scroll-mt-24">
           <h2 className="h-display mb-4 text-2xl">Every store&apos;s price</h2>
           {REGIONS.map((r) => (
             <div key={r.code} className={`rp rp-${r.code}`}>
@@ -400,20 +399,22 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
         <Faq f={f} regions={regions} rated={rated} notes={notes} facts={facts} sizes={sizes} />
       </section>
 
-      {/* Phone buy bar: the region's cheapest orderable store, slid up only once the visitor has scrolled past the price
-          table (owner, 2026-12-22: calmer pages). One line, one button; the paid alternative stays in the hero and the table. */}
+      {/* A phone's bar: the lowest price, how many stores, and the way back to the price table. It names no store and sells nothing by
+          itself (owner, 2026-12-30: no spotlight on one store's price). Shown only once the visitor has scrolled past the table. */}
       {REGIONS.map((r) => {
         const low = lowestOrderable(f.offers[r.code]);
         if (!low) return null;
+        const n = (f.offers[r.code] ?? []).filter((o) => o.st !== "out").length;
         return (
           <div key={r.code} className={`rp rp-${r.code}`}>
+            {/* data-buybar (set by BuyBarReveal): the phone bottom nav yields to it while it shows (BottomNav.tsx). */}
             <BuyBarReveal className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-line bg-card/95 px-4 py-1.5 backdrop-blur md:hidden">
               <p className="min-w-0 flex-1 truncate text-sm text-soft">
-                <span className="font-semibold tabular-nums text-ink">{money(low.p, r.code)}</span> at {storeName(low.s)}
+                From <span className="font-semibold tabular-nums text-ink">{money(low.p, r.code)}</span> · {n} store{n === 1 ? "" : "s"}
               </p>
-              <OutLink href={buyLink(low).href} event={{ source: low.s, region: r.code, placement: "buybar", ean: f.ean, to: buyLink(low).to }} className="btn-pop btn-buy px-5 py-1.5 text-sm">
-                Shop
-              </OutLink>
+              <a href="#prices" className="btn-pop btn-buy shrink-0 whitespace-nowrap px-5 py-1.5 text-sm">
+                See all prices
+              </a>
             </BuyBarReveal>
           </div>
         );
@@ -430,9 +431,9 @@ function Faq({ f, regions, rated, notes, facts, sizes }: { f: Product; regions: 
   const cheapest = regions.flatMap((r) => {
     const b = bestIn(f, r);
     const reg = REGIONS.find((x) => x.code === r)!;
-    return b ? [`${reg.phrase}, ${storeName(b.offer.s)} at ${money(b.offer.p, r)} (the lowest of ${b.stores} store${b.stores === 1 ? "" : "s"})`] : [];
+    return b ? [`${reg.phrase}, ${money(b.offer.p, r)} (the lowest of ${b.stores} store${b.stores === 1 ? "" : "s"})`] : [];
   });
-  if (cheapest.length) qa.push([`Where is ${f.name} cheapest?`, `At our last check: ${cheapest.join("; ")}.`]);
+  if (cheapest.length) qa.push([`What is the lowest price for ${f.name}?`, `At our last check: ${cheapest.join("; ")}.`]);
   // Computed from the day's offers and the recorded history: the spread between stores, the price per unit, the
   // best-value size (in the first region that sells two sizes) and the last price change.
   const sizeRegion = regions.find((r) => sizes[r]);

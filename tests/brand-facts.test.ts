@@ -14,9 +14,9 @@ test("a brand's paragraph: most stocked product, the price range per region, the
   const c = prod("Acme Three", { UK: [o("u1", 700, "out")] });
   const text = brandSentences("Acme", [a, b, c], "2026-11-13T07:00:00Z");
   assert.equal(text[0], "The most widely stocked Acme product we compare is Acme One, listed by 4 stores.");
-  assert.equal(text[1], "In the US, 2 of the 3 are in stock, and their lowest prices run from US$10.00 (Acme One at s1) to US$30.00 (Acme Two).");
-  assert.equal(text[2], "In the UK, one is in stock: Acme One, from £9.00 at u1.", "a sold-out listing is never a price");
-  assert.equal(text[3], "Stores in the US disagree most on Acme One: US$10.00 at s1 against US$20.00 at s3, with 3 stores holding stock.");
+  assert.equal(text[1], "In the US, 2 of the 3 are in stock, and their lowest prices run from US$10.00 (Acme One) to US$30.00 (Acme Two).");
+  assert.equal(text[2], "In the UK, one is in stock: Acme One, from £9.00.", "a sold-out listing is never a price");
+  assert.equal(text[3], "Stores in the US disagree most on Acme One: US$10.00 at the lowest against US$20.00 at the highest, with 3 stores holding stock.");
   assert.equal(text[4], "Prices are from our daily check on 13 November 2026.");
   assert.equal(text.length, 5);
 });
