@@ -1,3 +1,4 @@
+import { PremiumLine } from "@/components/plans/PremiumLine";
 import Link from "next/link";
 import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
@@ -59,6 +60,7 @@ export default function Deals() {
           </div>
         );
       })}
+      <PremiumLine at="deals" />
       <InlineAds page="deals" />
     </div>
   );
