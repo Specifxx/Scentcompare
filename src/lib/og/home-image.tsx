@@ -3,7 +3,6 @@ import path from "node:path";
 import { ImageResponse } from "next/og";
 import { REGION_BY_CODE, type RegionCode } from "@/site";
 import { money, niceDate } from "@/lib/format";
-import { storeName } from "@/lib/data";
 import type { HeroPick } from "@/lib/hero-picks";
 
 // The homepage's link preview (owner, 2026-11-05: "same with the link
@@ -98,7 +97,6 @@ export function homeImage(o: HomeImageOpts) {
                     <div style={{ display: "flex", fontSize: 27, fontWeight: 700, color: ACCENT }}>{money(pick.lo, o.region)}</div>
                     <div style={{ display: "flex", fontSize: 16, color: SOFT }}>{`${pick.stores} stores`}</div>
                   </div>
-                  <div style={{ display: "flex", fontSize: 15, color: SOFT, marginTop: 2, whiteSpace: "nowrap", overflow: "hidden" }}>{`cheapest at ${storeName(pick.loStore)}`}</div>
                 </div>
               </div>
             ))}

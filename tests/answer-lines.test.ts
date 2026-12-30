@@ -18,7 +18,7 @@ const product = (name: string, us: Offer[], brand = ""): Product =>
 
 test("the line says the product, the country, the day, the price and the store", () => {
   const f = product("Creed Aventus (50ml)", [offer("store-b", 29900), offer("store-a", 28400)]);
-  assert.equal(wantedLine([f], "US", DAY), "Cheapest Creed Aventus (50ml) in US stores on 21 December 2026: US$284.00 at store-a.");
+  assert.equal(wantedLine([f], "US", DAY), "Cheapest Creed Aventus (50ml) in US stores on 21 December 2026: US$284.00.");
   assert.equal(wantedLine([f], "US", undefined), null, "no day, no line");
   assert.equal(wantedLine([f], "UK", DAY), null, "not sold there");
 });
@@ -52,23 +52,23 @@ test("a sale page opens with two deals and how far each is under the dearest sto
   const lone = product("Backed by nobody", [offer("a", 2000), offer("b", 9000)]);
   assert.equal(
     dealsLine([lone, a, b, c], "US", DAY),
-    "Top deals in US stores on 21 December 2026: Montblanc Explorer 100ml, US$79.00 at a, 28% under the dearest store; Versace Eros 100ml, US$60.00 at a, 40% under the dearest store.",
+    "Top deals in US stores on 21 December 2026: Montblanc Explorer 100ml, US$79.00, 28% under the dearest store; Versace Eros 100ml, US$60.00, 40% under the dearest store.",
   );
   assert.match(dealsLine([a], "US", DAY) ?? "", /^Top deal in US stores/);
   assert.equal(dealsLine([lone], "US", DAY), null);
 });
 
-test("a product page says the day, the price and the store before the name its heading already says", () => {
+test("a product page says the day, the price before the name its heading already says", () => {
   const name = "Viktor & Rolf Spicebomb Extreme Eau de Parfum (90ml)";
   const said = (region: "US" | "NZ", total: number | null, n: number, day?: string) => {
     const l = productLine(product(name, []), region, offer("store-a", 8400), total, n, day);
     return `${l.before}${l.price}${l.after}`;
   };
-  assert.equal(said("US", null, 12, DAY), `As of 21 December 2026: US$84.00 at store-a is the cheapest in-stock price in US stores for ${name}, 12 stores compared.`);
+  assert.equal(said("US", null, 12, DAY), `As of 21 December 2026: US$84.00 is the cheapest in-stock price in US stores for ${name}, 12 stores compared.`);
   // The store is the cheapest once delivery is counted, and another's item price can be lower: the line says which it means.
-  assert.equal(said("US", 8999, 12, DAY), `As of 21 December 2026: US$84.00 at store-a (US$89.99 with delivery) is the cheapest delivered price we found in US stores for ${name}, 12 stores compared.`);
-  assert.equal(said("US", 8400, 2, DAY), `As of 21 December 2026: US$84.00 at store-a with free delivery is the cheapest delivered price we found in US stores for ${name}, 2 stores compared.`);
-  assert.match(said("NZ", null, 1), /^NZ\$84\.00 at store-a .* in New Zealand stores for .*, 1 store compared\.$/); // no day read, none said
+  assert.equal(said("US", 8999, 12, DAY), `As of 21 December 2026: US$84.00 (US$89.99 with delivery) is the cheapest delivered price we found in US stores for ${name}, 12 stores compared.`);
+  assert.equal(said("US", 8400, 2, DAY), `As of 21 December 2026: US$84.00 with free delivery is the cheapest delivered price we found in US stores for ${name}, 2 stores compared.`);
+  assert.match(said("NZ", null, 1), /^NZ\$84\.00 .* in New Zealand stores for .*, 1 store compared\.$/); // no day read, none said
   // Only the size and the barcode stand between the heading and the line: the other sizes can be sixty.
   const page = readFileSync("src/app/product/[slug]/page.tsx", "utf8");
   const at = (x: string) => page.indexOf(x);
@@ -82,9 +82,9 @@ test("a list names its first two bottles, one size of each, and says it in the s
   const b = product("Tom Ford Oud Wood 50ml", [offer("b", 12737), offer("a", 13000)]);
   assert.equal(
     pricesLine([a, otherSize, lone, b], "US", DAY),
-    "Lowest prices in US stores on 21 December 2026: Creed Aventus (100ml), US$344.99 at a; Tom Ford Oud Wood 50ml, US$127.37 at b.",
+    "Lowest prices in US stores on 21 December 2026: Creed Aventus (100ml), US$344.99; Tom Ford Oud Wood 50ml, US$127.37.",
   );
-  assert.equal(pricesLine([lone, a, otherSize], "US", DAY), "Cheapest Creed Aventus (100ml) in US stores on 21 December 2026: US$344.99 at a.");
+  assert.equal(pricesLine([lone, a, otherSize], "US", DAY), "Cheapest Creed Aventus (100ml) in US stores on 21 December 2026: US$344.99.");
   assert.equal(pricesLine([lone], "US", DAY), null);
   assert.equal(pricesLine([a, b], "US", undefined), null, "no day, no line");
 });
@@ -95,10 +95,10 @@ test("a price guide opens with its own table's first rows, never with one no oth
   const next = product("Next 100ml", [offer("b", 1625), offer("a", 1700)]);
   assert.equal(
     cheapestLine([dear, next, cheap], "US", DAY),
-    "Cheapest of the 3 most-stocked in US stores on 21 December 2026: Cheap 100ml, US$13.49 at a; Next 100ml, US$16.25 at b.",
+    "Cheapest of the 3 most-stocked in US stores on 21 December 2026: Cheap 100ml, US$13.49; Next 100ml, US$16.25.",
   );
   const odd = product("A tenth of every other store's price", [offer("a", 200), offer("b", 2100)]);
-  assert.equal(cheapestLine([dear, next, odd], "US", DAY), "Cheapest Next 100ml in US stores on 21 December 2026: US$16.25 at b.", "it is not called the cheapest of the table");
+  assert.equal(cheapestLine([dear, next, odd], "US", DAY), "Cheapest Next 100ml in US stores on 21 December 2026: US$16.25.", "it is not called the cheapest of the table");
   assert.equal(cheapestLine([odd], "US", DAY), null);
 });
 
@@ -114,9 +114,9 @@ test("a brand's typical price needs five bottles in stock; with fewer its page n
   assert.equal(brandsLine([small], "US", DAY), null);
   assert.equal(
     brandLine(lattafa, products, "US", DAY),
-    "Half of the 6 Lattafa fragrances in US stores cost US$19.00 or less on 21 December 2026. Lattafa A 100ml is US$19.00 at a.",
+    "Half of the 6 Lattafa fragrances in US stores cost US$19.00 or less on 21 December 2026. Lattafa A 100ml is US$19.00.",
   );
-  assert.equal(brandLine(small, small.products, "US", DAY), "Cheapest Lattafa A 100ml in US stores on 21 December 2026: US$19.00 at a.");
+  assert.equal(brandLine(small, small.products, "US", DAY), "Cheapest Lattafa A 100ml in US stores on 21 December 2026: US$19.00.");
 });
 
 test("a smells-like page names a bottle among its first three cards, and says when it is not the closest", () => {
@@ -127,7 +127,7 @@ test("a smells-like page names a bottle among its first three cards, and says wh
   const lone = (n: number) => alt(product(`Backed by nobody ${n}`, [offer("a", 1000), offer("b", 9000)]), 0.9);
   assert.equal(
     smellsLikeLine(ref, [club], "US", DAY),
-    "Closest cheaper match by notes in US stores on 21 December 2026: Club De Nuit 105ml, US$24.89 at a, 93% less per ml than Creed Aventus (100ml) at US$344.99.",
+    "Closest cheaper match by notes in US stores on 21 December 2026: Club De Nuit 105ml, US$24.89, 93% less per ml than Creed Aventus (100ml) at US$344.99.",
   );
   assert.match(smellsLikeLine(ref, [lone(1), club], "US", DAY) ?? "", /^A close, cheaper match by notes in US stores .*: Club De Nuit 105ml/);
   assert.equal(smellsLikeLine(ref, [lone(1), lone(2), lone(3), club], "US", DAY), null, "the fourth card is no close match");

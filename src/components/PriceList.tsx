@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { REGION_BY_CODE, type RegionCode } from "@/site";
-import { bestIn, spreadIn, storeName } from "@/lib/data";
+import { bestIn, spreadIn } from "@/lib/data";
 import { money, pct } from "@/lib/format";
-import { storeUrl } from "@/lib/affiliate";
 import type { Product } from "@/lib/types";
 
 /** One region's table: product, lowest price, where, how many stores, the saving. Cheapest first. */
@@ -19,7 +18,6 @@ export function PriceList({ region, products }: { region: RegionCode; products: 
           <tr>
             <th className="px-4 py-3 font-semibold">Product</th>
             <th className="px-4 py-3 font-semibold">Lowest price</th>
-            <th className="px-4 py-3 font-semibold">Cheapest at</th>
             <th className="px-4 py-3 text-right font-semibold">Stores</th>
             <th className="px-4 py-3 text-right font-semibold">Save</th>
           </tr>
@@ -33,11 +31,6 @@ export function PriceList({ region, products }: { region: RegionCode; products: 
                 </Link>
               </td>
               <td className="whitespace-nowrap px-4 py-2.5 font-semibold tabular-nums">{money(b.offer.p, region)}</td>
-              <td className="px-4 py-2.5">
-                <a href={storeUrl(b.offer.s, b.offer.u)} target="_blank" rel="nofollow noopener" className="hover:underline">
-                  {storeName(b.offer.s)}
-                </a>
-              </td>
               <td className="px-4 py-2.5 text-right tabular-nums">{b.stores}</td>
               <td className="px-4 py-2.5 text-right tabular-nums text-save">{s != null && s >= 0.05 ? pct(s) : "–"}</td>
             </tr>

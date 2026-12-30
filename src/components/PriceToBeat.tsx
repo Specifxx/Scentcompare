@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { REGIONS } from "@/site";
-import { getProducts, storeName } from "@/lib/data";
+import { getProducts } from "@/lib/data";
 import { beatRows, beatSummary, MIN_STORES } from "@/lib/price-to-beat";
 import { money, pct } from "@/lib/format";
 
@@ -42,7 +42,6 @@ export function PriceToBeat({ event, limit = 15 }: { event: string; limit?: numb
                     </td>
                     <td className="whitespace-nowrap py-2 pr-2 text-right">
                       <span className="font-semibold">{money(row.low, r.code)}</span>
-                      <span className="block text-xs text-soft">{storeName(row.lowStore)}</span>
                     </td>
                     <td className="whitespace-nowrap py-2 text-right">
                       {money(row.typical, r.code)}

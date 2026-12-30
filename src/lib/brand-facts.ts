@@ -1,11 +1,9 @@
 // What a brand page can say in words about its own prices (2026-11-14), read from the day's offers like the product
 // page's summary (lib/product-facts.ts): never typed in, never converted between currencies. Pure functions.
 import { REGIONS, REGION_BY_CODE, type RegionCode } from "@/site";
-import { STORE_BY_ID } from "@/content/stores";
 import { money, niceDate } from "./format";
 import type { Offer, Product } from "./types";
 
-const storeName = (id: string) => STORE_BY_ID[id]?.name ?? id;
 const inStock = (f: Product, r: RegionCode): Offer[] => (f.offers[r] ?? []).filter((o) => o.st !== "out").sort((a, b) => a.p - b.p);
 const storesOf = (f: Product) => new Set(Object.values(f.offers).flatMap((o) => (o ?? []).map((x) => x.s))).size;
 
@@ -31,10 +29,10 @@ export function brandSentences(name: string, products: Product[], updatedAt: str
     const hi = byLow[byLow.length - 1];
     out.push(
       list.length === 1
-        ? `${phrase}, one is in stock: ${lo.f.name}, from ${money(lo.stock[0].p, r)} at ${storeName(lo.stock[0].s)}.`
+        ? `${phrase}, one is in stock: ${lo.f.name}, from ${money(lo.stock[0].p, r)}.`
         : lo.stock[0].p === hi.stock[0].p
           ? `${phrase}, ${list.length} of the ${products.length} are in stock, each from ${money(lo.stock[0].p, r)}.`
-          : `${phrase}, ${list.length} of the ${products.length} are in stock, and their lowest prices run from ${money(lo.stock[0].p, r)} (${lo.f.name} at ${storeName(lo.stock[0].s)}) to ${money(hi.stock[0].p, r)} (${hi.f.name}).`,
+          : `${phrase}, ${list.length} of the ${products.length} are in stock, and their lowest prices run from ${money(lo.stock[0].p, r)} (${lo.f.name}) to ${money(hi.stock[0].p, r)} (${hi.f.name}).`,
     );
   }
   // The product whose stores disagree most, in the brand's biggest region.
@@ -49,7 +47,7 @@ export function brandSentences(name: string, products: Product[], updatedAt: str
     const g = gaps[0];
     if (g) {
       out.push(
-        `Stores ${REGION_BY_CODE[r].phrase} disagree most on ${g.f.name}: ${money(g.lo.p, r)} at ${storeName(g.lo.s)} against ${money(g.hi.p, r)} at ${storeName(g.hi.s)}, with ${g.stock.length} stores holding stock.`,
+        `Stores ${REGION_BY_CODE[r].phrase} disagree most on ${g.f.name}: ${money(g.lo.p, r)} at the lowest against ${money(g.hi.p, r)} at the highest, with ${g.stock.length} stores holding stock.`,
       );
     }
   }
