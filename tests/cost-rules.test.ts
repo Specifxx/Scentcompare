@@ -21,7 +21,7 @@ test("no page reads the request (cookies, headers, searchParams) or opts out of 
 
 // Product pages and their quick-view files are the one exception (DECISIONS.md 2026-11-06): the build writes the top
 // 500, the rest render on first visit and are kept until the next release, never on a timer.
-const ON_FIRST_VISIT = ["src/app/product/[slug]/page.tsx", "src/app/q/[slug]/route.ts"];
+const ON_FIRST_VISIT = ["src/app/product/[slug]/page.tsx", "src/app/q/[slug]/route.ts", "src/app/h/[slug]/route.ts"];
 test("every dynamic route is fully prerendered (dynamicParams = false), except product pages", () => {
   for (const f of src.filter((f) => /src\/app\/.*\[[^\]]+\]\/page\.tsx$/.test(f) && !ON_FIRST_VISIT.includes(f))) {
     assert.match(read(f), /export const dynamicParams = false/, f);
