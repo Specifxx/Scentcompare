@@ -1,3 +1,4 @@
+import { DayBar } from "@/components/plans/DayBar";
 import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -130,6 +131,8 @@ export default function Home() {
       </Hero>
 
       <div className="mx-auto max-w-6xl px-4 home-flow">
+      {/* A free day of Premium for coming back (owner, 2026-12-30; components/plans/DayBar.tsx): one slim row, as tall in every state. */}
+      <DayBar place="home" className="pl-daily-home pl-daily-gap" />
         {/* Popular first (owner, 2026-12-01, KaeYoung's request, ported): right under the hero, above the section tiles. */}
         {/* Hot right now leads (owner, 2026-12-07: only the hottest products matter): the shops' own best-sellers and what is
             going round, lib/hype-score.ts. Popular follows it. */}
