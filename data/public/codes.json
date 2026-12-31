@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-30T17:16:30.881Z",
+ "updatedAt": "2026-12-31T17:39:38.995Z",
  "stores": {
   "hottperfume": {
    "live": [
@@ -266,48 +266,7 @@
    ]
   },
   "fragrance-click": {
-   "live": [
-    {
-     "id": "aw-3754476",
-     "title": "Sign up for an extra 5% Off",
-     "start": "2026-02-26T08:39:00.000Z",
-     "end": "2026-12-31T08:38:00.000Z",
-     "regions": "all",
-     "seen": "2026-11-26"
-    },
-    {
-     "id": "aw-3754468",
-     "title": "Up to 50% Off on Gifts Sets",
-     "start": "2026-02-26T08:37:00.000Z",
-     "end": "2026-12-31T08:36:00.000Z",
-     "regions": "all",
-     "seen": "2026-11-26"
-    },
-    {
-     "id": "aw-3754454",
-     "title": "Men's Aftershave, up to 50%",
-     "start": "2026-02-26T08:30:00.000Z",
-     "end": "2026-12-31T08:25:00.000Z",
-     "regions": "all",
-     "seen": "2026-11-26"
-    },
-    {
-     "id": "aw-3754438",
-     "title": "Free Tracked Delivery on All Orders",
-     "start": "2026-02-26T08:25:00.000Z",
-     "end": "2026-12-31T08:23:00.000Z",
-     "regions": "all",
-     "seen": "2026-11-26"
-    },
-    {
-     "id": "aw-3754422",
-     "title": "Save up to 65% on Designer Fragrances",
-     "start": "2026-02-26T08:19:00.000Z",
-     "end": "2026-12-31T08:11:00.000Z",
-     "regions": "all",
-     "seen": "2026-11-26"
-    }
-   ],
+   "live": [],
    "ended": []
   },
   "perfume-market": {
@@ -356,26 +315,10 @@
      "seen": "2026-11-26"
     },
     {
-     "id": "aw-4120928",
-     "title": "Up to 65% off",
-     "start": "2026-09-22T14:49:00.000Z",
-     "end": "2026-12-31T20:59:00.000Z",
-     "regions": "all",
-     "seen": "2026-11-26"
-    },
-    {
      "id": "aw-4120921",
      "title": "New Arrivals",
      "start": "2026-09-22T14:42:00.000Z",
      "end": "2027-04-30T20:59:00.000Z",
-     "regions": "all",
-     "seen": "2026-11-26"
-    },
-    {
-     "id": "aw-3672118",
-     "title": "Get up to 60% Off on Perfume Gift Sets",
-     "start": "2026-01-12T11:05:00.000Z",
-     "end": "2026-12-31T11:04:00.000Z",
      "regions": "all",
      "seen": "2026-11-26"
     },
