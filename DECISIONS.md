@@ -2987,6 +2987,16 @@ top of every page: `layout.tsx` writes `data-festive` into the page all year, an
 for `data-season="christmas"` as well, so the visitor's own calendar ends them. On phones the product page's Share button also covered
 the photo's corner; it now drops to its own line when the two do not fit.
 
+## Is January a good time to buy perfume, and scroll-driven blocks in posts (2026-12-29)
+
+Bill, 29 Dec: new-year guides on every site, "make them really cool, dynamic, like have some scroll animations". The post answers one
+question from our own history: each bottle's cheapest price on 27 to 30 November against 28 December, bottles with 2+ stores in that
+country. Every such figure is dated in the text; the price table is live.
+
+- A section may carry `html`, a block from `src/lib/story.ts` (`src/app/story.css`): plain HTML and CSS scroll timelines, no script,
+  readable without motion, still for reduced motion.
+- The history starts on 10 November 2026, so no claim is made about any other season.
+
 ## 2026-12-29 · The home page shows what the site does while you scroll, and the search box can be tried with a tap (owner)
 
 "when you scroll down, it visually like shows you like what our website does ... like the price rows and everything in a very, very like very cool
