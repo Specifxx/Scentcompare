@@ -3,7 +3,6 @@ import path from "node:path";
 import { ImageResponse } from "next/og";
 import { REGION_BY_CODE, type RegionCode } from "@/site";
 import { money, niceDate, pct } from "@/lib/format";
-import { storeName } from "@/lib/data";
 import type { ShareRow } from "./share-rows";
 
 // A price guide's share card: the region's best-stocked products where the same
@@ -70,7 +69,7 @@ export function guideImage(opts: { region: RegionCode; title: string; kicker: st
               <div key={x.slug} style={{ display: "flex", alignItems: "center", padding: "8px 0", borderTop: i ? `1px solid ${LINE}` : "none" }}>
                 <div style={{ display: "flex", flexDirection: "column", flex: 1, minWidth: 0, paddingRight: 16 }}>
                   <div style={{ display: "flex", fontSize: 23, fontWeight: 700, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{shortName(x.name)}</div>
-                  <div style={{ display: "flex", fontSize: 16, color: SOFT, marginTop: 2 }}>{`${x.size && !/^1 [a-z]+$/i.test(x.size) ? `${x.size} · ` : ""}${x.stores} stores · cheapest at ${storeName(x.loStore)}`}</div>
+                  <div style={{ display: "flex", fontSize: 16, color: SOFT, marginTop: 2 }}>{`${x.size && !/^1 [a-z]+$/i.test(x.size) ? `${x.size} · ` : ""}${x.stores} stores`}</div>
                 </div>
                 <div style={{ ...cell, fontSize: 25, fontWeight: 700, color: ACCENT }}>{money(x.lo, region)}</div>
                 <div style={{ ...cell, fontSize: 23, color: SOFT }}>{money(x.hi, region)}</div>

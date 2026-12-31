@@ -127,6 +127,8 @@ products: never a match, a price order, the cheapest or the alert feed. `tests/h
 - **The quick view's order (owner, 2026-12-28: the listings "should be at the very, very top"):** photo, name and cheapest price on the left;
   on the right eBay (`EbayBlock`: the stored listing, else a slim tagged search), the small price history, then the price rows, then Share.
   `tests/quickview-order.test.ts`.
+- **Item pages the same (owner, 2026-12-30):** left photo and name, the alert, facts; right eBay, price history, the price rows. No best-price box.
+  `tests/item-page-order.test.ts`.
 
 ## Design
 
@@ -167,6 +169,19 @@ the owner. When you add a scheduled job, an external API or anything with a limi
   dexcompare.io (owner); every other host stays as it is.
 - **No pop-unders, no `window.open` on load, no cross-host redirects, no interstitials, no ad-network pop scripts.** The only
   automatic navigation is a same-host market choice, and a click never opens anything but what it names.
+
+## Price history is a Premium feature (owner, 2026-12-30)
+
+Everyone sees 1D and 7D, 7D first; 30D, 3M and All are locked and a press opens a quiet Premium line in place, never by itself
+(`lib/history-access.ts`, `components/HistoryRanges.tsx`). Never send more than the free week in a page or the quick view's data. A paid
+range draws the shops' own prices only, never eBay's or Amazon's. `tests/history-access.test.ts`.
+
+## No best-price spotlight (owner, 2026-12-30)
+
+"We should not have like an area ... spotlighting the best price, like buy from, like cheapest at this site ... It should be like a non-biased price row where
+you have all the price rows, and we still just have eBay and TCG Play at the very top." No box, sticky bar, button, tile, sentence, title or link picture
+names ONE store as the cheapest or the place to buy. Say "From $X · N stores" and link to the rows. Only the rows name stores, with their small tag; a list
+of deals on several products may name each row's store. `tests/no-price-spotlight.test.ts`.
 
 ## Checks
 

@@ -18,6 +18,7 @@ module.exports = {
     outputFileTracingIncludes: {
       "/product/[slug]": ["./data/public/**", "./data/amazon-live/**"],
       "/q/[slug]": ["./data/public/**", "./data/amazon-live/**"],
+      "/h/[slug]": ["./data/public/**"],
     },
   },
   // The shared account and alert service, on THIS site's own address (owner, 2026-11-19: sign-in never sends a visitor to another
@@ -56,6 +57,7 @@ module.exports = {
       // The quick view's JSON (one per product) is data for the pop-up, never a page to rank: robots.txt cannot hold it
       // back (no query to match), so the header does. The product page is the one URL for each product.
       { source: "/q/:slug*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+      { source: "/h/:slug*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
     ];
   },
 };

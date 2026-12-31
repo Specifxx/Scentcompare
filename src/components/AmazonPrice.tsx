@@ -17,7 +17,7 @@ export function AmazonPrice({ price, at, timeZone, zoneLabel, off, deal, until }
   if (!fresh) return null;
   const when = new Date(at).toLocaleString("en-GB", { timeZone, day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
   return (
-    <span className="shrink-0 text-right" title={AMAZON_PRICE_DISCLAIMER}>
+    <span className="shrink-0 sm:text-right" title={AMAZON_PRICE_DISCLAIMER}>
       {/* Amazon's own saving or deal badge on this listing (Black Friday, 2026-11-27), Amazon's claim, gone with the price after 24 hours. */}
       {dealOn && (deal || off) && (
         <span className="block text-[11px] font-semibold text-save">

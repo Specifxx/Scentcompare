@@ -88,9 +88,9 @@ test("the Creators API client stays build-side; only the price table and its pai
   for (const f of [...walk("src/app"), ...walk("src/components"), ...walk("src/lib")].filter((f) => /\.tsx?$/.test(f))) {
     const s = fs.readFileSync(f, "utf8");
     if (f !== "src/lib/amazon-creators.ts") assert.ok(!/amazon-creators/.test(s), `${f} imports the Creators API client`);
-    // The price table, and the paid alternative under the hero's cheapest store, which quotes that same row (2026-11-10).
+    // The price table.
     // And the deals card (lib/deal-picks.ts, owner 2026-11-28), which shows the price with its time and drops it after 24 hours.
-    if (/from "(@\/lib|\.)\/amazon-live"/.test(s)) assert.ok(["src/components/PriceTable.tsx", "src/lib/paid-alternative.ts", "src/lib/deal-picks.ts"].includes(f), `${f} reads live Amazon prices`);
+    if (/from "(@\/lib|\.)\/amazon-live"/.test(s)) assert.ok(["src/components/PriceTable.tsx", "src/lib/deal-picks.ts"].includes(f), `${f} reads live Amazon prices`);
     assert.ok(!/AMAZON_CREATORS/.test(s) || f === "src/lib/amazon-creators.ts", `${f} names the credentials`);
   }
   assert.match(fs.readFileSync(".gitignore", "utf8"), /^data\/amazon-live\/$/m);
@@ -158,11 +158,11 @@ test("the daily Amazon budget is the owner's share and env can only lower it (20
   const { amazonBudget, AMAZON_BUDGET, byAccount } = await import("../src/lib/amazon-asins");
   assert.equal(amazonBudget("search", "US", {}), AMAZON_BUDGET.search.US);
   assert.equal(amazonBudget("search", "UK", {}), AMAZON_BUDGET.search.other);
-  assert.equal(amazonBudget("build", "US", { AMAZON_BUILD_CALLS: "50" }), 50);
+  assert.equal(amazonBudget("build", "US", { AMAZON_BUILD_CALLS: "20" }), 20);
   assert.equal(amazonBudget("build", "US", { AMAZON_BUILD_CALLS: "99999" }), AMAZON_BUDGET.build.US, "never above the share");
   assert.equal(amazonBudget("search", "CA", { AMAZON_SEARCH_BUDGET: "0" }), 0);
   // A US day stays inside Amazon's 8,640 with room for the other sites on the account.
-  assert.ok(AMAZON_BUDGET.search.US + AMAZON_BUDGET.build.US <= 2500);
+  assert.ok(AMAZON_BUDGET.search.US + AMAZON_BUDGET.build.US <= 230);
   // Regions on one account run one after another; separate accounts overlap.
   const log: string[] = [];
   const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));

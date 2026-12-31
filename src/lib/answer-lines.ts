@@ -4,7 +4,7 @@
 // Amazon and the partners are never the store. The product is the most wanted one, never the lowest number on the page.
 // `productLine` is the product page's own.
 import type { RegionCode } from "@/site";
-import { altsIn, bestIn, bestTotalIn, familyKey, spreadIn, storeName, type Scent, type SmellsLikeAlt } from "./data";
+import { altsIn, bestIn, bestTotalIn, familyKey, spreadIn, type Scent, type SmellsLikeAlt } from "./data";
 import { money, niceDate } from "./format";
 import type { HotChart } from "./hot100";
 import { regionStats, typicalPrice } from "./price-report";
@@ -36,20 +36,20 @@ export function nameOnce(f: Pick<Product, "name" | "brand">): string {
   return fold(rest).startsWith(`${fold(f.brand)} `) ? `${f.brand} ${rest.slice(f.brand.length + 1)}` : f.name;
 }
 
-/** "Cheapest Creed Aventus (50ml) in US stores on 21 December 2026: US$284.00 at Fragrance Market." `list` is most wanted first. */
+/** "Cheapest Creed Aventus (50ml) in US stores on 21 December 2026: US$284.00." `list` is most wanted first. */
 export function wantedLine(list: readonly Product[], region: RegionCode, checkedAt: string | undefined): string | null {
   if (!checkedAt) return null;
   for (const f of list) {
     const best = backedBest(f, region);
-    if (best) return `Cheapest ${nameOnce(f)} in ${STORES[region]} on ${niceDate(checkedAt)}: ${money(best.p, region)} at ${storeName(best.s)}.`;
+    if (best) return `Cheapest ${nameOnce(f)} in ${STORES[region]} on ${niceDate(checkedAt)}: ${money(best.p, region)}.`;
   }
   return null;
 }
 
-const priced = (f: Product, o: Offer, region: RegionCode) => `${nameOnce(f)}, ${money(o.p, region)} at ${storeName(o.s)}`;
+const priced = (f: Product, o: Offer, region: RegionCode) => `${nameOnce(f)}, ${money(o.p, region)}`;
 
 /**
- * "Lowest prices in US stores on 22 December 2026: <bottle>, US$22.89 at <store>; <the next one>.", for a page that lists many, `list` in
+ * "Lowest prices in US stores on 22 December 2026: <bottle>, US$22.89; <the next one>.", for a page that lists many, `list` in
  * its own order. Each price is that bottle's own lowest; when only one bottle passes, `wantedLine` says so without the plural.
  */
 export function pricesLine(list: readonly Product[], region: RegionCode, checkedAt: string | undefined, max = 2): string | null {
@@ -108,13 +108,13 @@ export function brandLine(brand: Brand, list: readonly Product[], region: Region
   const half = `Half of the ${l.n} ${brand.name} fragrances in ${STORES[region]} cost ${money(l.half, region)} or less on ${niceDate(checkedAt)}.`;
   for (const f of list) {
     const best = backedBest(f, region);
-    if (best) return `${half} ${nameOnce(f)} is ${money(best.p, region)} at ${storeName(best.s)}.`;
+    if (best) return `${half} ${nameOnce(f)} is ${money(best.p, region)}.`;
   }
   return half;
 }
 
 /**
- * "Closest cheaper match by notes in US stores on 22 December 2026: <bottle>, US$24.89 at <store>, 93% less per ml than Creed Aventus
+ * "Closest cheaper match by notes in US stores on 22 December 2026: <bottle>, US$24.89, 93% less per ml than Creed Aventus
  * (100ml) at US$344.99.": the page's own first card whose price a second store backs up, of its first three (further down is no close match).
  */
 export function smellsLikeLine(ref: Scent, alts: SmellsLikeAlt[], region: RegionCode, checkedAt: string | undefined, among = 3): string | null {
@@ -142,22 +142,22 @@ export function reportLine(products: readonly Product[], region: RegionCode, che
   return `The cheapest price in ${STORES[region]} on ${niceDate(checkedAt)} is typically ${money(women, region)} for a women's perfume and ${money(men, region)} for a men's cologne, ${Math.round(gap * 100)}% under the dearest store's.`;
 }
 
-/** "Top deals in US stores on 27 December 2026: <product>, US$59.99 at <store>, 31% under the dearest store; <the next one>." */
+/** "Top deals in US stores on 27 December 2026: <product>, US$59.99, 31% under the dearest store; <the next one>." */
 export function dealsLine(deals: readonly Product[], region: RegionCode, checkedAt: string | undefined, max = 2): string | null {
   if (!checkedAt) return null;
   const said = deals
     .flatMap((f) => {
       const best = backedBest(f, region);
-      return best ? [`${nameOnce(f)}, ${money(best.p, region)} at ${storeName(best.s)}, ${Math.round(100 * (spreadIn(f, region) ?? 0))}% under the dearest store`] : [];
+      return best ? [`${nameOnce(f)}, ${money(best.p, region)}, ${Math.round(100 * (spreadIn(f, region) ?? 0))}% under the dearest store`] : [];
     })
     .slice(0, max);
   return said.length ? `Top deal${said.length > 1 ? "s" : ""} in ${STORES[region]} on ${niceDate(checkedAt)}: ${said.join("; ")}.` : null;
 }
 
 /**
- * A product page's line: the day, the price and the store before the name, which the heading right above already says. Said first, with the
+ * A product page's line: the day and the price before the name, never which store (owner, 2026-12-30: no spotlight on one store's price), which the heading right above already says. Said first, with the
  * size, the barcode and the other sizes between them, the name put the price past those 200 characters. The page sets `price` in bold.
- * `total` is what one item costs with delivery, when we know it: the store is then the cheapest by that total, as the table ranks it, and
+ * `total` is what one item costs with delivery, when we know it: it is then the lowest by that total, as the table ranks it, and
  * another store's item price can be lower, so the line says which of the two it means.
  */
 export function productLine(f: Pick<Product, "name">, region: RegionCode, best: Offer, total: number | null, stores: number, checkedAt: string | undefined): { before: string; price: string; after: string } {
@@ -165,6 +165,6 @@ export function productLine(f: Pick<Product, "name">, region: RegionCode, best: 
   return {
     before: checkedAt ? `As of ${niceDate(checkedAt)}: ` : "",
     price: money(best.p, region),
-    after: ` at ${storeName(best.s)}${delivered} is the cheapest ${total == null ? "in-stock price" : "delivered price we found"} in ${STORES[region]} for ${f.name}, ${stores} store${stores === 1 ? "" : "s"} compared.`,
+    after: `${delivered} is the cheapest ${total == null ? "in-stock price" : "delivered price we found"} in ${STORES[region]} for ${f.name}, ${stores} store${stores === 1 ? "" : "s"} compared.`,
   };
 }

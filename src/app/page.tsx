@@ -1,3 +1,4 @@
+import { DayBar } from "@/components/plans/DayBar";
 import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -7,6 +8,8 @@ import { ago } from "@/lib/format";
 import { LiveAgo } from "@/components/LiveAgo";
 import { CHRISTMAS_FESTIVE_LAYER } from "@/lib/season";
 import { SearchBox } from "@/components/SearchBox";
+import { HomeStory, heroTries } from "@/components/home/HomeStory";
+import { SearchTries } from "@/components/home/SearchTries";
 import { Hero, HeroHand, WaysIn } from "@/components/home/Hero";
 import { RegionChips } from "@/components/RegionPicker";
 import { TileGrid } from "@/components/ProductTile";
@@ -116,6 +119,7 @@ export default function Home() {
         </p>
         <div className="hero-search">
           <SearchBox big />
+          <SearchTries words={heroTries(wanted.US)} />
         </div>
         <div className="hidden sm:block"><RegionChips className="hero-markets" /></div>
         <div className="hero-meta max-sm:!hidden">
@@ -127,6 +131,8 @@ export default function Home() {
       </Hero>
 
       <div className="mx-auto max-w-6xl px-4 home-flow">
+      {/* A free day of Premium for coming back (owner, 2026-12-30; components/plans/DayBar.tsx): one slim row, as tall in every state. */}
+      <DayBar place="home" className="pl-daily-home pl-daily-gap" />
         {/* Popular first (owner, 2026-12-01, KaeYoung's request, ported): right under the hero, above the section tiles. */}
         {/* Hot right now leads (owner, 2026-12-07: only the hottest products matter): the shops' own best-sellers and what is
             going round, lib/hype-score.ts. Popular follows it. */}
@@ -203,6 +209,10 @@ export default function Home() {
             </ul>
           </Section>
         )}
+
+        {/* What the site does, shown while the page scrolls: after the ads, the prices and the guides, which stay the page's
+            main focus (owner, 2026-12-29). */}
+        <HomeStory wanted={wanted} className="mt-16" />
 
         {/* "How it works" and the guide list from md up (2026-11-19): on a phone the menu and footer reach the same
             pages without two more screens of text. */}

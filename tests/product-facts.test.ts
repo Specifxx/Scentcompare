@@ -64,10 +64,10 @@ test("region facts read the in-stock offers and the recorded history", () => {
 test("the summary states only what the data holds", () => {
   const text = summarySentences(f, regionFacts(f, history), "2026-11-13T07:00:00Z", "test stores").join(" ");
   assert.match(text, /^Acme Toner 150ml is listed by 5 of the test stores we check: 3 in the US, 1 in the UK and 1 in New Zealand\./);
-  assert.match(text, /At our last daily check \(13 November 2026\), the lowest in-stock price was US\$12\.99 at a in the US and £10\.63 at d in the UK\./);
+  assert.match(text, /At our last daily check \(13 November 2026\), the lowest in-stock price was US\$12\.99 in the US and £10\.63 in the UK\./);
   assert.match(text, /Every store that lists it in New Zealand was sold out\./);
   assert.match(text, /US\$8\.66 per 100 ml in the US and £7\.09 per 100 ml in the UK/);
-  assert.match(text, /b asks US\$15\.00, so the cheapest store with it in stock is US\$2\.01 \(13%\) lower/);
+  assert.match(text, /the dearest asks US\$15\.00, so the lowest in-stock price is US\$2\.01 \(13%\) lower/);
   assert.match(text, /moved between US\$12\.99 and US\$14\.00; today's US\$12\.99 is the lowest we have seen/);
   assert.deepEqual(summarySentences(prod("X", null, {}), [], undefined, "stores"), []);
   // A 100 ml bottle's price per 100 ml is its price: not repeated.
@@ -86,13 +86,13 @@ test("sizes: two or more different sizes in one unit, the cheapest per unit mark
   assert.deepEqual(sizeRows(big, [shade], "EU"), [], "one size in two shades is not a size comparison");
   const qa = factsQa(small, regionFacts(small, undefined), { region: "EU", rows });
   const best = qa.find(([q]) => q === "Which size is the best value?")!;
-  assert.match(best[1], /the 250ml is the cheapest per 100 ml: €2\.79 \(€6\.97 at b\)\. The other is the 55ml at €7\.09\./);
+  assert.match(best[1], /the 250ml is the cheapest per 100 ml: €2\.79 \(€6\.97 a bottle\)\. The other is the 55ml at €7\.09\./);
 });
 
 test("computed questions appear only when the data answers them", () => {
   const qa = factsQa(f, regionFacts(f, history), null);
   assert.deepEqual(qa.map(([q]) => q), ["How much do stores' prices for Acme Toner 150ml differ?", "How much is Acme Toner 150ml per 100 ml?", "Has the price of Acme Toner 150ml changed lately?"]);
-  assert.match(qa[0][1], /^In the US it runs from US\$12\.99 \(a\) to US\$15\.00 \(b\) across the 2 stores with it in stock, a gap of US\$2\.01 or 13%\.$/);
+  assert.match(qa[0][1], /^In the US it runs from US\$12\.99 to US\$15\.00 across the 2 stores with it in stock, a gap of US\$2\.01 or 13%\.$/);
   assert.match(qa[2][1], /^In the US the lowest price went from US\$14\.00 to US\$12\.99 on 4 November 2026\./);
   const one = prod("Acme Mask 30 sheets", "30 sheets", { UK: [o("d", 1063)] });
   assert.deepEqual(factsQa(one, regionFacts(one, undefined), null), [], "one store, no unit, no history: no computed question");

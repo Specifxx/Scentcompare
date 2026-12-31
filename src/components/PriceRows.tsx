@@ -170,7 +170,7 @@ function Row({ name, sub, price, total, checkedAt, status, href, paid, highlight
   // BUG-08: stock is always "as of" a check, never a bare "In stock". The server's text is corrected in the browser (LiveAgo).
   const stockLabel = s && status === "in" && checkedAt ? (
     <span className={`chip ${s.cls}`}>
-      In stock as of <LiveAgo iso={checkedAt} initial={ago(checkedAt)} />
+      <span>In stock as of <LiveAgo iso={checkedAt} initial={ago(checkedAt)} /></span>
     </span>
   ) : s ? (
     <span className={`chip ${s.cls}`}>{s.label}</span>
@@ -215,8 +215,8 @@ function Row({ name, sub, price, total, checkedAt, status, href, paid, highlight
         <span className={highlight ? "pr-p text-accent-deep" : "pr-p"}>
           {total && total !== price ? (
             <>
-              <span className="block text-right">{total}</span>
-              <span className="block text-right text-xs font-normal text-soft">item {price}</span>
+              <span className="block sm:text-right">{total}</span>
+              <span className="block sm:text-right text-xs font-normal text-soft">item {price}</span>
             </>
           ) : (
             <>

@@ -7,9 +7,8 @@ import type { ReactNode } from "react";
 import { REGIONS, SITE, type CatKey, type RegionCode } from "@/site";
 import { STORE_BY_ID } from "@/content/stores";
 import { LIVE_POSTS, POST_BY_SLUG, type Post, type Section } from "@/content/blog";
-import { bestIn, dealsIn, getBrands, getMeta, getProducts, orderableIn, popularIn, productsOfCat, storeName } from "@/lib/data";
+import { bestIn, dealsIn, getBrands, getMeta, getProducts, orderableIn, popularIn, productsOfCat } from "@/lib/data";
 import { money, niceDate, pct } from "@/lib/format";
-import { storeUrl } from "@/lib/affiliate";
 import { pricesLine } from "@/lib/answer-lines";
 import { rankProducts } from "@/lib/home-demand";
 import { AnswerLine } from "@/components/AnswerLine";
@@ -177,7 +176,7 @@ function BrandStores() {
                     <tr>
                       <th className="px-4 py-3 font-semibold">Product</th>
                       <th className="px-4 py-3 font-semibold">Brand store</th>
-                      <th className="px-4 py-3 font-semibold">Cheapest shop</th>
+                      <th className="px-4 py-3 font-semibold">Lowest at the shops</th>
                       <th className="px-4 py-3 text-right font-semibold">Difference</th>
                     </tr>
                   </thead>
@@ -191,10 +190,7 @@ function BrandStores() {
                         </td>
                         <td className="whitespace-nowrap px-4 py-2.5 tabular-nums">{money(official.p, r)}</td>
                         <td className="px-4 py-2.5">
-                          <span className="font-semibold tabular-nums">{money(shop.p, r)}</span>{" "}
-                          <a href={storeUrl(shop.s, shop.u)} target="_blank" rel="nofollow noopener" className="text-soft hover:underline">
-                            {storeName(shop.s)}
-                          </a>
+                          <span className="font-semibold tabular-nums">{money(shop.p, r)}</span>
                         </td>
                         <td className={`px-4 py-2.5 text-right tabular-nums ${shop.p < official.p ? "text-save" : "text-soft"}`}>
                           {shop.p < official.p ? `−${pct((official.p - shop.p) / official.p)}` : shop.p === official.p ? "same" : `+${pct((shop.p - official.p) / official.p)}`}

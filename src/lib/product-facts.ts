@@ -3,12 +3,9 @@
 // prints it as a short summary, a table of regions, a table of sizes and a few computed questions, so each product
 // page carries text that is its own. Pure functions: no file is read here.
 import { REGIONS, REGION_BY_CODE, type RegionCode } from "@/site";
-import { STORE_BY_ID } from "@/content/stores";
 import { money, niceDate, pct } from "./format";
 import { dayToDate } from "./history";
 import type { History, Offer, Product } from "./types";
-
-const storeName = (id: string) => STORE_BY_ID[id]?.name ?? id;
 
 export interface Unit {
   /** the size as a number in its own unit */
@@ -108,7 +105,7 @@ export function summarySentences(f: Product, facts: RegionFacts[], updatedAt: st
   const priced = facts.filter((x) => x.low);
   if (priced.length) {
     out.push(
-      `At our last daily check${updatedAt ? ` (${niceDate(updatedAt)})` : ""}, the lowest in-stock price was ${list(priced.map((x) => `${money(x.low!.p, x.region)} at ${storeName(x.low!.s)} ${phrase(x.region)}`))}.`,
+      `At our last daily check${updatedAt ? ` (${niceDate(updatedAt)})` : ""}, the lowest in-stock price was ${list(priced.map((x) => `${money(x.low!.p, x.region)} ${phrase(x.region)}`))}.`,
     );
   }
   const gone = facts.filter((x) => !x.low);
@@ -119,7 +116,7 @@ export function summarySentences(f: Product, facts: RegionFacts[], updatedAt: st
   const widest = [...priced].filter((x) => x.gapShare != null && x.gapShare >= 0.05).sort((a, b) => b.gapShare! - a.gapShare!)[0];
   if (widest) {
     out.push(
-      `Stores disagree most ${phrase(widest.region)}: ${storeName(widest.high!.s)} asks ${money(widest.high!.p, widest.region)}, so the cheapest store with it in stock is ${money(widest.gap, widest.region)} (${pct(widest.gapShare!)}) lower.`,
+      `Stores disagree most ${phrase(widest.region)}: the dearest asks ${money(widest.high!.p, widest.region)}, so the lowest in-stock price is ${money(widest.gap, widest.region)} (${pct(widest.gapShare!)}) lower.`,
     );
   }
   const h = priced.find((x) => x.hist);
@@ -182,7 +179,7 @@ export function factsQa(f: Product, facts: RegionFacts[], sizes: { region: Regio
   if (spread.length) {
     qa.push([
       `How much do stores' prices for ${f.name} differ?`,
-      `${spread.map((x) => `${phrase(x.region).replace(/^in /, "In ")} it runs from ${money(x.low!.p, x.region)} (${storeName(x.low!.s)}) to ${money(x.high!.p, x.region)} (${storeName(x.high!.s)}) across the ${stores(x.inStock)} with it in stock, a gap of ${money(x.gap, x.region)} or ${pct(x.gapShare!)}`).join(". ")}.`,
+      `${spread.map((x) => `${phrase(x.region).replace(/^in /, "In ")} it runs from ${money(x.low!.p, x.region)} to ${money(x.high!.p, x.region)} across the ${stores(x.inStock)} with it in stock, a gap of ${money(x.gap, x.region)} or ${pct(x.gapShare!)}`).join(". ")}.`,
     ]);
   }
   const u = unitOf(f);
@@ -196,7 +193,7 @@ export function factsQa(f: Product, facts: RegionFacts[], sizes: { region: Regio
     if (best) {
       qa.push([
         `Which size is the best value?`,
-        `Of the ${sizes.rows.length} sizes in stock ${phrase(sizes.region)}, the ${best.size} is the cheapest ${u.per}: ${money(best.unit, sizes.region)} (${best.unit === best.low.p ? "" : `${money(best.low.p, sizes.region)} `}at ${storeName(best.low.s)}). The ${rest.length === 1 ? "other is" : "others are"} ${list(rest.map((r) => `the ${r.size} at ${money(r.unit, sizes.region)}`))}.`,
+        `Of the ${sizes.rows.length} sizes in stock ${phrase(sizes.region)}, the ${best.size} is the cheapest ${u.per}: ${money(best.unit, sizes.region)}${best.unit === best.low.p ? "" : ` (${money(best.low.p, sizes.region)} a bottle)`}. The ${rest.length === 1 ? "other is" : "others are"} ${list(rest.map((r) => `the ${r.size} at ${money(r.unit, sizes.region)}`))}.`,
       ]);
     }
   }
