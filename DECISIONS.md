@@ -3140,3 +3140,12 @@ changing anything (2026-12-29) and then went straight to the last. That rule is 
 - Checked at 500 to 5,000 pixels a second, with thumb flicks on a slowed phone and with a wheel: every step shows up to about 1,500 a second and
   on repeated flicks. A single sweep of three or more screens a second can carry the stage off the screen before its last step.
   `tests/price-story.test.ts`.
+
+## 2026-12-31 · Google reads a short list; every other engine keeps every page (owner: "less is more")
+
+- Bill: "lets cut down on stuff to make our SEO better - less is more". In 90 days Google had shown 28 of the 300 products we listed, 5 of 55 brand pages and
+  4 of 41 "smells like" addresses (no clicks).
+- Google is asked to read the 150 most widely stocked products (`GOOGLE_PRODUCTS`, `lib/index-tiers.ts`; by store count, not hype, so a page does not flip with the
+  week's hype), every product search already finds, their brands, the categories, guides and blog. The other products and the "smells like" pages say noindex to
+  Google by name only.
+- They stay live, linked and open to Bing and the others; IndexNow still sends the longer list. Off switch `GOOGLE_CORE_ONLY`. `tests/google-core.test.ts`.

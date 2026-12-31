@@ -1,7 +1,7 @@
 import { codeStoreIndexable, codeStorePages } from "./codes-page";
 import { CATEGORIES, SITE } from "@/site";
 import { getBrands, getHistory, getMeta, getProducts, smellsLikePages } from "@/lib/data";
-import { sitemapProducts } from "@/lib/index-tiers";
+import { GOOGLE_CORE_ONLY, googleProducts, sitemapProducts } from "@/lib/index-tiers";
 import { GUIDES } from "@/lib/guides";
 import { LIVE_POSTS } from "@/content/blog";
 import { withoutOffSeasonSales } from "@/lib/sale-seasons";
@@ -40,7 +40,8 @@ function lastMoved(eans: string[]): string | undefined {
   return last ? dayToDate(last) : undefined;
 }
 
-const coreProducts = () => sitemapProducts(getProducts());
+// THE SHORT LIST since 2026-12-31 (owner: "less is more"; GOOGLE_CORE_ONLY in lib/index-tiers.ts).
+const coreProducts = () => googleProducts(getProducts());
 const productUrls = () => coreProducts().map((f) => dated(`/product/${f.slug}`, 0.7, lastMoved([f.ean])));
 
 export function sitemapParts(): string[] {
@@ -49,7 +50,7 @@ export function sitemapParts(): string[] {
 }
 
 export function sitemapPart(part: string): SitemapUrl[] | null {
-  if (part === "pages") return pageUrls();
+  if (part === "pages") return pageUrls(coreProducts(), !GOOGLE_CORE_ONLY);
   const m = /^products-(\d+)$/.exec(part);
   if (!m) return null;
   const i = Number(m[1]) - 1;
@@ -57,7 +58,10 @@ export function sitemapPart(part: string): SitemapUrl[] | null {
   return chunk.length ? chunk : null;
 }
 
-/** Every URL, in index order (IndexNow, tests). */
+/** The pages as they were offered before the short list: IndexNow sends the other engines all of them. */
+export const allPageUrls = () => pageUrls([...sitemapProducts(getProducts()), ...coreProducts()], true);
+
+/** Every URL Google is offered, in index order (tests). */
 export const allSitemapUrls = () => sitemapParts().flatMap((p) => sitemapPart(p) ?? []);
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -72,7 +76,7 @@ export function sitemapIndexXml(): string {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows.join("\n")}\n</sitemapindex>\n`;
 }
 
-function pageUrls(): SitemapUrl[] {
+function pageUrls(products: ReturnType<typeof coreProducts>, smellsLike: boolean): SitemapUrl[] {
   const today = new Date().toISOString().slice(0, 10);
   return [
     u("/", 1),
@@ -86,13 +90,13 @@ function pageUrls(): SitemapUrl[] {
     u("/basket", 0.5),
     u("/new", 0.7),
     u("/brands", 0.8),
-    ...((core) => getBrands().filter((b) => b.products.some((f) => core.has(f.slug))))(new Set(coreProducts().map((f) => f.slug))).map((b) => dated(`/brands/${b.slug}`, 0.8, lastMoved(b.products.map((f) => f.ean)))),
+    ...((core) => getBrands().filter((b) => b.products.some((f) => core.has(f.slug))))(new Set(products.map((f) => f.slug))).map((b) => dated(`/brands/${b.slug}`, 0.8, lastMoved(b.products.map((f) => f.ean)))),
     u("/notes", 0.7),
     // The note pages are not offered: 107 lists of the same bottles, and Google had sent none of them a visitor in 90 days (2026-12-25).
     // "Smells like, costs less" (lib/smells-like.ts): only references with 3+ alternatives have a page. The lean core
     // lists the SITEMAP_SMELLS_LIKE best-known; the rest stay indexable and linked from /smells-like and product pages.
     u("/smells-like", 0.7),
-    ...smellsLikePages().slice(0, SITEMAP_SMELLS_LIKE).map((x) => dated(`/smells-like/${x.ref.slug}`, 0.7)),
+    ...(smellsLike ? smellsLikePages() : []).slice(0, SITEMAP_SMELLS_LIKE).map((x) => dated(`/smells-like/${x.ref.slug}`, 0.7)),
     u("/guides", 0.7),
     ...GUIDES.map((g) => dated(`/guides/${g.slug}`, 0.8)),
     u("/blog", 0.6),

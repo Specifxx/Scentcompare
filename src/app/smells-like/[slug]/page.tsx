@@ -1,3 +1,4 @@
+import { GOOGLE_CORE_ONLY, NOT_FOR_GOOGLE } from "@/lib/index-tiers";
 import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -26,6 +27,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     title: `Smells like ${x.ref.name}? ${x.alts.length} real perfumes that cost less`,
     description: `${x.alts.length} perfumes from other houses whose notes overlap most with ${x.ref.name} and cost less per ml, with every store's price compared. Real bottles with their own barcodes, never dupes or clones.`,
     alternates: { canonical: `/smells-like/${x.ref.slug}` },
+    ...(GOOGLE_CORE_ONLY ? { robots: NOT_FOR_GOOGLE } : {}),
   };
 }
 

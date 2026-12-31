@@ -60,3 +60,20 @@ export const SITEMAP_PRODUCTS = 300;
 export function sitemapProducts(all: Product[]): Product[] {
   return prebuiltProducts(all).slice(0, SITEMAP_PRODUCTS);
 }
+
+/**
+ * LESS IS MORE (owner, 2026-12-31: "lets cut down on stuff to make our SEO better - less is more"; DECISIONS.md). Of the 300 products the
+ * sitemap listed, Google had shown 28 in 90 days. It is asked to read GOOGLE_PRODUCTS of them, the most widely stocked (not today's hype, which
+ * reorders weekly), plus every product search already finds. The other indexed products and the "smells like" pages (40 listed, no clicks) say
+ * noindex to Google by name only: they stay live, linked and open to Bing, ChatGPT and the others, and IndexNow still sends them.
+ * To undo it: GOOGLE_CORE_ONLY = false.
+ */
+export const GOOGLE_CORE_ONLY: boolean = true;
+export const GOOGLE_PRODUCTS = 150;
+export const NOT_FOR_GOOGLE = { index: true, follow: true, googleBot: { index: false, follow: true } };
+
+export function googleProducts(all: Product[]): Product[] {
+  if (!GOOGLE_CORE_ONLY) return sitemapProducts(all);
+  const stores = (f: Product) => Object.values(f.offers).reduce((n, o) => n + (o?.length ?? 0), 0);
+  return [...prebuiltProducts(all)].sort((a, b) => stores(b) - stores(a) || a.slug.localeCompare(b.slug)).slice(0, GOOGLE_PRODUCTS);
+}

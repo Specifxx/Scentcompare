@@ -70,6 +70,11 @@ Previews build only with `[preview]`, when the owner asks. `claude/*` and `ccr-*
   a 403, 429 or captcha stops that store (never worked around). Prices are never converted between currencies; a
   store whose own currency is not its region's is skipped. Slugs are kept forever (`data/state/slugs.json`).
 
+## Google reads a short list (owner, 2026-12-31: "less is more")
+
+150 widely stocked products (`GOOGLE_PRODUCTS`, `lib/index-tiers.ts`), products search finds, their brands, categories, guides and blog. Other products and
+"smells like" pages say noindex to Google by name only; other engines keep them and IndexNow sends them. Off switch `GOOGLE_CORE_ONLY`. `tests/google-core.test.ts`.
+
 ## What is hot leads (owner, 2026-12-07)
 
 `src/lib/hype-score.ts`: a product is hot when the shops' own best-seller lists say so (`data/public/hype.json`, read by the

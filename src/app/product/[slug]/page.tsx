@@ -1,3 +1,4 @@
+import { NOT_FOR_GOOGLE } from "@/lib/index-tiers";
 import { shopSuggestions } from "@/lib/shop-suggestions";
 import { HOME_DEMAND } from "@/lib/home-demand";
 import { InlineAds } from "@/components/InlineAds";
@@ -7,7 +8,7 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { culledTarget } from "@/lib/culled";
 import { CAT_BY_KEY, REGIONS, SITE, type RegionCode } from "@/site";
-import { productIndexed, smellsLikeForProduct, bestIn, bestTotalIn, familyKey, deliveredTotalOf, getMeta, notesOf, brandPages, getEbay, getHistory, getProduct, getProducts, productTitle, productsOfBrand, productsOfCat, regionsOf, storeCount, storeName, variantLabel, variantLabels, variantsOf } from "@/lib/data";
+import { productForGoogle, productIndexed, smellsLikeForProduct, bestIn, bestTotalIn, familyKey, deliveredTotalOf, getMeta, notesOf, brandPages, getEbay, getHistory, getProduct, getProducts, productTitle, productsOfBrand, productsOfCat, regionsOf, storeCount, storeName, variantLabel, variantLabels, variantsOf } from "@/lib/data";
 import { dayNumber, lowestOrderable } from "@/lib/history";
 import { decimal, money, niceDate } from "@/lib/format";
 import { prebuiltProducts } from "@/lib/index-tiers";
@@ -78,7 +79,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     title,
     description,
     alternates: { canonical: `/product/${f.slug}` },
-    robots: productIndexed(f) ? undefined : { index: false, follow: true },
+    ...(!productIndexed(f) ? { robots: { index: false, follow: true } } : productForGoogle(f) ? {} : { robots: NOT_FOR_GOOGLE }),
     // A page's openGraph replaces the root's, so a product with no store photo keeps the site's own card.
     openGraph: { title: ogTitle, description, url: `/product/${f.slug}`, images: [{ url: f.img ?? "/opengraph-image" }] },
   };
