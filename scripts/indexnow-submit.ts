@@ -3,7 +3,7 @@
 // Webmaster Tools also reads the sitemap.
 import { CATEGORIES, SITE } from "@/site";
 import { getProducts } from "@/lib/data";
-import { sitemapPart } from "@/lib/sitemap";
+import { allPageUrls } from "@/lib/sitemap";
 import { isIndexable } from "@/lib/index-tiers";
 import { LIVE_POSTS } from "@/content/blog";
 
@@ -16,7 +16,7 @@ async function main() {
   const fresh = getProducts().filter((f) => f.first >= week && isIndexable(f)).map((f) => `${site}/product/${f.slug}`);
   const posts = ["/blog", ...LIVE_POSTS.map((p) => `/blog/${p.slug}`)].map((p) => `${site}${p}`);
   // Every page the sitemap lists that is not a product: hubs, guides, brands, notes, smells-like (Bing showed 0 pages, 2026-11-11).
-  const pages = (sitemapPart("pages") ?? []).map((x) => x.url);
+  const pages = allPageUrls().map((x) => x.url);
   const urls = [...new Set([...hubs, ...pages, ...posts, ...fresh])].slice(0, 1000);
   const res = await fetch("https://api.indexnow.org/indexnow", {
     method: "POST",
