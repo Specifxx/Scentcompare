@@ -23,6 +23,6 @@ test("the newest known date wins, and no date is invented", () => {
 test("the note pages are out of Google and its sitemap, and open to every other engine (2026-12-25)", async () => {
   const { readFileSync } = await import("node:fs");
   const page = readFileSync(new URL("../src/app/notes/[note]/page.tsx", import.meta.url), "utf8");
-  assert.match(page, /robots: \{ index: true, follow: true, googleBot: \{ index: false, follow: true \} \}/);
+  assert.match(page, /robots: \{ index: true, follow: true, googleBot: "none" \}/);
   assert.doesNotMatch(readFileSync(new URL("../src/lib/sitemap.ts", import.meta.url), "utf8"), /notePages\(\)/);
 });
