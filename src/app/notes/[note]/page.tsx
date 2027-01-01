@@ -36,7 +36,7 @@ export function generateMetadata({ params }: { params: { note: string } }): Meta
     ),
     alternates: { canonical: `/notes/${n.key}` },
     // Live, linked and open to every engine but Google, which had read these lists and sent none of them a visitor in 90 days (2026-12-25).
-    robots: { index: true, follow: true, googleBot: { index: false, follow: true } },
+    robots: { index: true, follow: true, googleBot: "none" },
   };
 }
 
