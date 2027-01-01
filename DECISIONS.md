@@ -3149,3 +3149,12 @@ changing anything (2026-12-29) and then went straight to the last. That rule is 
   week's hype), every product search already finds, their brands, the categories, guides and blog. The other products and the "smells like" pages say noindex to
   Google by name only.
 - They stay live, linked and open to Bing and the others; IndexNow still sends the longer list. Off switch `GOOGLE_CORE_ONLY`. `tests/google-core.test.ts`.
+
+## 2027-01-01: The region row is on the phone home page (owner)
+
+Owner: "On mobile phone we should include the region switcher on the home page to pick a region".
+
+- It replaces the phone rule that hid the row (26 November and 21 December, to cut clutter above the products): one line under the
+  search, flag and code, every region in view, no second row and no sideways scroll.
+- `globals.css` `region-strip` is the same block on every site; the header keeps its own region menu. Nothing changes at 640px and up.
+  `tests/phone-region-row.test.ts`.
