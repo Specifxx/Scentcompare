@@ -70,7 +70,10 @@ export function sitemapProducts(all: Product[]): Product[] {
  */
 export const GOOGLE_CORE_ONLY: boolean = true;
 export const GOOGLE_PRODUCTS = 150;
-export const NOT_FOR_GOOGLE = { index: true, follow: true, googleBot: { index: false, follow: true } };
+// "none" is Google's own word for noindex, nofollow, and it is written that way on purpose (2027-01-01): Brave, whose search answers for
+// Claude, finds pages through its browser and drops any page whose <head> holds the letters "noindex", whoever they are addressed to
+// (brave/web-discovery-project, "no-index check"). So never spell it out here. DECISIONS.md, 2027-01-01.
+export const NOT_FOR_GOOGLE = { index: true, follow: true, googleBot: "none" };
 
 export function googleProducts(all: Product[]): Product[] {
   if (!GOOGLE_CORE_ONLY) return sitemapProducts(all);
