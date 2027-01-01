@@ -1,3 +1,4 @@
+import { PremiumLine } from "@/components/plans/PremiumLine";
 import { NOT_FOR_GOOGLE } from "@/lib/index-tiers";
 import { shopSuggestions } from "@/lib/shop-suggestions";
 import { HOME_DEMAND } from "@/lib/home-demand";
@@ -361,6 +362,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
               <PriceTable f={f} region={r.code} ebay={ebay[r.code]} />
             </div>
           ))}
+          <PremiumLine at="item" />
           {/* The fine print, folded (still in the page's HTML): the table is the point, the method is one tap away. */}
           <details className="fine mt-3 text-xs leading-relaxed text-soft">
             <summary>How these prices are checked</summary>
