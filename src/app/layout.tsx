@@ -4,7 +4,7 @@ import localFont from "next/font/local";
 import { MOTION_BOOT, MOTION_SCRIPT } from "@/lib/motion";
 import type { Metadata, Viewport } from "next";
 import { ADSENSE_CLIENT } from "@/lib/adsense";
-import { Analytics } from "@vercel/analytics/react";
+import { HumanAnalytics } from "@/components/HumanAnalytics";
 import { ShareArrival } from "@/components/ShareArrival";
 import "./globals.css";
 import "./story.css";
@@ -122,7 +122,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Phones: the eBay tiles in the phone dock, after a scroll, never on a product page. */}
         <RailDock />
         <SuggestedForYou />
-        <Analytics />
+        <HumanAnalytics />
         <AdSeenTracker />
         <ShareArrival />
         {/* Scroll reveals: shows what is on screen, then lets the rest ease in as it scrolls into view. */}
