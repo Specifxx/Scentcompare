@@ -67,7 +67,7 @@ export default function ComparePerfumePrices() {
   return (
     <div className="mx-auto max-w-6xl px-4">
       <Crumbs items={[{ name: "Compare perfume prices", path: "/compare-perfume-prices" }]} />
-      <PageHead
+      <PageHead region
         eyebrow="Compare prices"
         title="Compare perfume prices"
         sub={

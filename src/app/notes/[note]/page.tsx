@@ -63,7 +63,7 @@ export default function NotePage({ params }: { params: { note: string } }) {
         <span className="mx-1.5">/</span>
         <span className="text-ink">{n.name}</span>
       </nav>
-      <PageHead
+      <PageHead region
         eyebrow={`Smells like · ${fam.name}`}
         title={`Perfumes with ${lower}`}
         sub={

@@ -18,7 +18,7 @@ export default function Notes() {
   return (
     <div className="mx-auto max-w-6xl px-4">
       <JsonLd data={breadcrumbLd([{ name: "Scent notes", path: "/notes" }])} />
-      <PageHead
+      <PageHead region
         fan={fanOf(productsWithNote(pages[0]?.note.key ?? ""))}
         title="Shop perfume by scent note"
         sub="Can't test a sample online? Start from a smell you already love. Every note here comes from the note lists stores print for each bottle, grouped by family, with how many fragrances list it."

@@ -53,7 +53,7 @@ export default function BrandPage({ params }: { params: { slug: string } }) {
         <span className="mx-1.5">/</span>
         <span className="text-ink">{b.name}</span>
       </nav>
-      <PageHead
+      <PageHead region
         fan={fanOf(list)}
         title={`${b.name} prices`}
         sub={

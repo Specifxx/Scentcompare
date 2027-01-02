@@ -24,7 +24,7 @@ export default function Brands() {
   }
   return (
     <div className="mx-auto max-w-6xl px-4">
-      <PageHead
+      <PageHead region
         fan={fanOf(brands.slice(0, 6).flatMap((b) => b.products.filter((f) => f.img).slice(0, 1)))}
         title="Perfume brands"
         sub={

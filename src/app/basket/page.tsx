@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function BasketPage() {
   return (
     <div className="mx-auto max-w-6xl px-4">
-      <PageHead
+      <PageHead region
         eyebrow="Basket"
         title="Compare a whole basket"
         sub="The cheapest store for one bottle isn't always the cheapest for three items once delivery is added. Add what you want to buy and see each store's total, with its own delivery cost and free-delivery threshold."

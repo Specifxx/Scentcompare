@@ -46,7 +46,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
     return (
       <div className="mx-auto max-w-5xl px-4">
         <Crumbs items={[{ name: "Guides", path: "/guides" }, { name: g.title, path: `/guides/${g.slug}` }]} />
-        <PageHead
+        <PageHead region
           eyebrow="Price guide"
           title={g.title}
           sub={
@@ -85,7 +85,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
   return (
     <div className="mx-auto max-w-5xl px-4">
       <Crumbs items={[{ name: "Guides", path: "/guides" }, { name: g.title, path: `/guides/${g.slug}` }]} />
-      <PageHead
+      <PageHead region
         eyebrow="Price guide"
         title={g.title}
         sub={`${line ? `${line} ` : ""}${stores.length} fragrance stores that sell in ${countryName(g.region)} in ${r.currency} are below, with today's biggest price gaps${updated && !line ? `, as of ${updated}` : ""}.`}

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SITE } from "@/site";
 import { LogoMark } from "./Logo";
 import { FeedbackAsk } from "@/components/FeedbackAsk";
+import { RegionLine } from "./RegionLine";
 
 export function Footer({ updated }: { updated?: string | null }) {
   return (
@@ -41,6 +42,7 @@ export function Footer({ updated }: { updated?: string | null }) {
         </nav>
       </div>
       <div className="border-t border-line px-4 py-5 text-center text-xs text-soft">
+        <RegionLine place="footer" className="mb-4 justify-center" />
         <p>
           Some links (eBay, Amazon and the labelled retailer rows) can earn us a commission at no cost to you; they never change the order of prices.{" "}
           <Link prefetch={false} href="/disclosure" className="underline hover:text-ink">How we make money</Link>. Prices are checked daily and can change between checks, so the store&apos;s checkout is always the final price; tell us about any

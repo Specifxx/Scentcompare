@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { RegionLine } from "./RegionLine";
 
 export function Section({ title, href, more, sub, children }: { title: string; href?: string; more?: string; sub?: string; children: ReactNode }) {
   return (
@@ -21,13 +22,14 @@ export function Section({ title, href, more, sub, children }: { title: string; h
 }
 
 /** A page's head. With `fan` (three of a list's own bottles, lib/list-fan.ts) their photos stand beside it on wide windows. */
-export function PageHead({ title, sub, eyebrow, art, fan, plain }: { plain?: boolean; title: string; sub?: ReactNode; eyebrow?: string; art?: ReactNode; fan?: { img: string; name: string }[] }) {
+export function PageHead({ region, title, sub, eyebrow, art, fan, plain }: { /** The page shows prices: a small region switch under its words. */ region?: boolean; plain?: boolean; title: string; sub?: ReactNode; eyebrow?: string; art?: ReactNode; fan?: { img: string; name: string }[] }) {
   if (fan)
     return (
       <header className="list-head">
         <div className="list-words">
           <h1 className="h-display">{title}</h1>
           {sub && <div className="mt-2 text-soft">{sub}</div>}
+          {region && <RegionLine />}
         </div>
         {fan.length === 3 && (
           <div className="list-fan" aria-hidden="true">
@@ -46,6 +48,7 @@ export function PageHead({ title, sub, eyebrow, art, fan, plain }: { plain?: boo
         {eyebrow && <p className="eyebrow mb-2 text-accent-deep">{eyebrow}</p>}
         <h1 className="h-display text-[1.85rem] leading-[1.12] sm:text-4xl">{title}</h1>
         {sub && <div className="mt-2.5 max-w-[62ch] text-[15px] leading-relaxed text-soft sm:mt-3">{sub}</div>}
+        {region && <RegionLine />}
       </div>
       {art && <div className="pointer-events-none absolute -right-2 bottom-0 hidden opacity-90 sm:block">{art}</div>}
     </header>

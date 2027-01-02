@@ -22,7 +22,7 @@ export default function Popular() {
   const counts = catCounts();
   return (
     <div className="mx-auto max-w-6xl px-4">
-      <PageHead
+      <PageHead region
         fan={fanOf(popularNow("US", 24))}
         title="Popular perfume"
         sub={

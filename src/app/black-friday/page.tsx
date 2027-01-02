@@ -34,7 +34,7 @@ export default function BlackFriday() {
   const deals = Object.fromEntries(REGIONS.map((r) => [r.code, dealsIn(r.code, 60).map((d) => d.f)])) as Record<RegionCode, Product[]>;
   return (
     <div className="mx-auto max-w-6xl px-4">
-      <PageHead
+      <PageHead region
         eyebrow="Black Friday"
         title={`Fragrance Black Friday deals ${y}`}
         sub={

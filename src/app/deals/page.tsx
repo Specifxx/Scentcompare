@@ -26,7 +26,7 @@ const dealsShown = (region: RegionCode) => hotFirst(dealsIn(region, 60), (d) => 
 export default function Deals() {
   return (
     <div className="mx-auto max-w-6xl px-4">
-      <PageHead
+      <PageHead region
         fan={fanOf(dealsShown("US"))}
         title="Fragrance deals today"
         sub={

@@ -31,7 +31,7 @@ export default function SmellsLikeIndex() {
   return (
     <div className="mx-auto max-w-6xl px-4">
       <Crumbs items={[{ name: "Smells like", path: "/smells-like" }]} />
-      <PageHead
+      <PageHead region
         fan={fanOf(pages.map((x) => x.ref.rep))}
         title="Love a perfume? Find the same notes for less"
         sub={
