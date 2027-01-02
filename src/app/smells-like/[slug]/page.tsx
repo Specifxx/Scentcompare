@@ -63,7 +63,7 @@ export default function SmellsLikePage({ params }: { params: { slug: string } })
   return (
     <div className="mx-auto max-w-6xl px-4">
       <Crumbs items={[{ name: "Smells like", path: "/smells-like" }, { name: ref.name, path: `/smells-like/${ref.slug}` }]} />
-      <PageHead
+      <PageHead region
         eyebrow="Smells like, costs less"
         title={`Love ${short}? The same notes for less`}
         sub={

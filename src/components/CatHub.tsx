@@ -46,7 +46,7 @@ export function CatHub({ cat, page }: { cat: CatKey; page: number }) {
   return (
     <div className="mx-auto max-w-6xl px-4">
       <Crumbs items={[{ name: c.plural.replace(/^./, (x) => x.toUpperCase()), path: href(1) }]} />
-      <PageHead
+      <PageHead region
         fan={fanOf(all.slice(0, 24))}
         title={`${c.plural.replace(/^./, (x) => x.toUpperCase())} prices${page > 1 ? `, page ${page}` : ""}`}
         sub={

@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function NewProducts() {
   return (
     <div className="mx-auto max-w-6xl px-4">
-      <PageHead fan={fanOf(newestIn("US", 24))} title="New arrivals" sub="Products that most recently appeared at two or more stores, newest first." />
+      <PageHead region fan={fanOf(newestIn("US", 24))} title="New arrivals" sub="Products that most recently appeared at two or more stores, newest first." />
       <CatPills />
       {REGIONS.map((r) => {
         const list = newestIn(r.code, 60);

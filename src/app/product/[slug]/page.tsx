@@ -42,6 +42,7 @@ import { SmellsLike, notesSentence } from "@/components/SmellsLike";
 import { headlineNotes, smellsLikeText, type Pyramid } from "@/lib/notes";
 import { ProductFacts } from "@/components/ProductFacts";
 import { factsQa, gtinProps, regionFacts, schemaRegion, sizeRows, type RegionFacts, type SizeRow } from "@/lib/product-facts";
+import { RegionLine } from "@/components/RegionLine";
 
 // The build prerenders only the top products (prebuiltProducts, 500 of ~37,000):
 // writing every page made the daily build 15+ minutes. Any other product renders
@@ -357,6 +358,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
           </div>
           <div id="prices" data-item="rows" data-price-table className="order-5 min-w-0 scroll-mt-24">
           <h2 className="h-display mb-4 text-2xl">Every store&apos;s price</h2>
+          <RegionLine place="prices" className="-mt-1 mb-3" />
           {REGIONS.map((r) => (
             <div key={r.code} className={`rp rp-${r.code}`}>
               <PriceTable f={f} region={r.code} ebay={ebay[r.code]} />

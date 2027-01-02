@@ -26,7 +26,7 @@ export default function Hot100() {
   const charts = Object.fromEntries(REGIONS.map((r) => [r.code, hotChart(products, history, r.code)])) as Record<RegionCode, HotChart | null>;
   return (
     <div className="mx-auto max-w-6xl px-4">
-      <PageHead
+      <PageHead region
         eyebrow="This week"
         title={`${NOUN[0].toUpperCase()}${NOUN.slice(1)} Hot 100`}
         sub={
