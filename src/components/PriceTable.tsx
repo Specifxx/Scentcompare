@@ -72,8 +72,8 @@ export function priceRows(f: Product, region: RegionCode, ebay?: EbayPick, place
   const cartTitle = f.brand && !f.name.toLowerCase().startsWith(f.brand.toLowerCase()) ? `${f.brand} ${f.name}` : f.name;
   if (ebayUrl)
     pinned.push({
-      // No listing priced: a standout "Also check on eBay" search row instead (owner, 2026-11-06).
-      name: ebay ? "eBay" : "Also check on eBay",
+      // No listing priced: a tagged search whose button says "Check on eBay" (owner, 2027-01-02).
+      name: "eBay",
       // The cheapest new listing that ships here (named when it ships from abroad, 2026-11-19), delivered: listings come and go, so "from".
       sub: ebay ? `New, ${ebay.c ? `ships from ${shipsFrom(ebay.c)}, ` : ""}${ebay.sh ? "incl. postage" : "free postage"}` : `New listings on ${ebayShopHost(region)?.replace("www.", "")}`,
       check: !ebay,

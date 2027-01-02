@@ -17,6 +17,7 @@ import { CartAddButton } from "./cart/CartAddButton";
 import { BestTag } from "./BestTag";
 import { LiveAgo } from "./LiveAgo";
 import { ago } from "@/lib/format";
+import { buyButtonClass, checkButtonLabel, DEAL_LABEL } from "@/lib/buy-button";
 
 const STOCK: Record<Offer["st"], { label: string; cls: string }> = {
   in: { label: "In stock", cls: "bg-save-pale text-save" },
@@ -98,10 +99,8 @@ export function PriceRows({ pinned, overseas = [], overseasTo, stores }: RowsDat
   const ranked = [...stores, ...pinned.filter((r) => !r.sponsored || !isMarket(r))].sort(byTotal);
   const lead = ranked.findIndex((r) => !r.sponsored && r.status === "in");
   const storeRows = lead > 0 ? [ranked[lead], ...ranked.slice(0, lead), ...ranked.slice(lead + 1)] : ranked;
-  // Only eBay and Amazon stay on top; the cheaper of them leads when it carries the BEST PRICE tag.
-  const market = pinned.filter((r) => r.sponsored && isMarket(r));
-  const first = market.find((r) => r.bestTag) ?? null;
-  const top = [...(first ? [first] : []), ...market.filter((r) => r !== first)];
+  // eBay, then Amazon, always the first two rows (owner, 2027-01-02); the BEST PRICE tag marks the cheapest row in its own place.
+  const top = pinned.filter((r) => r.sponsored && isMarket(r));
   const anyTotal = storeRows.some((r) => r.total != null);
   return (
     <div className="space-y-2">
@@ -176,11 +175,11 @@ function Row({ name, sub, price, total, checkedAt, status, href, paid, highlight
     <span className={`chip ${s.cls}`}>{s.label}</span>
   ) : null;
   const mainPrice = total && total !== price ? total : price;
-  // BUG-01: a button that opens a checkout must say so. buyLink no longer builds checkout links, so this is the safety net,
-  // not the usual label: the usual button says Shop, a search row says Check eBay / Amazon, a sold-out row says View.
+  // BUG-01: a link that opens a checkout says so in its title (every button reads the same, owner 2027-01-02). buyLink no longer builds checkout links, so this is the safety net,
+  // not the usual label: "View deal" with a price, "Check on eBay / Amazon" without one, "View" on a sold-out row.
   const buttonLabel = (
     <>
-      {checkout ? "Go to checkout" : check && brand ? `Check ${brand === "ebay" ? "eBay" : "Amazon"}` : brand ? "Shop" : status === "out" ? "View" : price ? "Shop" : "Search"} <span aria-hidden>→</span>
+      {status === "out" ? "View" : check || !price ? checkButtonLabel(brand ?? name) : DEAL_LABEL} <span aria-hidden>→</span>
     </>
   );
   return (
@@ -230,7 +229,7 @@ function Row({ name, sub, price, total, checkedAt, status, href, paid, highlight
         <CartAddButton href={href} productUrl={vote ?? href} storeName={name} title={cart.title} priceCents={cart.priceCents} currency={cart.currency} image={cart.image} className="hidden text-soft sm:inline-flex" />
       )}
       {internal ? (
-        <a href={href} className="btn-pop pr-b btn-buy">
+        <a href={href} className={`btn-pop pr-b ${buyButtonClass(brand ?? event.source)}`}>
           {buttonLabel}
         </a>
       ) : (
@@ -239,10 +238,7 @@ function Row({ name, sub, price, total, checkedAt, status, href, paid, highlight
           paid={paid}
           event={event}
           title={checkout ? `Opens ${name}'s checkout with this item` : undefined}
-          className={`btn-pop pr-b ${
-            // Owner, 2026-12-05: a paid row takes the same button as a store row (only the Best price row is highlighted).
-            highlight ? "btn-buy" : "border border-line bg-card text-ink hover:border-soft"
-          }`}
+          className={`btn-pop pr-b ${buyButtonClass(brand ?? event.source)}`}
         >
           {buttonLabel}
         </OutLink>

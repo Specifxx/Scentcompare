@@ -102,7 +102,13 @@ html:not([data-region]) .rn-US { display: none; }
   [data-theme="night"] .btn-buy {
     @apply text-bg;
   }
-  /* Amazon's row takes the same button as every other row (mobile fixes, 2026-12-02, BUG-02): the old amber Amazon button class is gone. */
+  /* The price rows' buttons (owner, 2027-01-02, lib/buy-button.ts): eBay's and Amazon's green, every other store's grey. */
+  .btn-deal {
+    @apply bg-[#15803d] text-[#ffffff] hover:bg-[#166534];
+  }
+  .btn-store {
+    @apply bg-ink/15 text-ink hover:bg-ink/25;
+  }
   .chip {
     @apply inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-semibold;
   }

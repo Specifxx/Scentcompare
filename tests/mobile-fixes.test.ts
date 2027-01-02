@@ -23,7 +23,7 @@ const html = (pinned: RowData[], stores: RowData[]) =>
   renderToStaticMarkup(createElement(PriceRows, { pinned, stores }));
 const fiveHoursAgo = new Date(Date.now() - 5 * 3_600_000).toISOString();
 
-test("BUG-02: the cheapest row leads, eBay and Amazon sit at the top as ordinary rows, stores come next, no Sponsored box", () => {
+test("BUG-02: eBay and Amazon sit at the top as ordinary rows, stores come next, no Sponsored box", () => {
   const ebay = row({ name: "eBay", brand: "ebay", paid: true, sponsored: true, price: "$9.00", cart: { title: "x", image: null, priceCents: 900, currency: "USD" }, event: { source: "ebay", region: "us", placement: "table_pinned" } });
   const dear = row({ name: "Dear", price: "$12.00", total: "$14.00", totalCents: 1400, cart: { title: "x", image: null, priceCents: 1200, currency: "USD" }, event: { source: "dear", region: "us", placement: "table" } });
   const cheap = row({ name: "Cheap", price: "$10.00", total: "$11.00", totalCents: 1100, cart: { title: "x", image: null, priceCents: 1000, currency: "USD" }, event: { source: "cheap", region: "us", placement: "table" } });
@@ -51,7 +51,7 @@ test("only eBay and Amazon sit above the stores; a priced partner row ranks by p
   assert.match(out, /SearchTwo<span[^>]*>· Paid link/, "and still labelled");
 });
 
-test("BUG-02: a cheapest eBay row leads the list with the big BEST PRICE tag", () => {
+test("BUG-02: a cheapest eBay row has the big BEST PRICE tag", () => {
   const ebay = row({ name: "eBay", brand: "ebay", paid: true, sponsored: true, highlight: true, bestTag: true, price: "$8.00", cart: { title: "x", image: null, priceCents: 800, currency: "USD" }, event: { source: "ebay", region: "us", placement: "table_pinned" } });
   const store = row({ name: "Cheap", price: "$10.00", totalCents: 1000, cart: { title: "x", image: null, priceCents: 1000, currency: "USD" }, event: { source: "cheap", region: "us", placement: "table" } });
   const out = html([ebay], [store]);
@@ -74,18 +74,17 @@ test("BUG-08: stock reads 'In stock as of X hours ago', never a bare 'In stock'"
   assert.doesNotMatch(out, />In stock</);
 });
 
-test("BUG-01: a checkout link, if one ever appears, is labelled 'Go to checkout'", () => {
+test("BUG-01: a checkout link, if one ever appears, keeps the same View deal button (owner, 2027-01-02)", () => {
   const out = html([], [row({ name: "Store", checkout: true })]);
-  assert.match(out, /Go to checkout/);
+  assert.doesNotMatch(out, /Go to checkout/);
   assert.doesNotMatch(out, />Shop </);
 });
 
-test("BUG-02: the Amazon row takes the same button style as the other rows", () => {
+test("the Amazon row is green and says Check on Amazon without a price; a store is grey and says View deal (owner, 2027-01-02)", () => {
   const out = html([row({ name: "Amazon", brand: "amazon", paid: true, sponsored: true, check: true, price: null, status: null, event: { source: "amazon", region: "us", placement: "check_amazon" } })], [row({})]);
   assert.doesNotMatch(out, /btn-amazon/);
-  // Owner, 2026-12-05: the paid row's button is the store row's button (no btn-buy on a non-highlighted row).
-  assert.doesNotMatch(out, /btn-buy/);
-  assert.match(out, /pr-b border border-line bg-card text-ink/);
+  assert.match(out, /pr-b btn-deal[^>]*>Check on Amazon /);
+  assert.match(out, /pr-b btn-store[^>]*>View deal /);
 });
 
 test("BUG-03: the search input is 16px, so a phone never zooms in and clips the query", () => {

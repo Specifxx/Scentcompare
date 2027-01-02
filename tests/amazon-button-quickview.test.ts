@@ -11,8 +11,8 @@ test("no Amazon-amber button anywhere: the row uses the buy button like eBay", (
   assert.doesNotMatch(css, /\.btn-amazon/, "the amber class is gone");
   const rows = read("src/components/PriceRows.tsx");
   assert.doesNotMatch(rows, /btn-amazon/);
-  // Owner, 2026-12-05: a paid row has the same button as a store row; only the Best price row is highlighted.
-  assert.match(rows, /highlight \? "btn-buy" : "border border-line bg-card text-ink hover:border-soft"/);
+  // Owner, 2027-01-02: green for eBay and Amazon, grey for stores (lib/buy-button.ts).
+  assert.match(rows, /buyButtonClass\(brand \?\? event\.source\)/);
   assert.doesNotMatch(rows, /brand \|\| highlight/);
 });
 
