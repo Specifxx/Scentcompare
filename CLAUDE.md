@@ -103,7 +103,7 @@ products: never a match, a price order, the cheapest or the alert feed. `tests/h
   price; every link rel sponsored under the tags `inline-ebay` / `inline-amazon`. On phones (below 768px) the eBay tiles also go
   to the phone dock (`AdDock.tsx`: after a scroll, never on a product page, ✕ for the visit; never Amazon, an overlay). Never
   re-add rails or a second block. **Phones (owner, 2026-12-10: ads near the top, without scrolling):** replaced on 2026-12-28 by `TopShelf` (tag `top-ebay`, every screen), never Amazon, never fixed. Otherwise paid links live
-  only in a product's price table, drawn exactly like a store row (2026-12-05: no coloured or larger pinned rows, only the Best price tag and a small Ad tag) and labelled. **Only eBay and Amazon sit at the top (owner, 2026-12-08: the partner rows flooded the top, up to seven rows before the first store price):** a partner with its own feed price ranks among the stores like a store whose delivery is unknown (by item price, after the stores with a known delivered total), never above the cheapest store, and the partners that are only a search link are ONE compact "Also search" line under the prices (`PriceRows.tsx`, `tests/mobile-fixes.test.ts`); every link keeps its tag and click event. KaeYoung and ScentCompare only; the other sites keep every paid row on top. The rows: eBay, Amazon
+  only in a product's price table, drawn exactly like a store row (2026-12-05: no tinted or larger pinned rows, only the Best price tag and a small Ad tag) and labelled. **Only eBay and Amazon sit at the top (owner, 2026-12-08: the partner rows flooded the top, up to seven rows before the first store price):** a partner with its own feed price ranks among the stores like a store whose delivery is unknown (by item price, after the stores with a known delivered total), never above the cheapest store, and the partners that are only a search link are ONE compact "Also search" line under the prices (`PriceRows.tsx`, `tests/mobile-fixes.test.ts`); every link keeps its tag and click event. KaeYoung and ScentCompare only; the other sites keep every paid row on top. The rows: eBay, Amazon
   (hard-coded tags: US `riftcompare-20`, AU `scentcompare-22`, UK `compareempi03-21`, CA `compareempire-20`, EU
   `compareempire-21`), and the retailers in `PARTNERS` (FragranceX, FragranceNet, Perfumania, Sephora, Notino, Scent
   Store, LOOKFANTASTIC, Cult Beauty, Parfumdreams, Sobelia, Adore Beauty, YesStyle), each shown only once its `AFF_*`
@@ -187,6 +187,14 @@ range draws the shops' own prices only, never eBay's or Amazon's. `tests/history
 you have all the price rows, and we still just have eBay and TCG Play at the very top." No box, sticky bar, button, tile, sentence, title or link picture
 names ONE store as the cheapest or the place to buy. Say "From $X · N stores" and link to the rows. Only the rows name stores, with their small tag; a list
 of deals on several products may name each row's store. `tests/no-price-spotlight.test.ts`.
+
+## Two rows first, one button (owner, 2027-01-02)
+
+"CAN WE MAKE THE BUTTON THE SAME - View Deal ... ALL OTHER VIEW DEALS SHOULD BE GREY - BUT THE EBAY AND TCG PLAYER AND AMAZON ONES ARE GREEN"; "EVEN IF THERE ISNT A
+PRICE - THE TOP THREE ROWS SHOULD BE 1. TCGPLAYER, 2. EBAY, 3. AMAZON - AND IF THERE IS NO PRICE JUST MAKE THE BUTTON SAY "CHECK ON XXX"". No TCGplayer on this
+site, so every price table and quick view opens with eBay, then Amazon, always (where that programme pays us in the region). A price: "View deal". None: a tagged link
+with "Check on eBay / Amazon" and never an invented number. Those two buttons are green, every other store's is grey (`lib/buy-button.ts`). Amazon only ever shows its API's price.
+Replaces every older line on button words and colours and on hiding an unpriced row. `tests/three-rows.test.ts`.
 
 ## Checks
 

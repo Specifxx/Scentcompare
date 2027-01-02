@@ -1,6 +1,6 @@
 // Owner, 2026-11-18: withdrawing "eBay and Amazon are never the best price". A priced eBay or Amazon row strictly under the cheapest
-// in-stock store's delivered total (and not more than 25% under it) carries the highlight and the big BEST PRICE tag, and leads the
-// list; the row order is cheapest first, paid rows in a Sponsored section below (mobile fixes, 2026-12-02, BUG-02/05). Source guard.
+// in-stock store's delivered total (and not more than 25% under it) carries the highlight and the big BEST PRICE tag, in its
+// own place: eBay and Amazon always open the list (owner, 2027-01-02). Source guard.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
